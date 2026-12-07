@@ -21,7 +21,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-brand-bg shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-brand-blue text-white shadow-md">
       {/* Top Banner announcing 2007 experience & Rosario location */}
       <div className="bg-brand-sky text-brand-blue py-2 px-4 text-center text-[10px] md:text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 font-sans">
         <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
@@ -42,7 +42,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(event) => handleNavigation(event, link.href)}
-              className="text-xs font-extrabold text-[#7A6C61] hover:text-brand-blue uppercase tracking-wider transition-colors font-sans"
+              className="text-xs font-extrabold text-white hover:text-brand-blue-soft uppercase tracking-wider transition-colors font-sans"
             >
               {link.label}
             </a>
@@ -55,7 +55,7 @@ export default function Navbar() {
             href="https://instagram.com/chiquitines_baby"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-full bg-brand-bg text-brand-blue hover:bg-brand-blue-soft/20 hover:scale-105 transition-all"
+            className="p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 hover:scale-105 transition-all"
             title="Síguenos en Instagram"
           >
             <Instagram className="w-5 h-5" />
@@ -63,9 +63,9 @@ export default function Navbar() {
           <a
             href="#contacto"
             onClick={(event) => handleNavigation(event, '#contacto')}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-blue text-white hover:bg-[#163A7A] text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-brand-blue hover:bg-brand-sky text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
           >
-            <MessageCircle className="w-4 h-4 fill-current text-white" />
+            <MessageCircle className="w-4 h-4 fill-current" />
             Consultar Silvia
           </a>
         </div>
@@ -73,7 +73,7 @@ export default function Navbar() {
         {/* Mobile menu trigger */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-[#4A3D36] hover:text-brand-blue transition-colors"
+          className="lg:hidden p-2 text-white hover:text-brand-blue-soft transition-colors"
           id="mobile-menu-toggle"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -82,14 +82,14 @@ export default function Navbar() {
 
       {/* Mobile nav panel */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-brand-bg px-4 py-6 space-y-4 shadow-md absolute top-full left-0 right-0 z-40 animate-fade-in">
+        <div className="lg:hidden bg-brand-blue border-t border-white/20 px-4 py-6 space-y-4 shadow-md absolute top-full left-0 right-0 z-40 animate-fade-in">
           <div className="flex flex-col gap-4 font-sans text-sm font-semibold">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(event) => handleNavigation(event, link.href)}
-                className="text-[#7A6C61] hover:text-brand-blue py-1 border-b border-[#FAF6F0] transition-colors block"
+                className="text-white hover:text-brand-blue-soft py-1 border-b border-white/15 transition-colors block"
               >
                 {link.label}
               </a>
@@ -99,7 +99,7 @@ export default function Navbar() {
                 href="https://instagram.com/chiquitines_baby"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-brand-blue-soft/30 text-brand-blue font-extrabold text-xs uppercase tracking-wider"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/40 text-white font-extrabold text-xs uppercase tracking-wider"
               >
                 <Instagram className="w-4.5 h-4.5" />
                 @chiquitines_baby
@@ -108,7 +108,7 @@ export default function Navbar() {
             <a
               href="#contacto"
               onClick={(event) => handleNavigation(event, '#contacto')}
-              className="w-full text-center block py-2.5 rounded-xl bg-brand-blue text-white font-extrabold uppercase tracking-wider shadow-sm"
+              className="w-full text-center block py-2.5 rounded-xl bg-white text-brand-blue font-extrabold uppercase tracking-wider shadow-sm"
             >
               Consultar Silvia en WhatsApp
             </a>
