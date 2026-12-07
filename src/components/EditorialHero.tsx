@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import MARIPOSA from '../assets/illustrations/mariposa.svg';
+import { ChevronDown, MapPin } from 'lucide-react';
 
 export type EditorialHeroProps = {
   mainImage: string;
@@ -17,8 +16,12 @@ type HeroCopyProps = Pick<EditorialHeroProps, 'eyebrow' | 'title' | 'description
 function HeroCopy({ eyebrow, title, description }: HeroCopyProps) {
   return (
     <div className="relative z-10 w-full max-w-xl text-center text-white xl:max-w-none xl:text-left">
-      <p className="inline-flex max-w-lg items-center gap-2.5 rounded-3xl bg-brand-sky py-2 pl-3 pr-5 text-left text-[10px] font-bold uppercase leading-snug tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
-        <img src={MARIPOSA} alt="" aria-hidden="true" className="h-auto w-11 flex-none sm:w-12" />
+      <p className="inline-flex max-w-lg items-center gap-2.5 rounded-3xl bg-brand-sky py-2 pl-2.5 pr-5 text-left text-[10px] font-bold uppercase leading-snug tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
+        {/* Sello como el de "New", con el pin de ubicación en rojo */}
+        <span aria-hidden="true" className="relative flex h-[26px] w-[26px] flex-none rotate-12 items-center justify-center rounded-full border-2 border-white bg-brand-sky shadow-md ring-1 ring-brand-blue-soft/60 sm:h-[29px] sm:w-[29px]">
+          <span className="absolute inset-px rounded-full border border-dashed border-brand-blue/30" />
+          <MapPin className="h-3.5 w-3.5 text-[#FF0000]" strokeWidth={2.5} />
+        </span>
         <span>{eyebrow}</span>
       </p>
       <h1 id="hero-title" className="mt-4 font-brand text-4xl leading-[1.08] text-white drop-shadow-md sm:text-5xl xl:mt-[1vw] xl:text-[clamp(2.5rem,3.4vw,4.75rem)]">{title}</h1>
