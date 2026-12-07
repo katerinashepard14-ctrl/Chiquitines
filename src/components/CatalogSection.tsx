@@ -7,7 +7,7 @@ import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.j
 import ProductGallery from './ProductGallery';
 import NewSticker from './NewSticker';
 import BrandCharacter from './BrandCharacter';
-import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
+import MARIPOSA from '../assets/illustrations/mariposa.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import { NEW_ARRIVALS } from '../newArrivals';
 
@@ -119,7 +119,8 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
       <div className="max-w-6xl mx-auto">
         {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">
-          <BrandCharacter src={NINO_SALTANDO} from={-50} className="relative z-10 w-full max-w-[130px] justify-self-end md:max-w-[150px]" />
+          {/* Misma escala de dibujo que el bebé gateando (90% de su ancho) para igualar trazo y espacio. */}
+          <BrandCharacter src={MARIPOSA} from={-60} className="relative z-10 w-[90%] max-w-[135px] justify-self-end md:max-w-[180px]" />
           <div className="text-center pb-8">
             <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
             <p className="mt-1 font-display font-medium text-xl md:text-2xl text-brand-text">Nuestros chiquitines</p>
