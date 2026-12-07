@@ -13,17 +13,17 @@ const LINE_COLORS: Record<string, string> = { line: '#1D4999', 'line-light': '#F
 
 /** Contorno de un rectángulo redondeado con una ondulación suave y estable. */
 function wobblyPath(width: number, height: number, radius: number, seed: number) {
-  const amp = 1.3;
+  const amp = 0.98;
   const w = width - amp * 2;
   const h = height - amp * 2;
   const r = Math.max(4, Math.min(radius, w / 2, h / 2));
   const arc = (Math.PI / 2) * r;
   const lengths = [w - 2 * r, arc, h - 2 * r, arc, w - 2 * r, arc, h - 2 * r, arc];
   const total = lengths.reduce((a, b) => a + b, 0);
-  const steps = Math.max(24, Math.round(total / 5));
+  const steps = Math.max(36, Math.round(total / 3));
   const waves = (len: number) => Math.max(1, Math.round(total / len));
-  const w1 = waves(46);
-  const w2 = waves(19);
+  const w1 = waves(32);
+  const w2 = waves(14);
   const points: string[] = [];
 
   for (let i = 0; i < steps; i++) {
@@ -68,7 +68,7 @@ function draw(el: HTMLElement) {
 
   const color = LINE_COLORS[el.dataset.btn ?? ''];
   if (color) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path d="${path}" fill="none" stroke="${color}" stroke-width="3.6"/></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path d="${path}" fill="none" stroke="${color}" stroke-width="3.4"/></svg>`;
     el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     el.style.backgroundOrigin = 'border-box';
     el.style.backgroundRepeat = 'no-repeat';
