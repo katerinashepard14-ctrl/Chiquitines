@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import MARIPOSA from '../assets/illustrations/mariposa.svg';
 
 export type EditorialHeroProps = {
   mainImage: string;
@@ -16,9 +17,10 @@ type HeroCopyProps = Pick<EditorialHeroProps, 'eyebrow' | 'title' | 'description
 function HeroCopy({ eyebrow, title, description }: HeroCopyProps) {
   return (
     <div className="relative z-10 w-full max-w-xl text-center text-white xl:max-w-none xl:text-left">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-sky px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-brand-blue shadow-sm sm:text-xs">
-        <Sparkles className="h-3.5 w-3.5 fill-current" /> {eyebrow}
-      </span>
+      <p className="inline-flex max-w-lg items-center gap-2.5 rounded-3xl bg-brand-sky py-2 pl-3 pr-5 text-left text-[10px] font-bold uppercase leading-snug tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
+        <img src={MARIPOSA} alt="" aria-hidden="true" className="h-auto w-11 flex-none sm:w-12" />
+        <span className="whitespace-pre-line">{eyebrow}</span>
+      </p>
       <h1 id="hero-title" className="mt-4 font-brand text-4xl leading-[1.08] text-white drop-shadow-md sm:text-5xl xl:mt-[1vw] xl:text-[clamp(2.5rem,3.4vw,4.75rem)]">{title}</h1>
       <p className="mt-4 text-sm leading-relaxed text-white/95 drop-shadow-sm sm:text-base xl:mt-[1.1vw] xl:text-[clamp(0.9rem,1.05vw,1.25rem)]">{description}</p>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row xl:mt-[1.6vw] xl:justify-start">

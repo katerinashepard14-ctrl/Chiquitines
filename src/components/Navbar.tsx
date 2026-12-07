@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, MessageCircle, Menu, X, Instagram } from 'lucide-react';
+import { MessageCircle, Menu, X, Instagram } from 'lucide-react';
 import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
 
 export default function Navbar() {
@@ -22,13 +22,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-brand-blue text-white shadow-md">
-      {/* Top Banner announcing 2007 experience & Rosario location */}
-      <div className="bg-brand-sky text-brand-blue py-2 px-4 text-center text-[10px] md:text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 font-sans">
-        <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
-        <span>Desde 2007 vistiendo a los más pequeños en Galería Paseo Peatonal (Mitre 830, Local 10, Rosario)</span>
-        <span className="hidden sm:inline">• Ropa desde prematuro hasta 8 años</span>
-      </div>
-
       <div className="w-full px-3 md:px-5 h-16 md:h-20 flex items-center justify-between">
         {/* LOGO */}
         <a href="#" className="shrink-0 transition-transform hover:scale-[1.03]">

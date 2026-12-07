@@ -48,7 +48,7 @@ export default function App() {
         mainImage={HERO_MAIN_IMG}
         wideImage={HERO_WIDE_IMG}
         galleryImages={[HERO_GALLERY_1, HERO_GALLERY_2, HERO_GALLERY_3]}
-        eyebrow="Moda infantil con alma • Desde 2007"
+        eyebrow={'Desde 2007 vistiendo a los más pequeños en Galería Paseo Peatonal (Mitre 830, Local 10, Rosario)\nRopa desde prematuro hasta 8 años'}
         title="Vistiendo las primeras sonrisas de tu bebé"
         description="Descubrí colecciones de diseño exclusivo desde prematuros hasta los 8 años. Te brindamos telas nobles de puro algodón, calzado anatómico y blanquería artesanal de la mejor calidad."
       />
