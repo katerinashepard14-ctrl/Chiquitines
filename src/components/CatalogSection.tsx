@@ -5,6 +5,8 @@ import { ProductCatalogItem } from '../types';
 import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
 import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
 import ProductGallery from './ProductGallery';
+import BalloonCatalog from './BalloonCatalog';
+import type { PhotoGroup } from '../photoInfo';
 import NewSticker from './NewSticker';
 import BrandCharacter from './BrandCharacter';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
@@ -91,6 +93,16 @@ export const CATALOG_ITEMS: ProductCatalogItem[] = [
   },
 ];
 
+// Galerías de fotos: las muestran las dos vistas del catálogo (en globo y en tren).
+const GALLERIES: { tab: 'clothing' | 'footwear'; group: PhotoGroup; eyebrow?: string; title: string; description: string; images: string[] }[] = [
+  { tab: 'clothing', group: 'bebes', title: 'Ternura que inspira cada detalle', description: 'Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses.', images: BABY_IMAGES },
+  { tab: 'clothing', group: 'ajuar', eyebrow: 'Primeros días', title: 'Ajuares para recibirlos con ternura', description: 'Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local.', images: AJUAR_IMAGES },
+  { tab: 'clothing', group: 'urbana', eyebrow: 'De 1 a 8 años', title: 'Ropa urbana para crecer jugando', description: 'Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos.', images: URBAN_IMAGES },
+  { tab: 'footwear', group: 'calzado', eyebrow: 'Del talle 14 al 26', title: 'Calzado para cada pequeño paso', description: 'Modelos blandos para no caminantes y opciones anatómicas para quienes ya exploran el mundo sobre sus propios pies.', images: SHOES_IMAGES },
+];
+
+const VIEWS = [{ id: 'globo', label: 'Vista en globo' }, { id: 'tren', label: 'Vista en tren' }] as const;
+
 const HIGHLIGHTS = [
   { title: 'Telas Orgánicas', subtitle: 'Cuidado natural en cada hilado', description: 'Prendas de algodón orgánico certificado, especiales para prematuros desde los 700 g y bebés.', action: 'Ver ropa de diseño', tab: 'clothing' as const, categories: ['clothing'], image: CLOTHES_IMG },
   { title: 'Vestimenta urbana', subtitle: 'Comodidad para todos los días', description: 'Telas prelavadas, resistentes y duraderas, con calce cómodo y moderno para niños de 12 meses a 8 años.', action: 'Ver ropa urbana', tab: 'clothing' as const, categories: ['clothing'], image: CLOTHES_IMG },
@@ -100,6 +112,8 @@ const HIGHLIGHTS = [
 
 export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (product: ProductCatalogItem) => void }) {
   const [activeTab, setActiveTab] = useState<'all' | 'accessories' | ProductCatalogItem['category']>('all');
+  const [view, setView] = useState<(typeof VIEWS)[number]['id']>('globo');
+  const galleries = GALLERIES.filter((gallery) => activeTab === 'all' || activeTab === gallery.tab);
   const filteredItems = activeTab === 'all'
     ? CATALOG_ITEMS
     : activeTab === 'accessories'
@@ -130,15 +144,15 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
         <div className="flex flex-wrap justify-center gap-2 mt-1 mb-12">
           {tabs.map((tab) => <button key={tab.id} data-btn={activeTab === tab.id ? 'fill' : 'line'} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>)}
         </div>
-        {(activeTab === 'all' || activeTab === 'clothing') && (
+        {galleries.length > 0 && (
           <>
-            <ProductGallery title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} group="bebes" />
-            <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} group="ajuar" />
-            <ProductGallery eyebrow="De 1 a 8 años" title="Ropa urbana para crecer jugando" description="Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos." images={URBAN_IMAGES} group="urbana" />
+            <div role="group" aria-label="Cómo ver las fotos" className="mb-10 flex justify-center gap-2">
+              {VIEWS.map((option) => <button key={option.id} type="button" data-btn={view === option.id ? 'fill' : 'line'} aria-pressed={view === option.id} onClick={() => setView(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${view === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
+            </div>
+            {view === 'globo'
+              ? <div key={activeTab}><BalloonCatalog galleries={galleries} /></div>
+              : galleries.map(({ tab, ...gallery }) => <div key={gallery.group}><ProductGallery {...gallery} /></div>)}
           </>
-        )}
-        {(activeTab === 'all' || activeTab === 'footwear') && (
-          <ProductGallery eyebrow="Del talle 14 al 26" title="Calzado para cada pequeño paso" description="Modelos blandos para no caminantes y opciones anatómicas para quienes ya exploran el mundo sobre sus propios pies." images={SHOES_IMAGES} group="calzado" />
         )}
         <motion.div layout className={`grid grid-cols-1 gap-6 mb-12 ${filteredHighlights.length > 1 ? 'md:grid-cols-2' : ''}`} aria-live="polite">
           <AnimatePresence mode="popLayout">
