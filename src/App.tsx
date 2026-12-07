@@ -18,9 +18,6 @@ import NewArrivals from './components/NewArrivals';
 import HandDrawnButtons from './components/HandDrawnButtons';
 import HERO_MAIN_IMG from '../FotosSilvia/LocalNuevo/local-frente.jpg';
 import HERO_WIDE_IMG from '../FotosSilvia/LocalNuevo/local-frente-extendida.jpg';
-import HERO_GALLERY_1 from '../FotosSilvia/LocalNuevo/local-interior.jpg';
-import HERO_GALLERY_2 from '../FotosSilvia/LocalNuevo/local-bebes.jpg';
-import HERO_GALLERY_3 from '../FotosSilvia/LocalNuevo/local-vidriera.jpg';
 
 export default function App() {
   const [productInterest, setProductInterest] = useState<ProductCatalogItem | null>(null);
@@ -47,7 +44,6 @@ export default function App() {
       <EditorialHero
         mainImage={HERO_MAIN_IMG}
         wideImage={HERO_WIDE_IMG}
-        galleryImages={[HERO_GALLERY_1, HERO_GALLERY_2, HERO_GALLERY_3]}
         eyebrow="Galería Paseo Peatonal (Mitre 830, Local 10, Rosario)"
         title="Vistiendo las primeras sonrisas de tu bebé"
         description="Descubrí colecciones de diseño exclusivo desde prematuros hasta los 8 años. Te brindamos telas nobles de puro algodón, calzado anatómico y blanquería artesanal de la mejor calidad."
