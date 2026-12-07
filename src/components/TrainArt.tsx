@@ -84,13 +84,16 @@ export function wagonLayout(width: number, height: number) {
   const roof = height * 0.075;
   const band = Math.max(height * 0.2, 36);
   const line = wheelTop - band;
-  const windowX = gap + width * 0.065;
   const windowY = roof + height * 0.03;
+  const windowHeight = line - windowY - height * 0.025;
+  // La foto es siempre vertical; el ancho que sobra queda como margen hasta el borde del vagón.
+  const windowWidth = Math.min(width - (gap + width * 0.065) * 2, windowHeight * 0.78);
+  const windowX = (width - windowWidth) / 2;
   return {
     stroke, gap, r, wheelY, wheelTop, roof, line, band,
     bottom: wheelY - r * 0.1,
     coupler: wheelY - r * 0.65,
-    window: { left: windowX, top: windowY, width: width - windowX * 2, height: line - windowY - height * 0.025, radius: Math.min(width, height) * 0.06 },
+    window: { left: windowX, top: windowY, width: windowWidth, height: windowHeight, radius: Math.min(windowWidth, height) * 0.07 },
   };
 }
 /** `link` es el tramo de enganche entre un vagón y el siguiente. */
