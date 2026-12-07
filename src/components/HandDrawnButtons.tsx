@@ -1,0 +1,153 @@
+import React, { useEffect, useState } from 'react';
+import { PenLine } from 'lucide-react';
+
+/**
+ * Botones con contorno irregular, como el trazo del logotipo.
+ * Se aplica a todo elemento con el atributo data-btn:
+ *   "fill"       botón relleno (alcanza con recortar el contorno)
+ *   "line"       botón claro, se le dibuja el marco en azul
+ *   "line-light" botón sobre fondo oscuro, marco en blanco
+ */
+const STORAGE_KEY = 'chiquitines-botones';
+const LINE_COLORS: Record<string, string> = { line: '#1D4999', 'line-light': '#FFFFFF' };
+
+/** Contorno de un rectángulo redondeado con una ondulación suave y estable. */
+function wobblyPath(width: number, height: number, radius: number, seed: number) {
+  const amp = 1.3;
+  const w = width - amp * 2;
+  const h = height - amp * 2;
+  const r = Math.max(4, Math.min(radius, w / 2, h / 2));
+  const arc = (Math.PI / 2) * r;
+  const lengths = [w - 2 * r, arc, h - 2 * r, arc, w - 2 * r, arc, h - 2 * r, arc];
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const steps = Math.max(24, Math.round(total / 5));
+  const waves = (len: number) => Math.max(1, Math.round(total / len));
+  const w1 = waves(46);
+  const w2 = waves(19);
+  const points: string[] = [];
+
+  for (let i = 0; i < steps; i++) {
+    const t = (i / steps) * total;
+    let d = t;
+    let part = 0;
+    while (part < 7 && d > lengths[part]) d -= lengths[part++];
+
+    // Punto sobre el contorno y su normal hacia afuera
+    let x = 0, y = 0, nx = 0, ny = 0;
+    if (part % 2 === 0) {
+      if (part === 0) { x = r + d; y = 0; ny = -1; }
+      if (part === 2) { x = w; y = r + d; nx = 1; }
+      if (part === 4) { x = w - r - d; y = h; ny = 1; }
+      if (part === 6) { x = 0; y = h - r - d; nx = -1; }
+    } else {
+      const corner = (part - 1) / 2;
+      const angle = -Math.PI / 2 + corner * (Math.PI / 2) + d / r;
+      const cx = corner === 0 || corner === 1 ? w - r : r;
+      const cy = corner === 1 || corner === 2 ? h - r : r;
+      nx = Math.cos(angle);
+      ny = Math.sin(angle);
+      x = cx + r * nx;
+      y = cy + r * ny;
+    }
+
+    const phase = (t / total) * Math.PI * 2;
+    const offset = amp * (0.65 * Math.sin(phase * w1 + seed) + 0.35 * Math.sin(phase * w2 + seed * 2.7));
+    points.push(`${(x + amp + nx * offset).toFixed(1)} ${(y + amp + ny * offset).toFixed(1)}`);
+  }
+
+  return `M${points.join('L')}Z`;
+}
+
+function draw(el: HTMLElement) {
+  const { offsetWidth: width, offsetHeight: height } = el;
+  if (!width || !height) return;
+  const seed = [...(el.textContent || el.getAttribute('aria-label') || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
+  const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 8;
+  const path = wobblyPath(width, height, radius, seed);
+  el.style.clipPath = `path('${path}')`;
+
+  const color = LINE_COLORS[el.dataset.btn ?? ''];
+  if (color) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path d="${path}" fill="none" stroke="${color}" stroke-width="3.6"/></svg>`;
+    el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    el.style.backgroundOrigin = 'border-box';
+    el.style.backgroundRepeat = 'no-repeat';
+  } else {
+    el.style.backgroundImage = '';
+  }
+}
+
+function clear(el: HTMLElement) {
+  el.style.clipPath = '';
+  el.style.backgroundImage = '';
+  el.style.backgroundOrigin = '';
+  el.style.backgroundRepeat = '';
+}
+
+function readPreference() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) !== 'clasicos';
+  } catch {
+    return true;
+  }
+}
+
+export default function HandDrawnButtons() {
+  const [enabled, setEnabled] = useState(readPreference);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, enabled ? 'dibujados' : 'clasicos');
+    } catch {
+      /* sin almacenamiento: la elección dura mientras la página esté abierta */
+    }
+    if (!enabled) return;
+
+    document.documentElement.classList.add('hand-buttons');
+    const watched = new Set<HTMLElement>();
+    const resize = new ResizeObserver((entries) => entries.forEach((entry) => draw(entry.target as HTMLElement)));
+
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>('[data-btn]').forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        resize.observe(el, { box: 'border-box' });
+        draw(el);
+      });
+    };
+
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        if (record.type !== 'attributes') return;
+        const el = record.target as HTMLElement;
+        if (el.dataset.btn) draw(el);
+        else clear(el);
+      });
+      scan();
+    });
+
+    scan();
+    mutations.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-btn'] });
+    document.fonts?.ready.then(() => watched.forEach(draw));
+
+    return () => {
+      mutations.disconnect();
+      resize.disconnect();
+      watched.forEach(clear);
+      document.documentElement.classList.remove('hand-buttons');
+    };
+  }, [enabled]);
+
+  return (
+    <button
+      type="button"
+      data-btn="fill"
+      aria-pressed={enabled}
+      onClick={() => setEnabled(!enabled)}
+      className="fixed bottom-4 right-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]"
+    >
+      <PenLine className="h-4 w-4" />
+      {enabled ? 'Botones: dibujados' : 'Botones: clásicos'}
+    </button>
+  );
+}

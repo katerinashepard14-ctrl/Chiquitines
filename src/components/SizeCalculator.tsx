@@ -151,6 +151,7 @@ export default function SizeCalculator() {
                 <button
                   key={stage.label}
                   id={`stage-btn-${i}`}
+                  data-btn={selectedStageIndex === i ? 'fill' : undefined}
                   onClick={() => setSelectedStageIndex(i)}
                   className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-between cursor-pointer ${
                     selectedStageIndex === i

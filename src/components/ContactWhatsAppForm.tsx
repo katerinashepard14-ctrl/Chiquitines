@@ -212,6 +212,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
                       <button
                         type="button"
                         key={cat.id}
+                        data-btn={interestScope === cat.id ? 'fill' : 'line'}
                         onClick={() => setInterestScope(cat.id)}
                         className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                           interestScope === cat.id
@@ -240,6 +241,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
               <div className="pt-2">
                 <button
                   type="submit"
+                  data-btn="fill"
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-white" />

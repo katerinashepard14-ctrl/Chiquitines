@@ -120,6 +120,7 @@ export default function LocationHours() {
 
               <div className="flex flex-col sm:flex-row gap-2.5 pt-4">
                 <button
+                  data-btn="line"
                   onClick={copyAddress}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-brand-blue-soft/30 bg-white text-xs font-bold text-brand-text hover:bg-brand-bg transition-colors cursor-pointer"
                 >
@@ -136,6 +137,7 @@ export default function LocationHours() {
                   )}
                 </button>
                 <a
+                  data-btn="fill"
                   href="https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina"
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShoppingBag, Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { ProductCatalogItem } from '../types';
 import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
 import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
@@ -112,17 +112,16 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   return (
     <section id="catalogo" className="py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3"><ShoppingBag className="w-3.5 h-3.5 text-brand-blue fill-current" /> Explorá nuestra variedad</span>
-          <h2 className="text-3xl md:text-5xl font-display font-black tracking-tight text-brand-text mb-4">Prendas y Artículos en Exhibición</h2>
-          <p className="text-[#6B5E53] text-base max-w-xl mx-auto">Desarrollamos líneas desde prematuros hasta los 8 años, junto con accesorios diseñados para simplificar y embellecer la maternidad.</p>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
+          <p className="mt-1 font-display font-medium text-xl md:text-2xl text-brand-text">Nuestros chiquitines</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>)}
+          {tabs.map((tab) => <button key={tab.id} data-btn={activeTab === tab.id ? 'fill' : 'line'} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>)}
         </div>
         {(activeTab === 'all' || activeTab === 'clothing') && (
           <>
-            <ProductGallery eyebrow="Nuestros chiquitines" title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} accent="lilac" />
+            <ProductGallery title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} accent="lilac" />
             <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} accent="blue" />
             <ProductGallery eyebrow="De 1 a 8 años" title="Ropa urbana para crecer jugando" description="Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos." images={URBAN_IMAGES} accent="mint" />
           </>
@@ -147,7 +146,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
               <h3 className="text-lg font-display font-black text-brand-text mb-2">{item.name}</h3><p className="text-[#6B5E53] text-xs leading-relaxed mb-4">{item.description}</p>
               <div className="mb-4"><strong className="text-[11px] block mb-1">Talles disponibles:</strong><div className="flex flex-wrap gap-1">{item.sizes.map((size) => <span key={size} className="text-[10px] px-2.5 py-0.5 font-bold bg-brand-bg rounded-md border border-brand-blue-soft/20">{size}</span>)}</div></div>
               <div className="space-y-1.5 mb-5">{item.features.map((feature) => <div key={feature} className="flex gap-2 text-xs text-[#6B5E53]"><Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" /><span>{feature}</span></div>)}</div></div>
-              <button onClick={() => onSelectProduct(item)} className="w-full py-2.5 rounded-xl bg-brand-text text-white hover:bg-brand-blue text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">Consultar por WhatsApp</button>
+              <button data-btn="fill" onClick={() => onSelectProduct(item)} className="w-full py-2.5 rounded-xl bg-brand-text text-white hover:bg-brand-blue text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">Consultar por WhatsApp</button>
             </motion.article>)}
           </AnimatePresence>
         </div>

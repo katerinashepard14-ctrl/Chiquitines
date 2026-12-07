@@ -55,6 +55,7 @@ export default function Navbar() {
             href="https://instagram.com/chiquitines_baby"
             target="_blank"
             rel="noopener noreferrer"
+            data-btn="fill"
             className="p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 hover:scale-105 transition-all"
             title="Síguenos en Instagram"
           >
@@ -63,6 +64,7 @@ export default function Navbar() {
           <a
             href="#contacto"
             onClick={(event) => handleNavigation(event, '#contacto')}
+            data-btn="fill"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-brand-blue hover:bg-brand-sky text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
@@ -99,6 +101,7 @@ export default function Navbar() {
                 href="https://instagram.com/chiquitines_baby"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-btn="line-light"
                 className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/40 text-white font-extrabold text-xs uppercase tracking-wider"
               >
                 <Instagram className="w-4.5 h-4.5" />
@@ -108,6 +111,7 @@ export default function Navbar() {
             <a
               href="#contacto"
               onClick={(event) => handleNavigation(event, '#contacto')}
+              data-btn="fill"
               className="w-full text-center block py-2.5 rounded-xl bg-white text-brand-blue font-extrabold uppercase tracking-wider shadow-sm"
             >
               Consultar Silvia en WhatsApp

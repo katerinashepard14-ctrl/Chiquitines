@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Hand } from 'lucide-react';
 
 type GalleryProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   images: string[];
@@ -47,9 +47,9 @@ export default function ProductGallery({ eyebrow, title, description, images, ac
     <section className="mb-16 md:mb-24" aria-labelledby={`gallery-${title.replace(/\s/g, '-')}`}>
       <div className="mb-6 md:mb-8 md:flex md:items-end md:justify-between md:gap-10">
         <div className="max-w-2xl">
-          <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] ${accentStyles[accent]}`}>
+          {eyebrow && <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] ${accentStyles[accent]}`}>
             {eyebrow}
-          </span>
+          </span>}
           <h3 id={`gallery-${title.replace(/\s/g, '-')}`} className="mt-3 text-2xl font-display font-black leading-tight text-brand-text md:text-4xl">
             {title}
           </h3>
@@ -60,10 +60,10 @@ export default function ProductGallery({ eyebrow, title, description, images, ac
             <Hand className="h-4 w-4" /> Deslizá para explorar
           </span>
           <div className="flex gap-2">
-            <button type="button" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label={`Foto anterior de ${title}`} className="grid h-11 w-11 place-items-center rounded-full border border-brand-blue-soft/50 bg-white text-brand-text shadow-sm transition hover:border-brand-blue hover:text-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
+            <button type="button" data-btn="line" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label={`Foto anterior de ${title}`} className="grid h-11 w-11 place-items-center rounded-full border border-brand-blue-soft/50 bg-white text-brand-text shadow-sm transition hover:border-brand-blue hover:text-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => goTo(activeIndex + 1)} disabled={activeIndex === images.length - 1} aria-label={`Foto siguiente de ${title}`} className="grid h-11 w-11 place-items-center rounded-full bg-brand-text text-white shadow-sm transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
+            <button type="button" data-btn="fill" onClick={() => goTo(activeIndex + 1)} disabled={activeIndex === images.length - 1} aria-label={`Foto siguiente de ${title}`} className="grid h-11 w-11 place-items-center rounded-full bg-brand-text text-white shadow-sm transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>

@@ -70,6 +70,20 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* Sin animar el recorte ni el marco: se redibujan al instante */
+.hand-buttons [data-btn] {
+  transition-property: color, background-color, transform, opacity !important;
+}
+
+.hand-buttons [data-btn^="line"] {
+  border-color: transparent !important;
+}
+
+/* El recorte irregular oculta el contorno de foco habitual */
+.hand-buttons [data-btn]:focus-visible {
+  box-shadow: inset 0 0 0 4px #A5B9DD;
+}
+
 .gallery-scroll {
   scrollbar-width: none;
   overscroll-behavior-inline: contain;

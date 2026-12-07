@@ -22,8 +22,8 @@ function HeroCopy({ eyebrow, title, description }: HeroCopyProps) {
       <h1 id="hero-title" className="mt-4 font-brand text-4xl leading-[1.08] text-white drop-shadow-md sm:text-5xl xl:mt-[1vw] xl:text-[clamp(2.5rem,3.4vw,4.75rem)]">{title}</h1>
       <p className="mt-4 text-sm leading-relaxed text-white/95 drop-shadow-sm sm:text-base xl:mt-[1.1vw] xl:text-[clamp(0.9rem,1.05vw,1.25rem)]">{description}</p>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row xl:mt-[1.6vw] xl:justify-start">
-        <a href="#catalogo" className="w-full rounded-full bg-brand-blue px-7 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md ring-1 ring-white/40 transition hover:-translate-y-0.5 hover:bg-[#163A7A] hover:shadow-lg sm:w-auto">Explorar catálogo</a>
-        <a href="#guia-talles" className="w-full rounded-full bg-white px-7 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-brand-blue shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-sky sm:w-auto">Probador de talles</a>
+        <a href="#catalogo" data-btn="fill" className="w-full rounded-full bg-brand-blue px-7 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md ring-1 ring-white/40 transition hover:-translate-y-0.5 hover:bg-[#163A7A] hover:shadow-lg sm:w-auto">Explorar catálogo</a>
+        <a href="#guia-talles" data-btn="fill" className="w-full rounded-full bg-white px-7 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-brand-blue shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-sky sm:w-auto">Probador de talles</a>
       </div>
       <a href="#ventajas" aria-label="Continuar a las ventajas" className="mt-[1.2vw] hidden rounded-full border border-white/30 bg-white/10 p-2 text-white transition hover:bg-white/20 2xl:inline-flex"><ChevronDown className="h-5 w-5" /></a>
     </div>
