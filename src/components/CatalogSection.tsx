@@ -132,13 +132,13 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
         </div>
         {(activeTab === 'all' || activeTab === 'clothing') && (
           <>
-            <ProductGallery title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} accent="lilac" />
-            <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} accent="blue" />
-            <ProductGallery eyebrow="De 1 a 8 años" title="Ropa urbana para crecer jugando" description="Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos." images={URBAN_IMAGES} accent="mint" />
+            <ProductGallery title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} group="bebes" />
+            <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} group="ajuar" />
+            <ProductGallery eyebrow="De 1 a 8 años" title="Ropa urbana para crecer jugando" description="Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos." images={URBAN_IMAGES} group="urbana" />
           </>
         )}
         {(activeTab === 'all' || activeTab === 'footwear') && (
-          <ProductGallery eyebrow="Del talle 14 al 26" title="Calzado para cada pequeño paso" description="Modelos blandos para no caminantes y opciones anatómicas para quienes ya exploran el mundo sobre sus propios pies." images={SHOES_IMAGES} accent="lilac" />
+          <ProductGallery eyebrow="Del talle 14 al 26" title="Calzado para cada pequeño paso" description="Modelos blandos para no caminantes y opciones anatómicas para quienes ya exploran el mundo sobre sus propios pies." images={SHOES_IMAGES} group="calzado" />
         )}
         <motion.div layout className={`grid grid-cols-1 gap-6 mb-12 ${filteredHighlights.length > 1 ? 'md:grid-cols-2' : ''}`} aria-live="polite">
           <AnimatePresence mode="popLayout">
