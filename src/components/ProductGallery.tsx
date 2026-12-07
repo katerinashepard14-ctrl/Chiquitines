@@ -6,11 +6,11 @@ type GalleryProps = {
   title: string;
   description: string;
   images: string[];
-  accent: 'rose' | 'mint' | 'lilac';
+  accent: 'blue' | 'mint' | 'lilac';
 };
 
 const accentStyles = {
-  rose: 'bg-[#FFF0EF] text-[#A84D55]',
+  blue: 'bg-brand-sky text-brand-blue',
   mint: 'bg-[#EAF8F2] text-[#397461]',
   lilac: 'bg-[#F0F1FA] text-[#58648F]',
 };
@@ -50,7 +50,7 @@ export default function ProductGallery({ eyebrow, title, description, images, ac
           <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] ${accentStyles[accent]}`}>
             {eyebrow}
           </span>
-          <h3 id={`gallery-${title.replace(/\s/g, '-')}`} className="mt-3 text-2xl font-serif font-black leading-tight text-brand-text md:text-4xl">
+          <h3 id={`gallery-${title.replace(/\s/g, '-')}`} className="mt-3 text-2xl font-display font-black leading-tight text-brand-text md:text-4xl">
             {title}
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6B5E53] md:text-base">{description}</p>
@@ -60,10 +60,10 @@ export default function ProductGallery({ eyebrow, title, description, images, ac
             <Hand className="h-4 w-4" /> Deslizá para explorar
           </span>
           <div className="flex gap-2">
-            <button type="button" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label={`Foto anterior de ${title}`} className="grid h-11 w-11 place-items-center rounded-full border border-brand-peach-pink/50 bg-white text-brand-text shadow-sm transition hover:border-brand-pink hover:text-brand-pink disabled:cursor-not-allowed disabled:opacity-30">
+            <button type="button" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label={`Foto anterior de ${title}`} className="grid h-11 w-11 place-items-center rounded-full border border-brand-blue-soft/50 bg-white text-brand-text shadow-sm transition hover:border-brand-blue hover:text-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => goTo(activeIndex + 1)} disabled={activeIndex === images.length - 1} aria-label={`Foto siguiente de ${title}`} className="grid h-11 w-11 place-items-center rounded-full bg-brand-text text-white shadow-sm transition hover:bg-brand-pink disabled:cursor-not-allowed disabled:opacity-30">
+            <button type="button" onClick={() => goTo(activeIndex + 1)} disabled={activeIndex === images.length - 1} aria-label={`Foto siguiente de ${title}`} className="grid h-11 w-11 place-items-center rounded-full bg-brand-text text-white shadow-sm transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
@@ -82,7 +82,7 @@ export default function ProductGallery({ eyebrow, title, description, images, ac
       </div>
       <div className="mt-4 flex items-center gap-3" aria-hidden="true">
         <div className="h-1 flex-1 overflow-hidden rounded-full bg-black/5">
-          <div className="h-full rounded-full bg-brand-pink transition-[width] duration-300" style={{ width: `${((activeIndex + 1) / images.length) * 100}%` }} />
+          <div className="h-full rounded-full bg-brand-blue transition-[width] duration-300" style={{ width: `${((activeIndex + 1) / images.length) * 100}%` }} />
         </div>
         <span className="min-w-12 text-right text-[11px] font-extrabold tabular-nums text-[#7A6C61]">{activeIndex + 1} / {images.length}</span>
       </div>

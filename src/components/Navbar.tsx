@@ -1,5 +1,6 @@
 import React from 'react';
-import { Heart, Sparkles, MessageCircle, Menu, X, Instagram } from 'lucide-react';
+import { Sparkles, MessageCircle, Menu, X, Instagram } from 'lucide-react';
+import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -22,26 +23,16 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-brand-bg shadow-sm">
       {/* Top Banner announcing 2007 experience & Rosario location */}
-      <div className="bg-brand-peach-pink text-gray-800 py-2 px-4 text-center text-[10px] md:text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 font-sans">
-        <Sparkles className="w-3.5 h-3.5 text-brand-pink fill-current" />
+      <div className="bg-brand-sky text-brand-blue py-2 px-4 text-center text-[10px] md:text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 font-sans">
+        <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
         <span>Desde 2007 vistiendo a los más pequeños en Galería Paseo Peatonal (Mitre 830, Local 10, Rosario)</span>
         <span className="hidden sm:inline">• Ropa desde prematuro hasta 8 años</span>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
+      <div className="w-full px-3 md:px-5 h-16 md:h-20 flex items-center justify-between">
         {/* LOGO */}
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-full bg-brand-peach-pink flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-            <Heart className="w-5 h-5 fill-current text-white" />
-          </div>
-          <div>
-            <span className="font-serif font-black text-lg md:text-xl text-brand-pink tracking-tight block leading-none">
-              Chiquitines
-            </span>
-            <span className="text-[10px] uppercase tracking-widest font-black text-[#7A6C61] block font-sans">
-              Baby & Kids
-            </span>
-          </div>
+        <a href="#" className="shrink-0 transition-transform hover:scale-[1.03]">
+          <img src={LOGO} alt="Chiquitines Baby & Kids" className="h-12 md:h-16 w-auto rounded-lg" />
         </a>
 
         {/* Desktop Navigation */}
@@ -51,7 +42,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(event) => handleNavigation(event, link.href)}
-              className="text-xs font-extrabold text-[#7A6C61] hover:text-brand-pink uppercase tracking-wider transition-colors font-sans"
+              className="text-xs font-extrabold text-[#7A6C61] hover:text-brand-blue uppercase tracking-wider transition-colors font-sans"
             >
               {link.label}
             </a>
@@ -64,7 +55,7 @@ export default function Navbar() {
             href="https://instagram.com/chiquitines_baby"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-full bg-brand-bg text-brand-pink hover:bg-brand-peach-pink/20 hover:scale-105 transition-all"
+            className="p-2.5 rounded-full bg-brand-bg text-brand-blue hover:bg-brand-blue-soft/20 hover:scale-105 transition-all"
             title="Síguenos en Instagram"
           >
             <Instagram className="w-5 h-5" />
@@ -72,7 +63,7 @@ export default function Navbar() {
           <a
             href="#contacto"
             onClick={(event) => handleNavigation(event, '#contacto')}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-peach-pink text-white hover:bg-brand-pink text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-blue text-white hover:bg-[#163A7A] text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
           >
             <MessageCircle className="w-4 h-4 fill-current text-white" />
             Consultar Silvia
@@ -82,7 +73,7 @@ export default function Navbar() {
         {/* Mobile menu trigger */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-[#4A3D36] hover:text-brand-pink transition-colors"
+          className="lg:hidden p-2 text-[#4A3D36] hover:text-brand-blue transition-colors"
           id="mobile-menu-toggle"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -98,7 +89,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(event) => handleNavigation(event, link.href)}
-                className="text-[#7A6C61] hover:text-brand-pink py-1 border-b border-[#FAF6F0] transition-colors block"
+                className="text-[#7A6C61] hover:text-brand-blue py-1 border-b border-[#FAF6F0] transition-colors block"
               >
                 {link.label}
               </a>
@@ -108,7 +99,7 @@ export default function Navbar() {
                 href="https://instagram.com/chiquitines_baby"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-brand-peach-pink/30 text-brand-pink font-extrabold text-xs uppercase tracking-wider"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-brand-blue-soft/30 text-brand-blue font-extrabold text-xs uppercase tracking-wider"
               >
                 <Instagram className="w-4.5 h-4.5" />
                 @chiquitines_baby
@@ -117,7 +108,7 @@ export default function Navbar() {
             <a
               href="#contacto"
               onClick={(event) => handleNavigation(event, '#contacto')}
-              className="w-full text-center block py-2.5 rounded-xl bg-brand-peach-pink text-white font-extrabold uppercase tracking-wider shadow-sm"
+              className="w-full text-center block py-2.5 rounded-xl bg-brand-blue text-white font-extrabold uppercase tracking-wider shadow-sm"
             >
               Consultar Silvia en WhatsApp
             </a>

@@ -78,21 +78,21 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   return (
     <section id="contacto" className="py-20 px-4 bg-brand-bg/30 relative">
       <div className="absolute top-0 right-0 w-80 h-80 bg-brand-lime rounded-full filter blur-3xl opacity-20 -z-10"></div>
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-peach-pink rounded-full filter blur-3xl opacity-20 -z-10"></div>
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-blue-soft rounded-full filter blur-3xl opacity-20 -z-10"></div>
 
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-[40px] border border-brand-peach-pink/30 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div className="bg-white rounded-[40px] border border-brand-blue-soft/30 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
           
           {/* Informative Side of the Card */}
-          <div className="md:col-span-5 bg-brand-text text-[#FCF6E4] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div className="md:col-span-5 bg-brand-text text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
             {/* Soft decorative background shape */}
-            <div className="absolute top-0 right-0 w-48 h-48 bg-brand-pink/10 rounded-full filter blur-xl translate-x-12 -translate-y-12"></div>
+            <div className="absolute top-0 right-0 w-48 h-48 bg-brand-blue/10 rounded-full filter blur-xl translate-x-12 -translate-y-12"></div>
             
             <div className="space-y-6 relative z-10">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[10px] font-black bg-brand-pink text-white uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[10px] font-black bg-brand-blue text-white uppercase tracking-wider">
                 Escribinos Directo
               </span>
-              <h3 className="text-3xl font-serif font-black leading-tight text-white">
+              <h3 className="text-3xl font-display font-black leading-tight text-white">
                 ¿Buscás asesoramiento personalizado?
               </h3>
               <p className="text-white/80 text-sm leading-relaxed font-sans">
@@ -112,7 +112,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-brand-pink">
+                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-brand-blue">
                   <Instagram className="w-4 h-4 text-white" />
                 </div>
                 <div>
@@ -124,7 +124,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
               </div>
               
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex gap-2">
-                <AlertCircle className="w-5 h-5 text-brand-pink flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-brand-blue-soft flex-shrink-0 mt-0.5" />
                 <span>
                  Si te interesa un artículo del catálogo, podés cliquear en su botón para cargar los datos automáticamente.
                 </span>
@@ -134,19 +134,19 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
           {/* Practical Form Side */}
           <div className="md:col-span-7 p-8 md:p-10">
-            <h4 className="text-xl font-serif font-black text-brand-text mb-6 flex items-center gap-2">
-              <MessageCircleCode className="w-5 h-5 text-brand-pink" /> Armá tu consulta de WhatsApp
+            <h4 className="text-xl font-display font-black text-brand-text mb-6 flex items-center gap-2">
+              <MessageCircleCode className="w-5 h-5 text-brand-blue" /> Armá tu consulta de WhatsApp
             </h4>
 
             {initialProductInterest && (
               <div className="bg-brand-mint text-brand-text border border-brand-mint/50 p-3 rounded-xl mb-6 flex items-center justify-between text-xs font-sans font-bold">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-brand-pink">Artículo:</span>
+                  <span className="font-extrabold text-brand-blue">Artículo:</span>
                   <span className="italic">"{initialProductInterest.name}"</span>
                 </div>
                 <button
                   onClick={onClearInterest}
-                  className="text-[10px] font-black underline hover:text-brand-pink uppercase tracking-wider"
+                  className="text-[10px] font-black underline hover:text-brand-blue uppercase tracking-wider"
                 >
                   Cambiar
                 </button>
@@ -155,35 +155,35 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
             <form onSubmit={handleSend} className="space-y-4.5 font-sans">
               <div>
-                <label className="block text-[10px] font-black text-brand-pink uppercase tracking-widest mb-1.5">Tu Nombre</label>
+                <label className="block text-[10px] font-black text-brand-blue uppercase tracking-widest mb-1.5">Tu Nombre</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ej: María Luz Fernández"
-                  className="w-full px-4 py-2.5 rounded-xl border border-brand-peach-pink/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-pink transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue-soft/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-blue transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black text-brand-pink uppercase tracking-widest mb-1.5">Edad o talle del peque</label>
+                  <label className="block text-[10px] font-black text-brand-blue uppercase tracking-widest mb-1.5">Edad o talle del peque</label>
                   <input
                     type="text"
                     value={ageRange}
                     onChange={(e) => setAgeRange(e.target.value)}
                     placeholder="Ej: Recién Nacido / 4 años"
-                    className="w-full px-4 py-2.5 rounded-xl border border-brand-peach-pink/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-pink transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl border border-brand-blue-soft/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-blue transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-brand-pink uppercase tracking-widest mb-1.5">Marca exclusiva de interés</label>
+                  <label className="block text-[10px] font-black text-brand-blue uppercase tracking-widest mb-1.5">Marca exclusiva de interés</label>
                   <select
                      value={selectedBrand}
                      onChange={(e) => setSelectedBrand(e.target.value)}
-                     className="w-full px-4 py-2.5 rounded-xl border border-brand-peach-pink/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-pink transition-all"
+                     className="w-full px-4 py-2.5 rounded-xl border border-brand-blue-soft/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-blue transition-all"
                   >
                     <option value="todas">Ver todas</option>
                     <option value="Reino Mora">Reino Mora</option>
@@ -201,7 +201,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
               {!initialProductInterest && (
                 <div>
-                  <label className="block text-[10px] font-black text-brand-pink uppercase tracking-widest mb-1.5">Categoría consulta</label>
+                  <label className="block text-[10px] font-black text-brand-blue uppercase tracking-widest mb-1.5">Categoría consulta</label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
                       { id: 'general', val: 'General' },
@@ -215,8 +215,8 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
                         onClick={() => setInterestScope(cat.id)}
                         className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                           interestScope === cat.id
-                            ? 'bg-brand-pink border-brand-pink text-white shadow-xs'
-                            : 'bg-white border-brand-peach-pink/30 text-gray-500 hover:bg-brand-peach-pink/10'
+                            ? 'bg-brand-blue border-brand-blue text-white shadow-xs'
+                            : 'bg-white border-brand-blue-soft/30 text-gray-500 hover:bg-brand-blue-soft/10'
                         }`}
                       >
                         {cat.val}
@@ -227,13 +227,13 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
               )}
 
               <div>
-                <label className="block text-[10px] font-black text-brand-pink uppercase tracking-widest mb-1.5">Pregunta o detalle adicional (Opcional)</label>
+                <label className="block text-[10px] font-black text-brand-blue uppercase tracking-widest mb-1.5">Pregunta o detalle adicional (Opcional)</label>
                 <textarea
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder="Escribí aquí si buscás algún color específico o detalles sobre sábanas, cambiadores portátiles, bolsos o talles de prematuros..."
                   rows={3}
-                  className="w-full px-4 py-2.5 rounded-xl border border-brand-peach-pink/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-pink transition-all resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue-soft/30 bg-white text-sm text-brand-text focus:outline-hidden focus:ring-2 focus:ring-brand-blue transition-all resize-none"
                 />
               </div>
 

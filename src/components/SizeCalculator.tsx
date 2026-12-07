@@ -121,18 +121,18 @@ export default function SizeCalculator() {
   const currentStage = AGE_STAGES[selectedStageIndex];
 
   return (
-    <section id="guia-talles" className="py-20 px-4 bg-brand-bg/40 border-b border-brand-peach-pink/20 relative overflow-hidden">
+    <section id="guia-talles" className="py-20 px-4 bg-brand-bg/40 border-b border-brand-blue-soft/20 relative overflow-hidden">
       {/* Background soft shapes */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-brand-mint rounded-full filter blur-3xl opacity-40 -translate-x-12 -translate-y-12"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-brand-peach-pink rounded-full filter blur-3xl opacity-40 translate-x-12 translate-y-12"></div>
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-brand-blue-soft rounded-full filter blur-3xl opacity-40 translate-x-12 translate-y-12"></div>
 
       <div className="max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-brand-pink fill-current" />
+            <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
             Herramienta Interactiva
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-black tracking-tight text-brand-text mb-4">
+          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-brand-text mb-4">
             Probador de Talles Virtual
           </h2>
           <p className="text-[#6B5E53] text-base max-w-xl mx-auto font-sans leading-relaxed">
@@ -142,9 +142,9 @@ export default function SizeCalculator() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           {/* Left panel: Selector list */}
-          <div className="md:col-span-12 lg:col-span-5 bg-white rounded-[32px] p-5 border border-brand-peach-pink/30 shadow-xs flex flex-col justify-between max-h-[460px] overflow-y-auto">
+          <div className="md:col-span-12 lg:col-span-5 bg-white rounded-[32px] p-5 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between max-h-[460px] overflow-y-auto">
             <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#7A6C61] mb-3 flex items-center gap-1.5">
-              <Ruler className="w-4 h-4 text-brand-pink" /> Selecciona la Edad
+              <Ruler className="w-4 h-4 text-brand-blue" /> Selecciona la Edad
             </h3>
             <div className="space-y-1.5 pr-1">
               {AGE_STAGES.map((stage, i) => (
@@ -154,8 +154,8 @@ export default function SizeCalculator() {
                   onClick={() => setSelectedStageIndex(i)}
                   className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-between cursor-pointer ${
                     selectedStageIndex === i
-                      ? 'bg-brand-pink text-white shadow-sm scale-102'
-                      : 'hover:bg-brand-peach-pink/15 text-[#6B5E53]'
+                      ? 'bg-brand-blue text-white shadow-sm scale-102'
+                      : 'hover:bg-brand-blue-soft/15 text-[#6B5E53]'
                   }`}
                 >
                   <span>{stage.label}</span>
@@ -176,24 +176,24 @@ export default function SizeCalculator() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-[32px] p-6 md:p-8 border border-brand-peach-pink/30 shadow-xs flex flex-col justify-between h-full relative"
+                className="bg-white rounded-[32px] p-6 md:p-8 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between h-full relative"
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-brand-bg pb-4 mb-6">
                     <div>
-                      <p className="text-[10px] font-extrabold text-brand-pink uppercase tracking-widest">Talles Estimados Para</p>
-                      <h4 className="text-2xl font-serif font-black text-brand-text">{currentStage.label}</h4>
+                      <p className="text-[10px] font-extrabold text-brand-blue uppercase tracking-widest">Talles Estimados Para</p>
+                      <h4 className="text-2xl font-display font-black text-brand-text">{currentStage.label}</h4>
                     </div>
-                    <div className="w-12 h-12 bg-brand-peach-pink/20 rounded-2xl flex items-center justify-center text-brand-pink">
-                      <Footprints className="w-6 h-6 fill-current text-brand-pink" />
+                    <div className="w-12 h-12 bg-brand-blue-soft/20 rounded-2xl flex items-center justify-center text-brand-blue">
+                      <Footprints className="w-6 h-6 fill-current text-brand-blue" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     {/* Clothing box */}
-                    <div className="bg-brand-peach-pink/10 rounded-2xl p-4 border border-brand-peach-pink/20">
+                    <div className="bg-brand-blue-soft/10 rounded-2xl p-4 border border-brand-blue-soft/20">
                       <span className="text-[10px] text-[#7A6C61] font-bold block mb-1 uppercase tracking-wider">Talle de Ropa</span>
-                      <strong className="text-lg text-brand-text font-black flex items-center gap-1.5 font-serif">
+                      <strong className="text-lg text-brand-text font-black flex items-center gap-1.5 font-display">
                         {currentStage.clothingSize}
                       </strong>
                       <span className="text-xs text-[#6B5E53] block mt-1.5 font-sans">
@@ -202,9 +202,9 @@ export default function SizeCalculator() {
                     </div>
 
                     {/* Shoe box */}
-                    <div className="bg-brand-peach-pink/10 rounded-2xl p-4 border border-brand-peach-pink/20">
+                    <div className="bg-brand-blue-soft/10 rounded-2xl p-4 border border-brand-blue-soft/20">
                       <span className="text-[10px] text-[#7A6C61] font-bold block mb-1 uppercase tracking-wider">Calzado Recomendado</span>
-                      <strong className="text-lg text-brand-text font-black font-serif">{currentStage.shoeSize}</strong>
+                      <strong className="text-lg text-brand-text font-black font-display">{currentStage.shoeSize}</strong>
                       <span className="inline-flex mt-1.5 items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-brand-lime text-emerald-800">
                         {currentStage.shoeType}
                       </span>
@@ -213,7 +213,7 @@ export default function SizeCalculator() {
 
                   {/* Dynamic Tip Info */}
                   <div className="bg-brand-mint/40 border border-brand-mint/50 rounded-2xl p-4 flex gap-3 text-sm text-brand-text mb-6 shadow-xs">
-                    <Info className="w-5 h-5 flex-shrink-0 text-brand-pink mt-0.5 fill-current text-white" />
+                    <Info className="w-5 h-5 flex-shrink-0 text-brand-blue mt-0.5 fill-current text-white" />
                     <p className="font-sans font-medium leading-relaxed">{currentStage.notes}</p>
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export default function SizeCalculator() {
                   </p>
                   <a
                     href="#contacto"
-                    className="inline-flex items-center text-xs font-extrabold text-brand-pink hover:text-[#FF737D] transition-colors uppercase tracking-wider"
+                    className="inline-flex items-center text-xs font-extrabold text-brand-blue hover:text-[#163A7A] transition-colors uppercase tracking-wider"
                   >
                     Consultar disponibilidad →
                   </a>

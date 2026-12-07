@@ -54,10 +54,10 @@ export default function LocationHours() {
   };
 
   return (
-    <section id="ubicacion" className="py-20 px-4 bg-white border-b border-brand-peach-pink/20">
+    <section id="ubicacion" className="py-20 px-4 bg-white border-b border-brand-blue-soft/20">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-serif font-black tracking-tight text-brand-text mb-4">
+          <h2 className="text-3xl md:text-5xl font-display font-black tracking-tight text-brand-text mb-4">
             Dónde encontrarnos & Horarios
           </h2>
           <p className="text-[#6B5E53] text-base max-w-xl mx-auto font-sans leading-relaxed">
@@ -72,10 +72,10 @@ export default function LocationHours() {
             <div className={`p-4 rounded-[24px] border flex items-center gap-3.5 transition-colors ${
               isOpenNow 
                 ? 'bg-brand-lime/30 border-brand-lime/50 text-[#3D7068]' 
-                : 'bg-brand-peach-pink/10 border-brand-peach-pink/30 text-brand-pink'
+                : 'bg-brand-blue-soft/10 border-brand-blue-soft/30 text-brand-blue'
             }`}>
               <div className={`p-2.5 rounded-xl flex-shrink-0 ${
-                isOpenNow ? 'bg-brand-mint text-brand-text' : 'bg-brand-pink text-white'
+                isOpenNow ? 'bg-brand-mint text-brand-text' : 'bg-brand-blue text-white'
               }`}>
                 {isOpenNow ? <Sun className="w-5 h-5 fill-current" /> : <Moon className="w-5 h-5 fill-current" />}
               </div>
@@ -86,12 +86,12 @@ export default function LocationHours() {
             </div>
 
             {/* Address Card */}
-            <div className="bg-brand-bg/50 rounded-[32px] p-6 md:p-8 border border-brand-peach-pink/30 space-y-5 flex-1 flex flex-col justify-between">
+            <div className="bg-brand-bg/50 rounded-[32px] p-6 md:p-8 border border-brand-blue-soft/30 space-y-5 flex-1 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-start gap-3 text-brand-text">
-                  <MapPin className="w-6 h-6 text-brand-pink flex-shrink-0 mt-1" />
+                  <MapPin className="w-6 h-6 text-brand-blue flex-shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-serif font-black text-xl text-brand-text">Nuestra Dirección</h4>
+                    <h4 className="font-display font-black text-xl text-brand-text">Nuestra Dirección</h4>
                     <p className="text-sm text-[#6B5E53] mt-1 font-sans leading-relaxed">
                       Mitre 830, Galería Paseo Peatonal, Local 10.<br />
                       Rosario, Santa Fe, Argentina.
@@ -99,19 +99,19 @@ export default function LocationHours() {
                   </div>
                 </div>
 
-                <div className="border-t border-brand-peach-pink/20 pt-4 mt-2">
+                <div className="border-t border-brand-blue-soft/20 pt-4 mt-2">
                   <span className="text-xs font-extrabold text-[#7A6C61] uppercase tracking-widest block mb-2">Instrucciones de búsqueda</span>
                   <div className="space-y-2 text-xs text-[#6B5E53] font-sans">
                     <p className="flex items-center gap-2">
-                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-peach-pink/30 flex items-center justify-center text-brand-text">1</span>
+                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-blue-soft/30 flex items-center justify-center text-brand-text">1</span>
                       <span>Ingresá por calle Mitre 830</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-peach-pink/30 flex items-center justify-center text-brand-text">2</span>
+                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-blue-soft/30 flex items-center justify-center text-brand-text">2</span>
                       <span>Buscá el <strong>Local 10</strong> (Galería Paseo Peatonal)</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-peach-pink/30 flex items-center justify-center text-brand-text">3</span>
+                      <span className="w-6 h-6 font-bold rounded-full bg-white border border-brand-blue-soft/30 flex items-center justify-center text-brand-text">3</span>
                       <span>Identificá la vidriera con las colecciones de recién nacidos</span>
                     </p>
                   </div>
@@ -121,16 +121,16 @@ export default function LocationHours() {
               <div className="flex flex-col sm:flex-row gap-2.5 pt-4">
                 <button
                   onClick={copyAddress}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-brand-peach-pink/30 bg-white text-xs font-bold text-brand-text hover:bg-brand-bg transition-colors cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-brand-blue-soft/30 bg-white text-xs font-bold text-brand-text hover:bg-brand-bg transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <ClipboardCheck className="w-4 h-4 text-brand-pink" />
+                      <ClipboardCheck className="w-4 h-4 text-brand-blue" />
                       ¡Copiado!
                     </>
                   ) : (
                     <>
-                      <Clipboard className="w-4 h-4 text-brand-pink" />
+                      <Clipboard className="w-4 h-4 text-brand-blue" />
                       Copiar Dirección
                     </>
                   )}
@@ -139,7 +139,7 @@ export default function LocationHours() {
                   href="https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-brand-pink text-xs font-extrabold text-white hover:bg-[#FF737D] transition-colors uppercase tracking-wider shadow-xs"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-brand-blue text-xs font-extrabold text-white hover:bg-[#163A7A] transition-colors uppercase tracking-wider shadow-xs"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Ver mapa
@@ -149,16 +149,16 @@ export default function LocationHours() {
           </div>
 
           {/* Interactive Hours & Map Visual Column */}
-          <div className="lg:col-span-7 bg-gradient-to-br from-brand-bg to-brand-peach-pink/15 rounded-[36px] border border-brand-peach-pink/30 overflow-hidden p-6 md:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 bg-gradient-to-br from-brand-bg to-brand-blue-soft/15 rounded-[36px] border border-brand-blue-soft/30 overflow-hidden p-6 md:p-8 flex flex-col justify-between gap-6">
             <div>
-              <h3 className="text-2xl font-serif font-black text-brand-text mb-4 flex items-center gap-2">
-                <Clock className="w-6 h-6 text-brand-pink" /> Horarios de Atención
+              <h3 className="text-2xl font-display font-black text-brand-text mb-4 flex items-center gap-2">
+                <Clock className="w-6 h-6 text-brand-blue" /> Horarios de Atención
               </h3>
 
-              <div className="divide-y divide-brand-peach-pink/20 font-sans">
+              <div className="divide-y divide-brand-blue-soft/20 font-sans">
                 <div className="py-3.5 flex justify-between items-center">
                   <span className="font-bold text-sm text-[#4E4E4E]">Lunes a Sábados</span>
-                  <span className="text-xs font-extrabold px-3.5 py-1.5 bg-white rounded-xl border border-brand-peach-pink/30 text-brand-text">
+                  <span className="text-xs font-extrabold px-3.5 py-1.5 bg-white rounded-xl border border-brand-blue-soft/30 text-brand-text">
                     {STORE_HOURS.weekdays.label}
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export default function LocationHours() {
             </div>
 
             {/* Custom Styled Map Simulator */}
-            <div className="relative h-56 md:h-64 rounded-3xl overflow-hidden border border-brand-peach-pink/30 bg-[#F1EFEB] p-4 flex flex-col justify-between shadow-inner">
+            <div className="relative h-56 md:h-64 rounded-3xl overflow-hidden border border-brand-blue-soft/30 bg-[#F1EFEB] p-4 flex flex-col justify-between shadow-inner">
               {/* Styled Mock map background pattern */}
               <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
                 backgroundImage: `radial-gradient(circle, #000 1%, transparent 11%), radial-gradient(circle, #000 1%, transparent 11%)`,
@@ -190,17 +190,17 @@ export default function LocationHours() {
 
               {/* Pin indicator */}
               <div className="absolute top-[56%] left-[56%] -translate-x-[50%] -translate-y-[100%] flex flex-col items-center">
-                <div className="bg-white px-3 py-1.5 rounded-xl border border-brand-pink shadow-md text-[10px] font-black text-brand-text whitespace-nowrap z-10 flex items-center gap-1 animate-bounce">
-                  <MapPin className="w-3.5 h-3.5 text-brand-pink fill-current" />
+                <div className="bg-white px-3 py-1.5 rounded-xl border border-brand-blue shadow-md text-[10px] font-black text-brand-text whitespace-nowrap z-10 flex items-center gap-1 animate-bounce">
+                  <MapPin className="w-3.5 h-3.5 text-brand-blue fill-current" />
                   <span>Galería Paseo Peatonal - Local 10</span>
                 </div>
-                <div className="w-2.5 h-2.5 bg-brand-pink rounded-full border border-white ring-4 ring-brand-pink/20 mt-1"></div>
+                <div className="w-2.5 h-2.5 bg-brand-blue rounded-full border border-white ring-4 ring-brand-blue/20 mt-1"></div>
               </div>
 
               {/* Real estate coordinates and help text */}
-              <div className="relative mt-auto bg-white/90 backdrop-blur-xs p-3 rounded-xl border border-brand-peach-pink/20 shadow-xs flex items-center justify-between text-[11px] leading-tight text-[#7A6C61] z-10 font-sans">
+              <div className="relative mt-auto bg-white/90 backdrop-blur-xs p-3 rounded-xl border border-brand-blue-soft/20 shadow-xs flex items-center justify-between text-[11px] leading-tight text-[#7A6C61] z-10 font-sans">
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-brand-pink flex-shrink-0" />
+                  <Info className="w-4 h-4 text-brand-blue flex-shrink-0" />
                   <span>Edificio histórico techado, ideal para días de lluvia o mucho sol. Climatizado y accesible.</span>
                 </div>
               </div>

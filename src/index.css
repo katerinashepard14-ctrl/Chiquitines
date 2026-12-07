@@ -1,19 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 @import "tailwindcss";
 
+/* Tipografías de marca (manual de identidad, sección 04) */
+@font-face {
+  font-family: "Chiquitines";
+  src: url("./assets/fonts/Chiquitines-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("./assets/fonts/Fredoka-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/Nunito-Variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/Nunito-Italic-Variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-brand-pink: #FF8B94;
-  --color-brand-peach-pink: #FFB7B2;
+  --font-brand: "Chiquitines", "Fredoka", cursive;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Textos en Nunito: solo 400 y 700 */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
+  --color-brand-blue: #1D4999;
+  --color-brand-blue-soft: #A5B9DD;
+  --color-brand-sky: #E3EBF7;
   --color-brand-lime: #E2F0CB;
   --color-brand-mint: #B5EAD7;
-  --color-brand-orange: #FFDAC1;
   --color-brand-lilac: #C7CEEA;
-  --color-brand-bg: #FFF9F5;
+  --color-brand-bg: #F6F8FD;
   --color-brand-text: #4A4A4A;
+}
+
+/* Títulos en Fredoka 600; subtítulos con font-medium en 500 */
+.font-display {
+  font-weight: 600;
+}
+
+.font-display.font-medium {
+  font-weight: 500;
 }
 
 html {

@@ -110,20 +110,20 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   ] as const;
 
   return (
-    <section id="catalogo" className="py-20 px-4 bg-brand-bg/60 border-y border-brand-peach-pink/20">
+    <section id="catalogo" className="py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3"><ShoppingBag className="w-3.5 h-3.5 text-brand-pink fill-current" /> Explorá nuestra variedad</span>
-          <h2 className="text-3xl md:text-5xl font-serif font-black tracking-tight text-brand-text mb-4">Prendas y Artículos en Exhibición</h2>
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3"><ShoppingBag className="w-3.5 h-3.5 text-brand-blue fill-current" /> Explorá nuestra variedad</span>
+          <h2 className="text-3xl md:text-5xl font-display font-black tracking-tight text-brand-text mb-4">Prendas y Artículos en Exhibición</h2>
           <p className="text-[#6B5E53] text-base max-w-xl mx-auto">Desarrollamos líneas desde prematuros hasta los 8 años, junto con accesorios diseñados para simplificar y embellecer la maternidad.</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-pink text-white shadow-md scale-102' : 'bg-white hover:bg-brand-peach-pink/20 text-[#6B5E53] border border-brand-peach-pink/30'}`}>{tab.label}</button>)}
+          {tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>)}
         </div>
         {(activeTab === 'all' || activeTab === 'clothing') && (
           <>
             <ProductGallery eyebrow="Nuestros chiquitines" title="Ternura que inspira cada detalle" description="Bebés disfrutando la suavidad, el abrigo y la comodidad de prendas pensadas especialmente para acompañar sus primeros meses." images={BABY_IMAGES} accent="lilac" />
-            <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} accent="rose" />
+            <ProductGallery eyebrow="Primeros días" title="Ajuares para recibirlos con ternura" description="Conjuntos suaves y delicados para acompañar sus primeros días. Explorá colores, estampas y terminaciones reales disponibles en el local." images={AJUAR_IMAGES} accent="blue" />
             <ProductGallery eyebrow="De 1 a 8 años" title="Ropa urbana para crecer jugando" description="Prendas cómodas, abrigadas y llenas de color para todos los días, seleccionadas para seguir el ritmo de los más chicos." images={URBAN_IMAGES} accent="mint" />
           </>
         )}
@@ -132,22 +132,22 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
         )}
         <motion.div layout className={`grid grid-cols-1 gap-6 mb-12 ${filteredHighlights.length > 1 ? 'md:grid-cols-2' : ''}`} aria-live="polite">
           <AnimatePresence mode="popLayout">
-          {filteredHighlights.map((highlight) => <motion.div layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} key={highlight.title} className="relative h-64 rounded-[32px] overflow-hidden shadow-sm border border-brand-peach-pink/30 group flex items-end">
+          {filteredHighlights.map((highlight) => <motion.div layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} key={highlight.title} className="relative h-64 rounded-[32px] overflow-hidden shadow-sm border border-brand-blue-soft/30 group flex items-end">
             <img src={highlight.image} alt={highlight.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-950/50 to-transparent" />
-            <div className="relative p-6 z-10 text-white"><span className="text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-1 bg-brand-pink rounded mb-2 inline-block">{highlight.title}</span><h3 className="text-xl md:text-2xl font-serif font-bold mb-1">{highlight.subtitle}</h3><p className="text-white/90 text-xs md:text-sm max-w-md mb-3">{highlight.description}</p><button onClick={() => setActiveTab(highlight.tab)} className="text-xs font-semibold underline text-brand-peach-pink hover:text-white transition-colors flex items-center gap-1 cursor-pointer">{highlight.action} <ChevronRight className="w-3.5 h-3.5" /></button></div>
+            <div className="relative p-6 z-10 text-white"><span className="text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-1 bg-brand-blue rounded mb-2 inline-block">{highlight.title}</span><h3 className="text-xl md:text-2xl font-display font-bold mb-1">{highlight.subtitle}</h3><p className="text-white/90 text-xs md:text-sm max-w-md mb-3">{highlight.description}</p><button onClick={() => setActiveTab(highlight.tab)} className="text-xs font-semibold underline text-brand-sky hover:text-white transition-colors flex items-center gap-1 cursor-pointer">{highlight.action} <ChevronRight className="w-3.5 h-3.5" /></button></div>
           </motion.div>)}
           </AnimatePresence>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredItems.map((item) => <motion.article layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} key={item.id} className="bg-white rounded-[32px] p-6 border border-brand-peach-pink/30 shadow-xs flex flex-col justify-between hover:shadow-md transition-all relative">
-              <span className="absolute -top-2.5 left-5 bg-brand-pink text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">{item.id}. {item.tag}</span>
-              <div><div className="flex justify-between items-start gap-3 mb-3 pt-2"><span className="text-[10px] uppercase font-bold tracking-widest text-[#7A6C61]">{item.category === 'clothing' ? 'Vestimenta' : item.category === 'footwear' ? 'Calzado' : item.category === 'linen' ? 'Blanquería' : 'Maternidad'}</span><span className="text-xs font-serif font-bold text-brand-pink text-right">{item.brand}</span></div>
-              <h3 className="text-lg font-serif font-black text-brand-text mb-2">{item.name}</h3><p className="text-[#6B5E53] text-xs leading-relaxed mb-4">{item.description}</p>
-              <div className="mb-4"><strong className="text-[11px] block mb-1">Talles disponibles:</strong><div className="flex flex-wrap gap-1">{item.sizes.map((size) => <span key={size} className="text-[10px] px-2.5 py-0.5 font-bold bg-brand-bg rounded-md border border-brand-peach-pink/20">{size}</span>)}</div></div>
+            {filteredItems.map((item) => <motion.article layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} key={item.id} className="bg-white rounded-[32px] p-6 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between hover:shadow-md transition-all relative">
+              <span className="absolute -top-2.5 left-5 bg-brand-blue text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">{item.id}. {item.tag}</span>
+              <div><div className="flex justify-between items-start gap-3 mb-3 pt-2"><span className="text-[10px] uppercase font-bold tracking-widest text-[#7A6C61]">{item.category === 'clothing' ? 'Vestimenta' : item.category === 'footwear' ? 'Calzado' : item.category === 'linen' ? 'Blanquería' : 'Maternidad'}</span><span className="text-xs font-display font-bold text-brand-blue text-right">{item.brand}</span></div>
+              <h3 className="text-lg font-display font-black text-brand-text mb-2">{item.name}</h3><p className="text-[#6B5E53] text-xs leading-relaxed mb-4">{item.description}</p>
+              <div className="mb-4"><strong className="text-[11px] block mb-1">Talles disponibles:</strong><div className="flex flex-wrap gap-1">{item.sizes.map((size) => <span key={size} className="text-[10px] px-2.5 py-0.5 font-bold bg-brand-bg rounded-md border border-brand-blue-soft/20">{size}</span>)}</div></div>
               <div className="space-y-1.5 mb-5">{item.features.map((feature) => <div key={feature} className="flex gap-2 text-xs text-[#6B5E53]"><Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" /><span>{feature}</span></div>)}</div></div>
-              <button onClick={() => onSelectProduct(item)} className="w-full py-2.5 rounded-xl bg-brand-text text-white hover:bg-brand-pink text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">Consultar por WhatsApp</button>
+              <button onClick={() => onSelectProduct(item)} className="w-full py-2.5 rounded-xl bg-brand-text text-white hover:bg-brand-blue text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">Consultar por WhatsApp</button>
             </motion.article>)}
           </AnimatePresence>
         </div>
