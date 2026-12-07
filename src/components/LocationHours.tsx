@@ -54,7 +54,7 @@ export default function LocationHours() {
   };
 
   return (
-    <section id="ubicacion" data-edge="top" className="py-20 px-4 bg-white border-b border-brand-blue-soft/20">
+    <section id="ubicacion" data-edge="top" data-line className="py-20 px-4 bg-white border-b border-brand-blue-soft/20">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-display font-black tracking-tight text-brand-text mb-4">

@@ -11,6 +11,7 @@ import { PenLine } from 'lucide-react';
  * Y a los cortes entre secciones, con la misma ondulación, mediante data-edge:
  *   "top"  borde superior de una sección
  *   "hang" franja que cuelga debajo de la barra de navegación
+ * Con data-line se traza además la línea en azul, para cortes entre fondos claros.
  */
 const STORAGE_KEY = 'chiquitines-botones';
 const LINE_COLORS: Record<string, string> = { line: '#1D4999', 'line-light': '#FFFFFF' };
@@ -24,9 +25,19 @@ function edgePath(width: number, height: number, kind: string) {
   const points: string[] = [];
   for (let x = 0; x < width + 3; x += 3) points.push(`${Math.min(x, width)} ${(base + wave(x)).toFixed(1)}`);
 
-  return kind === 'hang'
-    ? `M0 0L${width} 0L${points.reverse().join('L')}Z`
-    : `M${points.join('L')}L${width} ${height}L0 ${height}Z`;
+  const line = `M${points.join('L')}`;
+  const area = kind === 'hang'
+    ? `M0 0L${width} 0L${[...points].reverse().join('L')}Z`
+    : `${line}L${width} ${height}L0 ${height}Z`;
+  return { line, area };
+}
+
+/** Traza el recorrido como fondo del elemento (el recorte deja visible la mitad interior). */
+function stroke(el: HTMLElement, path: string, width: number, height: number, color: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path d="${path}" fill="none" stroke="${color}" stroke-width="3.4"/></svg>`;
+  el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  el.style.backgroundOrigin = 'border-box';
+  el.style.backgroundRepeat = 'no-repeat';
 }
 
 /** Contorno de un rectángulo redondeado con una ondulación suave y estable. */
@@ -80,7 +91,9 @@ function draw(el: HTMLElement) {
   const { offsetWidth: width, offsetHeight: height } = el;
   if (!width || !height) return;
   if (el.dataset.edge) {
-    el.style.clipPath = `path('${edgePath(width, height, el.dataset.edge)}')`;
+    const { line, area } = edgePath(width, height, el.dataset.edge);
+    el.style.clipPath = `path('${area}')`;
+    if (el.hasAttribute('data-line')) stroke(el, line, width, 6, LINE_COLORS.line);
     return;
   }
   const seed = [...(el.textContent || el.getAttribute('aria-label') || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
@@ -90,10 +103,7 @@ function draw(el: HTMLElement) {
 
   const color = LINE_COLORS[el.dataset.btn ?? ''];
   if (color) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path d="${path}" fill="none" stroke="${color}" stroke-width="3.4"/></svg>`;
-    el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-    el.style.backgroundOrigin = 'border-box';
-    el.style.backgroundRepeat = 'no-repeat';
+    stroke(el, path, width, height, color);
   } else {
     el.style.backgroundImage = '';
   }

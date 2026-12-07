@@ -90,6 +90,7 @@ html {
 
 .hand-buttons [data-edge="top"] {
   position: relative;
+  z-index: 20; /* cada sección pinta sobre la anterior */
   margin-top: -2px;
   border-top-color: transparent;
   border-bottom-color: transparent;
