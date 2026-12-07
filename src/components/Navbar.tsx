@@ -62,7 +62,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-brand-blue hover:bg-brand-sky text-xs font-extrabold uppercase tracking-wide shadow-xs transition-colors"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
-            Consultar Silvia
+            Consultar
           </a>
         </div>
 
@@ -108,7 +108,7 @@ export default function Navbar() {
               data-btn="fill"
               className="w-full text-center block py-2.5 rounded-xl bg-white text-brand-blue font-extrabold uppercase tracking-wider shadow-sm"
             >
-              Consultar Silvia en WhatsApp
+              Consultar en WhatsApp
             </a>
           </div>
         </div>
