@@ -45,7 +45,7 @@ export default function EditorialHero({ mainImage, wideImage, eyebrow, title, de
 
       <div className="relative flex justify-center overflow-hidden px-5 py-10 xl:absolute xl:inset-y-0 xl:left-0 xl:w-[41%] xl:items-center xl:overflow-visible xl:py-0 xl:pl-[2.5vw] xl:pr-[1vw]">
         <img src={wideImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-left xl:hidden" />
-        <div className="absolute inset-0 bg-[#18233F]/70 xl:right-[-4%] xl:bg-transparent xl:bg-gradient-to-r xl:from-[#18233F]/85 xl:via-[#18233F]/65 xl:to-transparent" />
+        <div className="absolute inset-0 bg-[#18233F]/50 xl:right-[-4%] xl:bg-transparent xl:bg-gradient-to-r xl:from-[#18233F]/60 xl:via-[#18233F]/45 xl:to-transparent" />
         <HeroCopy eyebrow={eyebrow} title={title} description={description} />
       </div>
     </section>
