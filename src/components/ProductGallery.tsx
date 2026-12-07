@@ -110,7 +110,9 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
       const tallest = Math.min((window.innerHeight - 90) / HEADROOM, 700);
       const widest = (width - minLink * (PER_SCREEN + 1)) / PER_SCREEN;
       const height = Math.round(Math.max(200, Math.min(tallest, widest * 2.6)));
-      const wagonWidth = Math.max(60, Math.min(widest, height * 0.5));
+      // 20% más anchos que la proporción base; los enganches ceden ese espacio.
+      const base = Math.max(60, Math.min(widest, height * 0.5));
+      const wagonWidth = Math.min(base * 1.2, (width - (phone ? 20 : 36) * (PER_SCREEN + 1)) / PER_SCREEN);
       setSize({ width, height, wagonWidth, link: (width - wagonWidth * PER_SCREEN) / (PER_SCREEN + 1) });
     };
     measure();
@@ -168,7 +170,7 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
 
   const narrow = wagonWidth < 150;
   const shownPhoto = open === null ? undefined : photoAt(open);
-  const arrow = Math.max(28, Math.min(48, link - 6));
+  const arrow = Math.max(24, Math.min(48, link - 4));
   // Las flechas van sobre los enganches con los vagones que quedan fuera de pantalla.
   const arrowStyle = { width: arrow, height: arrow, bottom: wagonHeight - layout.coupler - arrow / 2 };  const id = `gallery-${title.replace(/\s/g, '-')}`;
 
