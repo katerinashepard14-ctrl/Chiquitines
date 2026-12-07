@@ -55,7 +55,7 @@ export default function EditorialHero({ mainImage, wideImage, galleryImages, eye
         <HeroCopy eyebrow={eyebrow} title={title} description={description} />
       </div>
 
-      <aside className="bg-brand-bg px-4 py-6 lg:hidden" aria-label="Conocé el interior del local">
+      <aside data-edge="top" className="bg-brand-bg px-4 py-6 lg:hidden" aria-label="Conocé el interior del local">
         <div className="mb-3 flex items-end justify-between gap-4">
           <div><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-blue">Nuestro espacio</span><h2 className="mt-1 font-display text-xl text-brand-text">Conocé el local</h2></div>
           <span className="text-[11px] font-extrabold tabular-nums text-[#7A6C61]">{activeIndex + 1} / {galleryImages.length}</span>

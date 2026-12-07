@@ -4,7 +4,7 @@ import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-text text-white py-16 px-4 border-t border-brand-blue-soft/20">
+    <footer data-edge="top" className="bg-brand-text text-white py-16 px-4 border-t border-brand-blue-soft/20">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
         
         {/* Logo and Tagline Column */}

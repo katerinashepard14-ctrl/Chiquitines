@@ -22,6 +22,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-brand-blue text-white shadow-md">
+      <span aria-hidden="true" data-edge="hang" className="pointer-events-none absolute left-0 top-full h-1.5 w-full bg-brand-blue" />
       <div className="w-full px-3 md:px-5 h-16 md:h-20 flex items-center justify-between">
         {/* LOGO */}
         <a href="#" className="shrink-0 transition-transform hover:scale-[1.03]">

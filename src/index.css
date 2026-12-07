@@ -79,6 +79,22 @@ html {
   border-color: transparent !important;
 }
 
+/* Cortes entre secciones: la sección se monta apenas sobre la anterior para dibujar el borde irregular */
+[data-edge="hang"] {
+  display: none;
+}
+
+.hand-buttons [data-edge="hang"] {
+  display: block;
+}
+
+.hand-buttons [data-edge="top"] {
+  position: relative;
+  margin-top: -2px;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
 /* El recorte irregular oculta el contorno de foco habitual */
 .hand-buttons [data-btn]:focus-visible {
   box-shadow: inset 0 0 0 4px #A5B9DD;

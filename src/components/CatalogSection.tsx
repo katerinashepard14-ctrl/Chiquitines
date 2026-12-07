@@ -115,7 +115,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   ] as const;
 
   return (
-    <section id="catalogo" className="overflow-x-clip py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
+    <section id="catalogo" data-edge="top" className="overflow-x-clip py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
       <div className="max-w-6xl mx-auto">
         {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">

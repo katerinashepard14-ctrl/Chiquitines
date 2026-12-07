@@ -76,7 +76,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   };
 
   return (
-    <section id="contacto" className="py-20 px-4 bg-brand-bg/30 relative">
+    <section id="contacto" data-edge="top" className="py-20 px-4 bg-brand-bg/30 relative">
       <div className="absolute top-0 right-0 w-80 h-80 bg-brand-lime rounded-full filter blur-3xl opacity-20 -z-10"></div>
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-blue-soft rounded-full filter blur-3xl opacity-20 -z-10"></div>
 

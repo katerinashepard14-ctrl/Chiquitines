@@ -7,13 +7,31 @@ import { PenLine } from 'lucide-react';
  *   "fill"       botón relleno (alcanza con recortar el contorno)
  *   "line"       botón claro, se le dibuja el marco en azul
  *   "line-light" botón sobre fondo oscuro, marco en blanco
+ *
+ * Y a los cortes entre secciones, con la misma ondulación, mediante data-edge:
+ *   "top"  borde superior de una sección
+ *   "hang" franja que cuelga debajo de la barra de navegación
  */
 const STORAGE_KEY = 'chiquitines-botones';
 const LINE_COLORS: Record<string, string> = { line: '#1D4999', 'line-light': '#FFFFFF' };
 
+const AMP = 0.98;
+
+/** Corte entre secciones: la misma onda de los botones, en línea horizontal. */
+function edgePath(width: number, height: number, kind: string) {
+  const wave = (x: number) => AMP * (0.65 * Math.sin((x / 32) * Math.PI * 2) + 0.35 * Math.sin((x / 14) * Math.PI * 2 + 2.7));
+  const base = kind === 'hang' ? height / 2 : AMP;
+  const points: string[] = [];
+  for (let x = 0; x < width + 3; x += 3) points.push(`${Math.min(x, width)} ${(base + wave(x)).toFixed(1)}`);
+
+  return kind === 'hang'
+    ? `M0 0L${width} 0L${points.reverse().join('L')}Z`
+    : `M${points.join('L')}L${width} ${height}L0 ${height}Z`;
+}
+
 /** Contorno de un rectángulo redondeado con una ondulación suave y estable. */
 function wobblyPath(width: number, height: number, radius: number, seed: number) {
-  const amp = 0.98;
+  const amp = AMP;
   const w = width - amp * 2;
   const h = height - amp * 2;
   const r = Math.max(4, Math.min(radius, w / 2, h / 2));
@@ -61,6 +79,10 @@ function wobblyPath(width: number, height: number, radius: number, seed: number)
 function draw(el: HTMLElement) {
   const { offsetWidth: width, offsetHeight: height } = el;
   if (!width || !height) return;
+  if (el.dataset.edge) {
+    el.style.clipPath = `path('${edgePath(width, height, el.dataset.edge)}')`;
+    return;
+  }
   const seed = [...(el.textContent || el.getAttribute('aria-label') || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
   const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 8;
   const path = wobblyPath(width, height, radius, seed);
@@ -108,7 +130,7 @@ export default function HandDrawnButtons() {
     const resize = new ResizeObserver((entries) => entries.forEach((entry) => draw(entry.target as HTMLElement)));
 
     const scan = () => {
-      document.querySelectorAll<HTMLElement>('[data-btn]').forEach((el) => {
+      document.querySelectorAll<HTMLElement>('[data-btn], [data-edge]').forEach((el) => {
         if (watched.has(el)) return;
         watched.add(el);
         resize.observe(el, { box: 'border-box' });

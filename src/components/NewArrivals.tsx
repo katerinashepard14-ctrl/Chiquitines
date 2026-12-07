@@ -12,7 +12,7 @@ export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (pro
   if (!items.length) return null;
 
   return (
-    <section id="nuevos-ingresos" className="overflow-hidden bg-white px-4 py-12">
+    <section id="nuevos-ingresos" data-edge="top" className="overflow-hidden bg-white px-4 py-12">
       <div className="mx-auto max-w-[1560px]">
         <h2 className="mb-8 text-center font-display text-2xl uppercase tracking-wide text-brand-blue md:text-4xl">Nuevos ingresos</h2>
 
