@@ -5,13 +5,15 @@ import { ProductCatalogItem } from '../types';
 import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
 import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
 import ProductGallery from './ProductGallery';
+import NewSticker from './NewSticker';
+import { NEW_ARRIVALS } from '../newArrivals';
 
 const AJUAR_IMAGES = Object.values(import.meta.glob('../../FotosSilvia/Ajuar/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 const BABY_IMAGES = Object.values(import.meta.glob('../../FotosSilvia/Bebes/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 const URBAN_IMAGES = Object.values(import.meta.glob('../../FotosSilvia/Ropa_Urbana/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 const SHOES_IMAGES = Object.values(import.meta.glob('../../FotosSilvia/Zapatos/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 
-const CATALOG_ITEMS: ProductCatalogItem[] = [
+export const CATALOG_ITEMS: ProductCatalogItem[] = [
   {
     id: '1', name: 'Ajuar de Nacimiento Premium', category: 'clothing', brand: 'Brotecitos', tag: 'Primer Ajuar',
     description: 'Ajuar de bienvenida confeccionado en dócil algodón pima. Incluye batita, ranita, gorrito, mitones y manta de algodón doble faz con finas terminaciones en picot. Se puede anexar body, babero y babita en el mismo estampado.',
@@ -142,6 +144,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => <motion.article layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} key={item.id} className="bg-white rounded-[32px] p-6 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between hover:shadow-md transition-all relative">
               <span className="absolute -top-2.5 left-5 bg-brand-blue text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">{item.id}. {item.tag}</span>
+              {item.id in NEW_ARRIVALS && <NewSticker className="-right-2 -top-6" />}
               <div><div className="flex justify-between items-start gap-3 mb-3 pt-2"><span className="text-[10px] uppercase font-bold tracking-widest text-[#7A6C61]">{item.category === 'clothing' ? 'Vestimenta' : item.category === 'footwear' ? 'Calzado' : item.category === 'linen' ? 'Blanquería' : 'Maternidad'}</span><span className="text-xs font-display font-bold text-brand-blue text-right">{item.brand}</span></div>
               <h3 className="text-lg font-display font-black text-brand-text mb-2">{item.name}</h3><p className="text-[#6B5E53] text-xs leading-relaxed mb-4">{item.description}</p>
               <div className="mb-4"><strong className="text-[11px] block mb-1">Talles disponibles:</strong><div className="flex flex-wrap gap-1">{item.sizes.map((size) => <span key={size} className="text-[10px] px-2.5 py-0.5 font-bold bg-brand-bg rounded-md border border-brand-blue-soft/20">{size}</span>)}</div></div>

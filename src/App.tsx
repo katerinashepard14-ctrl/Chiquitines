@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import EditorialHero from './components/EditorialHero';
 import { ProductCatalogItem } from './types';
 import WhyChooseUs from './components/WhyChooseUs';
+import NewArrivals from './components/NewArrivals';
 import HandDrawnButtons from './components/HandDrawnButtons';
 import HERO_MAIN_IMG from '../FotosSilvia/LocalNuevo/local-frente.jpg';
 import HERO_WIDE_IMG from '../FotosSilvia/LocalNuevo/local-frente-extendida.jpg';
@@ -53,6 +54,8 @@ export default function App() {
       />
 
       <WhyChooseUs />
+
+      <NewArrivals onSelectProduct={handleSelectProductForInquiry} />
 
       {/* Main Interactive Sections */}
       <CatalogSection onSelectProduct={handleSelectProductForInquiry} />
