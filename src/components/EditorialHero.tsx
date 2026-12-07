@@ -16,7 +16,7 @@ type HeroCopyProps = Pick<EditorialHeroProps, 'eyebrow' | 'title' | 'description
 function HeroCopy({ eyebrow, title, description }: HeroCopyProps) {
   return (
     <div className="relative z-10 w-full max-w-xl text-center text-white xl:max-w-none xl:text-left">
-      <p className="inline-flex max-w-lg items-center gap-2.5 rounded-3xl bg-brand-sky py-2 pl-2.5 pr-5 text-left text-[10px] font-bold uppercase leading-snug tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
+      <p className="inline-flex max-w-lg items-center gap-2.5 rounded-3xl bg-brand-sky py-[3.5px] pl-2.5 pr-5 text-left text-[10px] font-bold uppercase leading-snug tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
         {/* Sello como el de "New", con el pin de ubicación en rojo */}
         <span aria-hidden="true" className="relative flex h-[26px] w-[26px] flex-none rotate-12 items-center justify-center rounded-full border-2 border-white bg-brand-sky shadow-md ring-1 ring-brand-blue-soft/60 sm:h-[29px] sm:w-[29px]">
           <span className="absolute inset-px rounded-full border border-dashed border-brand-blue/30" />
