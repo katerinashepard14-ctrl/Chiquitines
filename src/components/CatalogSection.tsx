@@ -6,6 +6,9 @@ import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
 import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
 import ProductGallery from './ProductGallery';
 import NewSticker from './NewSticker';
+import BrandCharacter from './BrandCharacter';
+import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
+import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import { NEW_ARRIVALS } from '../newArrivals';
 
 const AJUAR_IMAGES = Object.values(import.meta.glob('../../FotosSilvia/Ajuar/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
@@ -114,11 +117,16 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   return (
     <section id="catalogo" className="py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
-          <p className="mt-1 font-display font-medium text-xl md:text-2xl text-brand-text">Nuestros chiquitines</p>
+        {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">
+          <BrandCharacter src={NINO_SALTANDO} from={-50} className="relative z-10 w-full max-w-[130px] justify-self-end md:max-w-[150px]" />
+          <div className="text-center pb-8">
+            <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
+            <p className="mt-1 font-display font-medium text-xl md:text-2xl text-brand-text">Nuestros chiquitines</p>
+          </div>
+          <BrandCharacter src={BEBE_GATEANDO} from={60} hover={{ x: -14 }} className="relative z-10 w-full max-w-[150px] justify-self-start md:max-w-[200px]" />
         </div>
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 mt-1 mb-12">
           {tabs.map((tab) => <button key={tab.id} data-btn={activeTab === tab.id ? 'fill' : 'line'} onClick={() => setActiveTab(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${activeTab === tab.id ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>)}
         </div>
         {(activeTab === 'all' || activeTab === 'clothing') && (

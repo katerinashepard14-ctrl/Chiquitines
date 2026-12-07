@@ -1,29 +1,11 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import { ProductCatalogItem } from '../types';
 import { NEW_ARRIVALS } from '../newArrivals';
 import { CATALOG_ITEMS } from './CatalogSection';
 import NewSticker from './NewSticker';
-
-/** Personaje de la marca: entra desde su lado al llegar a la sección y da un saltito al pasar el mouse. */
-function Character({ src, from, className }: { src: string; from: number; className: string }) {
-  const still = useReducedMotion();
-  return (
-    <motion.img
-      src={src}
-      alt=""
-      aria-hidden="true"
-      initial={still ? false : { opacity: 0, x: from }}
-      whileInView={{ opacity: 1, x: 0 }}
-      whileHover={still ? undefined : { y: -10 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ type: 'spring', stiffness: 120, damping: 14 }}
-      className={`h-auto w-[42%] max-w-[170px] flex-none xl:w-[15vw] xl:max-w-[230px] ${className}`}
-    />
-  );
-}
+import BrandCharacter from './BrandCharacter';
 
 export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (product: ProductCatalogItem) => void }) {
   const items = CATALOG_ITEMS.filter((item) => item.id in NEW_ARRIVALS);
@@ -36,7 +18,7 @@ export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (pro
 
         {/* En escritorio, un personaje a cada lado mirando las tarjetas; en pantallas chicas, debajo. */}
         <div className="flex flex-wrap items-end justify-between gap-y-8 xl:flex-nowrap xl:gap-x-5">
-        <Character src={NENA_RULOS} from={-60} className="order-2 xl:order-1" />
+        <BrandCharacter src={NENA_RULOS} from={-60} className="order-2 w-[42%] max-w-[170px] flex-none xl:w-[15vw] xl:max-w-[230px] xl:order-1" />
         <ul className="order-1 grid w-full grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-6 xl:order-2 xl:w-auto xl:max-w-5xl xl:flex-1">
           {items.map((item) => (
             <li key={item.id} className="relative flex flex-col rounded-[28px] border border-brand-blue-soft/30 bg-brand-bg p-3 shadow-xs">
@@ -50,7 +32,7 @@ export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (pro
             </li>
           ))}
         </ul>
-        <Character src={NENA_SENALANDO} from={60} className="order-3" />
+        <BrandCharacter src={NENA_SENALANDO} from={60} className="order-3 w-[42%] max-w-[170px] flex-none xl:w-[15vw] xl:max-w-[230px]" />
         </div>
       </div>
     </section>
