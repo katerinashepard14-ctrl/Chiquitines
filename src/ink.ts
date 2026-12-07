@@ -103,20 +103,56 @@ export function dashes(points: Point[], dash: number, gap: number): Point[][] {
   return parts.filter((part) => part.length > 1);
 }
 
-/** Textura de fondo: circulitos, rayitas y destellos sueltos, con el mismo trazo. */
-function texture() {
-  const circle = (cx: number, cy: number, r: number) =>
-    ink(Array.from({ length: 20 }, (_, i): Point => [cx + r * Math.cos((i / 20) * 2 * Math.PI), cy + r * Math.sin((i / 20) * 2 * Math.PI)]), 2.4, cx, true);
-  const stroke = (...pts: Point[]) => ink(pts, 2.4, pts[0][0]);
-  const star = (x: number, y: number) =>
-    stroke([x, y - 8], [x, y - 3]) + stroke([x, y + 3], [x, y + 8]) + stroke([x - 8, y], [x - 3, y]) + stroke([x + 3, y], [x + 8, y]);
-  const marks = [
-    circle(34, 40, 6), circle(212, 118, 4.5), circle(96, 236, 5), circle(262, 262, 7),
-    stroke([140, 38], [147, 33], [156, 34]), stroke([40, 140], [44, 148], [52, 151]), stroke([178, 208], [187, 205], [193, 197]), stroke([250, 38], [253, 47], [250, 55]),
-    star(118, 122), star(232, 190), star(56, 280),
-  ].join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><path fill="#1D4999" fill-opacity="0.17" fill-rule="evenodd" d="${marks}"/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+/** Textura de papel (grano, fibras y manchas muy suaves) para el fondo y las nubes. */
+function paper(size = 300) {
+  if (typeof document === 'undefined') return '';
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d');
+  if (!g) return '';
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // Cada marca se repite en los bordes opuestos para que el mosaico no muestre empalmes.
+  const wrapped = (draw: () => void) => {
+    for (const dx of [-size, 0, size]) {
+      for (const dy of [-size, 0, size]) {
+        g.save();
+        g.translate(dx, dy);
+        draw();
+        g.restore();
+      }
+    }
+  };
+  for (let i = 0; i < 60; i++) {
+    const [x, y, r] = [random() * size, random() * size, 18 + random() * 45];
+    const tone = random() > 0.5 ? '120,110,90' : '255,255,255';
+    wrapped(() => {
+      const blot = g.createRadialGradient(x, y, 0, x, y, r);
+      blot.addColorStop(0, `rgba(${tone},0.05)`);
+      blot.addColorStop(1, `rgba(${tone},0)`);
+      g.fillStyle = blot;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
+    });
+  }
+  for (let i = 0; i < 14000; i++) {
+    g.fillStyle = random() > 0.45 ? `rgba(85,80,75,${0.04 + random() * 0.1})` : `rgba(255,255,255,${0.35 + random() * 0.5})`;
+    const grain = random() > 0.93 ? 2 : 1;
+    g.fillRect(Math.floor(random() * size), Math.floor(random() * size), grain, grain);
+  }
+  g.lineWidth = 0.7;
+  for (let i = 0; i < 420; i++) {
+    const [x, y, a, length] = [random() * size, random() * size, random() * Math.PI * 2, 4 + random() * 11];
+    const bend = (random() - 0.5) * 5;
+    g.strokeStyle = `rgba(100,90,80,${0.07 + random() * 0.1})`;
+    wrapped(() => {
+      g.beginPath();
+      g.moveTo(x, y);
+      g.quadraticCurveTo(x + (Math.cos(a) * length) / 2 + bend, y + (Math.sin(a) * length) / 2 - bend, x + Math.cos(a) * length, y + Math.sin(a) * length);
+      g.stroke();
+    });
+  }
+  return canvas.toDataURL('image/png');
 }
 
-export const TEXTURE = texture();
+export const PAPER_SIZE = 300;
+export const PAPER = paper(PAPER_SIZE);

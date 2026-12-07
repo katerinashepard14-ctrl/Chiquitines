@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import GLOBO from '../assets/illustrations/globo.svg';
@@ -7,7 +7,7 @@ import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
-import { INK_UNITS, Point, TEXTURE, bezierPoints, dashes, ink, roundedRect } from '../ink';
+import { INK_UNITS, PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink, roundedRect } from '../ink';
 import { NEW_ARRIVALS } from '../newArrivals';
 import { PhotoGroup, PhotoInfo, photoInfo } from '../photoInfo';
 import NewSticker from './NewSticker';
@@ -16,6 +16,7 @@ export type BalloonGallery = { group: PhotoGroup; eyebrow?: string; title: strin
 
 const BLUE = '#1D4999';
 const RED = '#FF0000';
+const SHEET = '#F6F8FD'; // color del papel de fondo
 const CLOUD =
   'M38 92C15 95 2 77 14 62C0 47 11 27 36 32C39 11 69 2 88 18C105 1 141 4 150 26C176 18 199 35 188 56C203 72 189 96 162 90C151 106 119 109 104 96C87 110 52 108 38 92Z';
 const CLOUD_POINTS = bezierPoints(CLOUD).slice(0, -1);
@@ -25,10 +26,8 @@ const NEW_PHOTOS = new Set(Object.values(NEW_ARRIVALS));
  * Todos los dibujos comparten las unidades del vector original: con una sola escala
  * (px por unidad) personajes, globo, nubes, marcos y recorrido quedan con el mismo grosor.
  */
-const artScale = (width: number) => {
-  const scale = Math.max(0.46, Math.min(1, width / 1300));
-  return scale > 0.5 ? scale * 0.9 : scale; // en pantallas anchas los chicos entran en una fila
-};
+// `width` es el de la columna: desde 640 px los cinco chicos entran siempre en una sola fila.
+const artScale = (width: number) => (width < 640 ? 0.46 : Math.min(0.72, (width - 40) / 1300));
 const lineFor = (scale: number) => Math.max(1.8, scale * INK_UNITS);
 
 /** Tamaño en px de un elemento, para dibujar el trazo a escala real. */
@@ -47,22 +46,27 @@ function useSize<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
-/** Nube: solo el marco azul (rellena únicamente en las flechas). */
-function Cloud({ line, fill, seed = 1 }: { line: number; fill?: string; seed?: number }) {
+/** Nube de papel con el marco azul (el papel es azul solo en las flechas). */
+function Cloud({ line, fill = SHEET, seed = 1 }: { line: number; fill?: string; seed?: number }) {
   const [ref, { width, height }] = useSize<HTMLSpanElement>();
+  const paper = `papel-${useId().replace(/:/g, '')}`;
   const points = CLOUD_POINTS.map(([x, y]): Point => [(x / 200) * width, (y / 110) * height]);
+  const shape = `M${points.map((p) => p.join(' ')).join('L')}Z`;
   return (
     <span ref={ref} aria-hidden="true" className="absolute inset-0 block">
       {width > 0 && (
         <svg width={width} height={height} className="block overflow-visible">
-          {fill && <path d={`M${points.map((p) => p.join(' ')).join('L')}Z`} fill={fill} />}
+          <pattern id={paper} patternUnits="userSpaceOnUse" width={PAPER_SIZE} height={PAPER_SIZE}>
+            <image href={PAPER} width={PAPER_SIZE} height={PAPER_SIZE} />
+          </pattern>
+          <path d={shape} fill={fill} />
+          <path d={shape} fill={`url(#${paper})`} />
           <path d={ink(points, line, seed, true)} fill={BLUE} fillRule="evenodd" />
         </svg>
       )}
     </span>
   );
 }
-
 function CloudArrow({ direction, disabled, line, label, onClick }: { direction: -1 | 1; disabled: boolean; line: number; label: string; onClick: () => void }) {
   const Icon = direction < 0 ? ChevronLeft : ChevronRight;
   return (
@@ -71,10 +75,10 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`absolute top-1/2 z-20 grid h-9 w-12 -translate-y-1/2 cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-12 md:w-16 ${direction < 0 ? 'left-0' : 'right-0'}`}
+      className={`absolute top-1/2 z-20 grid h-7 w-9 -translate-y-1/2 cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-[34px] md:w-[45px] ${direction < 0 ? 'left-0' : 'right-0'}`}
     >
       <Cloud line={line} fill={BLUE} seed={direction + 3} />
-      <Icon className="relative h-5 w-5 md:h-6 md:w-6" strokeWidth={3} />
+      <Icon className="relative h-4 w-4 md:h-5 md:w-5" strokeWidth={3} />
     </button>
   );
 }
@@ -83,10 +87,13 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
  * Foto con marco irregular. Al pasar el mouse (o tocar) se tiñe de azul al 50%
  * y muestra nombre, talles y colores, como los sellos de "por qué nos eligen".
  */
-function PhotoCard({ src, alt, info, line, seed }: { src: string; alt: string; info: PhotoInfo; line: number; seed: number }) {
+function PhotoCard({ src, alt, info, line, seed, isNew }: { src: string; alt: string; info: PhotoInfo; line: number; seed: number; isNew: boolean }) {
   const [ref, { width, height }] = useSize<HTMLButtonElement>();
   const [open, setOpen] = useState(false);
-  const outline = width > 0 ? roundedRect(line, line, width - line * 2, height - line * 2, Math.min(28, width * 0.09)) : [];
+  const radius = Math.min(28, width * 0.09);
+  const outline = width > 0 ? roundedRect(line, line, width - line * 2, height - line * 2, radius) : [];
+  // Punto del marco en la esquina superior derecha: ahí va el centro del sello.
+  const corner = line + radius * 0.29;
   const clip = outline.length ? `path('M${outline.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z')` : undefined;
 
   return (
@@ -102,10 +109,10 @@ function PhotoCard({ src, alt, info, line, seed }: { src: string; alt: string; i
       <span className="absolute inset-0 block overflow-hidden bg-white" style={{ clipPath: clip }}>
         <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
         <span className={`absolute inset-0 flex flex-col items-center justify-center gap-2 bg-brand-blue/50 px-4 text-center text-white transition-opacity duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-hover:opacity-100 group-focus-visible:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>
-          <span className="font-display text-xl leading-tight md:text-2xl" style={{ fontWeight: 600 }}>{info.model}</span>
+          <span className="font-display text-xl leading-tight md:text-2xl" style={{ fontWeight: 300 }}>{info.model}</span>
           {[['Talles', info.sizes], ['Colores', info.colors]].map(([label, value]) => (
             <span key={label} className="text-sm leading-snug">
-              <b className="block text-[10px] uppercase tracking-[0.16em]">{label}</b>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em]">{label}</span>
               {value}
             </span>
           ))}
@@ -115,6 +122,11 @@ function PhotoCard({ src, alt, info, line, seed }: { src: string; alt: string; i
         <svg aria-hidden="true" width={width} height={height} className="pointer-events-none absolute left-0 top-0 overflow-visible">
           <path d={ink(outline, line, seed, true)} fill={BLUE} fillRule="evenodd" />
         </svg>
+      )}
+      {isNew && width > 0 && (
+        <span className="pointer-events-none absolute h-0 w-0" style={{ right: corner, top: corner }}>
+          <NewSticker className="-left-7 -top-7" />
+        </span>
       )}
     </button>
   );
@@ -140,17 +152,17 @@ function Photos({ gallery, line }: { gallery: BalloonGallery; line: number }) {
     const track = trackRef.current;
     if (!track) return;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({ left: direction * (track.clientWidth + gap), behavior: 'smooth' });
+    const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    track.scrollBy({ left: direction * (track.clientWidth - padding * 2 + gap), behavior: 'smooth' });
   };
 
   return (
-    <div className="relative mx-auto max-w-6xl px-12 md:px-24">
+    <div className="relative px-12 md:px-20">
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
-      <div ref={trackRef} onScroll={update} className="gallery-scroll flex snap-x snap-mandatory gap-3 overflow-x-auto py-3 md:gap-10" aria-label={`Galería de ${gallery.title}`}>
+      <div ref={trackRef} onScroll={update} className="gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7" aria-label={`Galería de ${gallery.title}`}>
         {gallery.images.map((src, index) => (
-          <div key={src} className="relative w-full flex-none snap-start md:w-[calc((100%-5rem)/3)]">
-            <PhotoCard src={src} alt={`${gallery.title}, foto ${index + 1} de ${gallery.images.length}`} info={photoInfo(gallery.group, src, index)} line={line} seed={index + 1} />
-            {NEW_PHOTOS.has(src) && <NewSticker className="right-1 top-1" />}
+          <div key={src} className="relative w-full flex-none snap-start md:w-[calc((100%-4rem)/3)]">
+            <PhotoCard src={src} alt={`${gallery.title}, foto ${index + 1} de ${gallery.images.length}`} info={photoInfo(gallery.group, src, index)} line={line} seed={index + 1} isNew={NEW_PHOTOS.has(src)} />
           </div>
         ))}
       </div>
@@ -162,16 +174,16 @@ function Photos({ gallery, line }: { gallery: BalloonGallery; line: number }) {
 /** Título de la sección dentro de una nube, alternando a izquierda y derecha. */
 function TitleCloud({ gallery, right, line }: { gallery: BalloonGallery; right: boolean; line: number }) {
   return (
-    <div className={`mx-auto mb-6 flex max-w-6xl items-end px-2 md:px-20 ${right ? 'flex-row-reverse' : ''}`}>
-      <div data-cloud className="relative w-[min(78%,34rem)] px-9 py-8 text-center md:px-16 md:py-12">
+    <div className={`mb-2 flex items-end px-2 md:px-16 ${right ? 'flex-row-reverse' : ''}`}>
+      <div className="relative w-[min(62%,23.8rem)] px-6 py-5 text-center md:px-10 md:py-7">
         <Cloud line={line} seed={right ? 4 : 2} />
         <div className="relative">
           {gallery.eyebrow && <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-brand-blue md:text-[11px]">{gallery.eyebrow}</span>}
-          <h3 className="font-display text-base leading-tight text-brand-blue md:text-2xl" style={{ fontWeight: 300 }}>{gallery.title}</h3>
+          <h3 className="font-display text-sm leading-tight text-brand-blue md:text-xl" style={{ fontWeight: 300 }}>{gallery.title}</h3>
           <p className="sr-only">{gallery.description}</p>
         </div>
       </div>
-      <div data-cloud aria-hidden="true" className="relative mb-1 h-10 w-16 md:h-20 md:w-36">
+      <div aria-hidden="true" className="relative mb-1 h-7 w-11 md:h-14 md:w-[101px]">
         <Cloud line={line} seed={5} />
       </div>
     </div>
@@ -189,22 +201,21 @@ const KIDS = [
 
 // Nubes del paisaje: posición en % y ancho en unidades de dibujo.
 const SKY = [
-  { left: '3%', top: '6%', width: 230 },
-  { left: '24%', top: '22%', width: 140 },
-  { left: '70%', top: '2%', width: 260 },
-  { left: '88%', top: '30%', width: 110 },
+  { left: '3%', top: '8%', width: 161 },
+  { left: '23%', top: '34%', width: 98 },
+  { left: '70%', top: '2%', width: 182 },
+  { left: '89%', top: '40%', width: 77 },
 ];
-
 function Playground({ scale, line, launchRef }: { scale: number; line: number; launchRef: React.RefObject<HTMLSpanElement | null> }) {
   const still = useReducedMotion();
   const [groundRef, ground] = useSize<HTMLDivElement>();
   return (
-    <div className="relative mx-auto max-w-6xl px-2">
-      <div className="relative" style={{ height: 250 * scale }}>
+    <div className="relative px-2">
+      <div className="relative" style={{ height: 130 * scale }}>
         {SKY.map((cloud, i) => (
           <motion.div
             key={cloud.left}
-            data-cloud
+           
             aria-hidden="true"
             className="absolute"
             style={{ left: cloud.left, top: cloud.top, width: cloud.width * scale, height: cloud.width * scale * 0.55 }}
@@ -215,7 +226,7 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
           </motion.div>
         ))}
       </div>
-      <div className="flex flex-wrap items-end justify-center gap-x-1">
+      <div className="flex flex-wrap items-end justify-center gap-x-1 sm:flex-nowrap">
         {KIDS.map((kid, i) => {
           if (!kid.src) return <span key="despegue" ref={launchRef} aria-hidden="true" className="block h-1" style={{ width: kid.width * scale }} />;
           const image = <img src={kid.src} alt={kid.alt} className="relative z-10 block h-auto" style={{ width: kid.width * scale }} />;
@@ -224,7 +235,7 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
           return (
             <motion.div key={kid.alt} className="flex flex-col items-center" animate={still ? undefined : { y: [0, -10, 0] }} transition={{ duration: 3.5 + i * 0.3, repeat: Infinity, ease: 'easeInOut' }}>
               {image}
-              <div aria-hidden="true" className="relative" style={{ width: kid.width * scale * 1.05, height: 100 * scale, marginTop: -8 * scale }}>
+              <div aria-hidden="true" className="relative" style={{ width: kid.width * scale * 0.735, height: 70 * scale, marginTop: -6 * scale }}>
                 <Cloud line={line} seed={i + 2} />
               </div>
             </motion.div>
@@ -257,7 +268,7 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
-  const [map, setMap] = useState({ width: 0, height: 0, route: '', clouds: [] as { x: number; y: number; width: number; height: number }[] });
+  const [map, setMap] = useState({ width: 0, height: 0, route: '' });
   const still = useReducedMotion();
 
   const scale = artScale(map.width || 1300);
@@ -292,18 +303,13 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
         const x = launch.left - base.left + launch.width / 2;
         const y = launch.top - base.top;
         // Baja derecho por el hueco entre los chicos, sin pasarles por encima.
-        points.push([x + width * 0.1, y - 520 * size], [x, y - 330 * size], [x, y - 160 * size], [x, y]);
+        points.push([x + width * 0.1, y - 420 * size], [x, y - 300 * size], [x, y - 150 * size], [x, y]);
       }
       const stroke = lineFor(size);
       const route = dashes(bezierPoints(smooth(points), 40), stroke * 5.5, stroke * 4)
         .map((part, i) => ink(part, stroke, i + 1))
         .join('');
-      // El recorrido pasa por detrás de las nubes: como no tienen relleno, se recorta ahí.
-      const clouds = (Array.from(root.querySelectorAll('[data-cloud]')) as HTMLElement[]).map((node) => {
-        const box = node.getBoundingClientRect();
-        return { x: box.left - base.left, y: box.top - base.top, width: box.width, height: box.height };
-      });
-      setMap({ width, height: root.offsetHeight, route, clouds });
+      setMap({ width, height: root.offsetHeight, route });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -317,7 +323,7 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
       const root = rootRef.current;
       const route = routeRef.current;
       if (!root || !route) return;
-      const seen = window.innerHeight * 0.75 - root.getBoundingClientRect().top;
+      const seen = window.innerHeight * 0.92 - root.getBoundingClientRect().top;
       route.style.clipPath = still ? 'none' : `inset(0 0 ${Math.max(0, root.offsetHeight - seen)}px 0)`;
     };
     reveal();
@@ -330,15 +336,10 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
   }, [map, still]);
 
   return (
-    <div ref={rootRef} className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip md:mb-20" style={{ backgroundImage: TEXTURE }}>
+    <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20" style={{ backgroundColor: SHEET, backgroundImage: `url(${PAPER})` }}>
+    <div ref={rootRef} className="relative mx-auto max-w-[960px]">
       <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0">
-        <mask id="ruta-sin-nubes" maskUnits="userSpaceOnUse" x="0" y="0" width={map.width} height={map.height}>
-          <rect width={map.width} height={map.height} fill="#fff" />
-          {map.clouds.map((cloud, i) => (
-            <path key={i} d={CLOUD} fill="#000" transform={`translate(${cloud.x} ${cloud.y}) scale(${cloud.width / 200} ${cloud.height / 110})`} />
-          ))}
-        </mask>
-        <path d={map.route} fill={RED} mask="url(#ruta-sin-nubes)" />
+        <path d={map.route} fill={RED} />
       </svg>
 
       <motion.img
@@ -351,7 +352,7 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
       />
 
       {galleries.map((gallery, i) => (
-        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-10 md:pb-16" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 768 ? 0.95 : 0.55) : 0 }}>
+        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : 0.68) : 0 }}>
           <TitleCloud gallery={gallery} right={i % 2 === 1} line={line} />
           <div data-row className="relative">
             <Photos gallery={gallery} line={line} />
@@ -359,9 +360,10 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
         </section>
       ))}
 
-      <div className="relative" style={{ paddingTop: 40 * scale }}>
+      <div className="relative">
         <Playground scale={scale} line={line} launchRef={launchRef} />
       </div>
+    </div>
     </div>
   );
 }
