@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import { Heart, Footprints, ShieldCheck, Gem } from 'lucide-react';
+
+const REASONS = [
+  { title: 'Trayectoria de amor', Icon: Heart, tilt: '-rotate-3', text: 'Desde 2007 te ayudamos a vestir con ternura y confort a los más pequeños de la familia.' },
+  { title: 'De prematuros a 8 años', Icon: Gem, tilt: 'rotate-2', text: 'Encontrá todos los talles, mudas completas, ropa de vestir y vestimenta urbana.' },
+  { title: 'Calzado', Icon: Footprints, tilt: '-rotate-2', text: 'Antideslizante para no caminantes (14 a 17) y anatómico para caminantes (18 a 26).' },
+  { title: 'Blanquería', Icon: ShieldCheck, tilt: 'rotate-3', text: 'Bolsos y mochilas maternales impermeables, cambiadores, sábanas y más accesorios.' },
+];
+
+/** Sellos de "por qué nos eligen": ícono y título; al pasar el mouse o tocar, pasan a negativo con la descripción. */
+export default function WhyChooseUs() {
+  // En pantallas táctiles no hay hover: se abre y se cierra tocando.
+  const [openTitle, setOpenTitle] = useState<string | null>(null);
+
+  return (
+    <section id="ventajas" className="relative z-20 border-b-2 border-brand-bg bg-white px-4 py-10">
+      <h2 className="mb-6 text-center font-display text-2xl tracking-tight text-brand-text md:text-3xl">¿Por qué las familias nos eligen?</h2>
+
+      <ul className="mx-auto grid max-w-4xl grid-cols-2 justify-items-center gap-3 md:grid-cols-4 md:gap-6">
+        {REASONS.map(({ title, Icon, tilt, text }) => {
+          const open = openTitle === title;
+          return (
+            <li key={title} className="w-full max-w-48">
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpenTitle(open ? null : title)}
+                onBlur={() => setOpenTitle(null)}
+                onMouseLeave={() => setOpenTitle(null)}
+                className={`group relative block aspect-square w-full cursor-pointer rounded-full border-4 border-white bg-brand-sky shadow-md ring-1 ring-brand-blue-soft/60 transition duration-300 hover:rotate-0 hover:bg-brand-blue hover:shadow-lg focus-visible:rotate-0 focus-visible:bg-brand-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue ${open ? 'rotate-0 !bg-brand-blue' : tilt}`}
+              >
+                <span aria-hidden="true" className="absolute inset-1.5 rounded-full border-2 border-dashed border-brand-blue/30 group-hover:border-white/40 group-focus-visible:border-white/40" />
+
+                <span className={`absolute inset-0 flex flex-col items-center justify-center gap-2 px-5 text-brand-blue transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 ${open ? 'opacity-0' : ''}`}>
+                  <Icon className="h-10 w-10 md:h-12 md:w-12" strokeWidth={1.75} />
+                  <span className="font-display text-sm leading-tight md:text-base">{title}</span>
+                </span>
+
+                <span className={`absolute inset-0 flex items-center justify-center px-4 text-[11px] leading-snug text-white transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:px-5 md:text-xs ${open ? 'opacity-100' : 'opacity-0'}`}>
+                  {text}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
