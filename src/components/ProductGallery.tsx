@@ -16,12 +16,17 @@ type GalleryProps = {
 const PER_SCREEN = 3;
 const HEADROOM = 1.18; // aire sobre los vagones para el humo y las flechas
 
-function InfoText({ info }: { info: PhotoInfo }) {
+/** Ficha del producto: nombre primero y, debajo, talles y colores con su rótulo. */
+function ProductInfo({ info, size }: { info: PhotoInfo; size: number }) {
   return (
     <>
-      <span className="font-display text-sm leading-tight md:text-lg">{info.model}</span>
-      <span className="leading-snug"><b>Talles:</b> {info.sizes}</span>
-      <span className="leading-snug"><b>Colores:</b> {info.colors}</span>
+      <span className="font-display leading-tight" style={{ fontWeight: 600, fontSize: size * 1.35 }}>{info.model}</span>
+      {[['Talles', info.sizes], ['Colores', info.colors]].map(([label, value]) => (
+        <span key={label} className="leading-tight" style={{ fontSize: size }}>
+          <b className="mr-1.5 uppercase tracking-wider opacity-70" style={{ fontSize: size * 0.78 }}>{label}</b>
+          {value}
+        </span>
+      ))}
     </>
   );
 }
@@ -31,18 +36,16 @@ type Photo = { src: string; info: PhotoInfo; alt: string };
 type WagonProps = {
   width: number;
   height: number;
+  link: number;
   photo?: Photo;
-  /** Nombre de la sección: lo lleva el vagón del medio de cada pantalla. */
-  title?: string;
   load: boolean;
   active: boolean;
-  shown: boolean;
   narrow: boolean;
-  onHover: (hovering: boolean) => void;
+  expanded: boolean;
   onToggle: () => void;
 };
 
-function Wagon({ width, height, photo, title, load, active, shown, narrow, onHover, onToggle }: WagonProps) {
+function Wagon({ width, height, link, photo, load, active, narrow, expanded, onToggle }: WagonProps) {
   const { gap, window: win, line, band, stroke } = wagonLayout(width, height);
   // La foto asoma por el hueco de la ventana: va debajo del dibujo, que le pone el marco.
   const box = { left: win.left - stroke / 2, top: win.top - stroke / 2, width: win.width + stroke, height: win.height + stroke, borderRadius: win.radius };
@@ -50,81 +53,74 @@ function Wagon({ width, height, photo, title, load, active, shown, narrow, onHov
   return (
     <div className="relative flex-none" style={{ width, height }}>
       {photo ? (
-        <button
-          type="button"
-          tabIndex={active ? 0 : -1}
-          aria-label={`${photo.alt}. ${photo.info.model}. Talles: ${photo.info.sizes}. Colores: ${photo.info.colors}`}
-          aria-expanded={shown}
-          onClick={onToggle}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && onHover(true)}
-          onPointerLeave={(e) => e.pointerType === 'mouse' && onHover(false)}
-          onFocus={(e) => e.currentTarget.matches(':focus-visible') && onHover(true)}
-          onBlur={() => onHover(false)}
-          className="absolute cursor-pointer overflow-hidden bg-brand-sky focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-          style={box}
-        >
-          {load && <img src={photo.src} alt="" className="h-full w-full object-cover" />}
-          <span className={`absolute inset-0 flex flex-col items-center justify-center gap-2 bg-brand-blue px-3 text-center text-xs text-white transition-opacity duration-300 md:text-sm ${shown && !narrow ? 'opacity-100' : 'opacity-0'}`}>
-            <InfoText info={photo.info} />
-          </span>
-        </button>
+        <div className="absolute overflow-hidden bg-brand-sky" style={box}>
+          {load && <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" />}
+          {/* En celular la ficha no entra entera en el vagón: se abre tocando la foto. */}
+          {narrow && (
+            <button type="button" tabIndex={active ? 0 : -1} aria-expanded={expanded} aria-label={`Ver talles y colores de ${photo.info.model}`} onClick={onToggle} className="absolute inset-0 cursor-pointer" />
+          )}
+        </div>
       ) : (
         <div className="absolute flex items-center justify-center bg-brand-blue" style={box}>
           <img src={ISO_CH} alt="" aria-hidden="true" className="w-3/5" />
         </div>
       )}
 
-      <WagonArt width={width} height={height} />
+      <WagonArt width={width} height={height} link={link} />
 
-      {title && (
-        <p
-          aria-hidden="true"
-          className="absolute z-30 flex items-center justify-center text-center font-display text-brand-blue"
-          style={{ left: gap + 3, width: width - gap * 2 - 6, top: line + 2, height: band - 2, fontWeight: 300, fontSize: Math.max(11, Math.min(28, width * 0.056)), lineHeight: 1.05 }}
+      {photo && (
+        <div
+          className="pointer-events-none absolute z-20 flex flex-col items-center justify-center gap-1 overflow-hidden text-center text-brand-blue"
+          style={{ left: gap + stroke, width: width - (gap + stroke) * 2, top: line + stroke / 2, height: band - stroke }}
         >
-          {title}
-        </p>
+          {narrow
+            ? <span className="px-0.5 font-display leading-tight" style={{ fontWeight: 600, fontSize: 11 }}>{photo.info.model}</span>
+            : <ProductInfo info={photo.info} size={Math.max(11, Math.min(15, width * 0.048))} />}
+        </div>
       )}
     </div>
   );
 }
-
 /** Galería en tren: la locomotora cruza la pantalla y deja tres vagones, uno por producto. */
 export default function ProductGallery({ eyebrow, title, description, images, group }: GalleryProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { once: true, amount: 0.6 });
   const still = useReducedMotion();
-  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [size, setSize] = useState({ width: 0, height: 0, wagonWidth: 0, link: 0 });
   const [page, setPage] = useState(0);
   const [arrived, setArrived] = useState(false);
-  // En pantallas táctiles no hay hover: la información se abre y se cierra tocando.
+  // En celular, ficha abierta al tocar una foto.
   const [open, setOpen] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
   const touchStart = useRef<number | null>(null);
 
   const pages = Math.ceil(images.length / PER_SCREEN);
-  const wagonWidth = size.width / PER_SCREEN; // siempre tres vagones unidos en pantalla
-  const wagonHeight = size.height;
+  const { height: wagonHeight, wagonWidth, link } = size;
   const layout = wagonLayout(wagonWidth || 1, wagonHeight || 1);
   const loco = locoSize(wagonHeight || 1, layout.stroke);
   const stageHeight = wagonHeight * HEADROOM;
+  const pageWidth = PER_SCREEN * (wagonWidth + link); // lo que avanza el tren con cada flecha
 
-  // Los vagones son grandes, pero siempre entran enteros en el alto de la pantalla.
+  // Vagones altos y angostos, que entran enteros en la pantalla. Los tramos de enganche de los
+  // bordes miden lo mismo que los del medio, así el vagón vecino queda justo fuera de la vista.
   useEffect(() => {
     const measure = () => {
       const width = stageRef.current?.clientWidth ?? 0;
-      const height = Math.round(Math.max(200, Math.min((window.innerHeight - 90) / HEADROOM, (width / PER_SCREEN) * 1.8, 700)));
-      setSize({ width, height });
+      const phone = width < 640;
+      const minLink = phone ? 34 : 76;
+      const tallest = Math.min((window.innerHeight - 90) / HEADROOM, 700);
+      const widest = (width - minLink * (PER_SCREEN + 1)) / PER_SCREEN;
+      const height = Math.round(Math.max(200, Math.min(tallest, widest * 2.6)));
+      const wagonWidth = Math.max(60, Math.min(widest, height * 0.5));
+      setSize({ width, height, wagonWidth, link: (width - wagonWidth * PER_SCREEN) / (PER_SCREEN + 1) });
     };
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, []);
-
   // Posición de la fila de vagones; la locomotora va enganchada adelante.
   const trackX = useMotionValue(100000);
   // El título se borra por donde ya pasó el frente de la locomotora.
-  const titleClip = useTransform(trackX, (x) => `inset(0 ${Math.max(0, size.width - (x - loco.width))}px 0 0)`);
+  const titleClip = useTransform(trackX, (x) => `inset(0 ${Math.max(0, size.width - (x + link / 2 - loco.width))}px 0 0)`);
 
   // Las ruedas giran según cuánto avanzó el tren.
   useEffect(() => {
@@ -156,14 +152,13 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
   // Al pasar de pantalla (o cambiar de tamaño) se mueve el tren completo.
   useEffect(() => {
     if (!arrived) return;
-    const move = animate(trackX, -page * size.width, still ? { duration: 0 } : { duration: 1.8, ease: [0.45, 0, 0.2, 1] });
+    const move = animate(trackX, -page * pageWidth, still ? { duration: 0 } : { duration: 1.8, ease: [0.45, 0, 0.2, 1] });
     return () => move.stop();
-  }, [arrived, page, size, still, trackX]);
+  }, [arrived, page, pageWidth, still, trackX]);
 
   const goTo = (next: number) => {
     setArrived(true);
     setOpen(null);
-    setHover(null);
     setPage(Math.max(0, Math.min(next, pages - 1)));
   };
 
@@ -171,11 +166,11 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
     ? { src: images[index], info: photoInfo(group, images[index], index), alt: `${title}, foto ${index + 1} de ${images.length}` }
     : undefined;
 
-  // Con ventanas chicas, la información se muestra a lo ancho de la pantalla para poder leerse.
-  const narrow = layout.window.width < 150;
-  const shown = hover ?? open;
-  const shownPhoto = shown === null ? undefined : photoAt(shown);
-  const id = `gallery-${title.replace(/\s/g, '-')}`;
+  const narrow = wagonWidth < 150;
+  const shownPhoto = open === null ? undefined : photoAt(open);
+  const arrow = Math.max(28, Math.min(48, link - 6));
+  // Las flechas van sobre los enganches con los vagones que quedan fuera de pantalla.
+  const arrowStyle = { width: arrow, height: arrow, bottom: wagonHeight - layout.coupler - arrow / 2 };  const id = `gallery-${title.replace(/\s/g, '-')}`;
 
   return (
     <section className="relative left-1/2 mb-14 w-screen -translate-x-1/2 md:mb-20" aria-labelledby={id}>
@@ -183,14 +178,6 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
       <p className="sr-only">{description}</p>
 
       <div className="relative">
-      <div className={`absolute inset-x-0 top-0 z-40 flex justify-center gap-3 transition-opacity duration-500 ${arrived ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
-        <button type="button" data-btn="line" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label={`Productos anteriores de ${title}`} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-brand-blue-soft/50 bg-white text-brand-text shadow-sm transition hover:border-brand-blue hover:text-brand-blue disabled:cursor-not-allowed disabled:opacity-30">
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button type="button" data-btn="fill" onClick={() => goTo(page + 1)} disabled={page === pages - 1} aria-label={`Productos siguientes de ${title}`} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-brand-blue text-white shadow-sm transition hover:bg-[#163A7A] disabled:cursor-not-allowed disabled:opacity-30">
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      </div>
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden"
@@ -211,9 +198,9 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
               <span className="max-w-xl text-sm leading-relaxed text-[#6B5E53] md:text-base">{description}</span>
             </motion.div>
 
-            <motion.div className="absolute bottom-0 left-0 flex items-end" style={{ x: trackX }}>
+            <motion.div className="absolute bottom-0 flex items-end" style={{ x: trackX, left: link, gap: link }}>
               {/* La locomotora cuelga a la izquierda del primer vagón. */}
-              <div className="absolute bottom-0" style={{ right: '100%', width: loco.width, height: loco.height }}>
+              <div className="absolute bottom-0" style={{ right: `calc(100% + ${link / 2}px)`, width: loco.width, height: loco.height }}>
                 <LocoArt wagonWidth={wagonWidth} wagonHeight={wagonHeight} smoking={inView && !arrived} />
               </div>
               {Array.from({ length: pages * PER_SCREEN }, (_, index) => {
@@ -224,14 +211,13 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
                     <Wagon
                       width={wagonWidth}
                       height={wagonHeight}
+                      link={link}
                       photo={photoAt(index)}
-                      title={index % PER_SCREEN === 1 ? title : undefined}
                       load={inView && Math.abs(screen - page) <= 1}
                       active={active}
-                      shown={active && shown === index}
                       narrow={narrow}
-                      onHover={(hovering) => { setHover(hovering ? index : null); if (!hovering) setOpen(null); }}
-                      onToggle={() => { setOpen(open === index ? null : index); setHover(null); }}
+                      expanded={open === index}
+                      onToggle={() => setOpen(open === index ? null : index)}
                     />
                   </div>
                 );
@@ -241,13 +227,35 @@ export default function ProductGallery({ eyebrow, title, description, images, gr
             <Floor width={size.width} stroke={layout.stroke} />
 
             {narrow && arrived && shownPhoto && (
-              <div
-                className="pointer-events-none absolute inset-x-3 z-40 flex flex-col items-center justify-center gap-1 rounded-2xl bg-brand-blue px-3 text-center text-xs text-white shadow-lg"
+              <button
+                type="button"
+                onClick={() => setOpen(null)}
+                aria-label="Cerrar la ficha"
+                className="absolute inset-x-3 z-50 flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-brand-blue px-3 text-center text-white shadow-lg"
                 style={{ bottom: wagonHeight - layout.window.top - layout.window.height, height: Math.max(layout.window.height, 100) }}
               >
-                <InfoText info={shownPhoto.info} />
-              </div>
+                <ProductInfo info={shownPhoto.info} size={13} />
+              </button>
             )}
+
+            {([-1, 1] as const).map((direction) => {
+              const Icon = direction < 0 ? ChevronLeft : ChevronRight;
+              const disabled = direction < 0 ? page === 0 : page === pages - 1;
+              return (
+                <button
+                  key={direction}
+                  type="button"
+                  data-btn="fill"
+                  onClick={() => goTo(page + direction)}
+                  disabled={disabled}
+                  aria-label={`Productos ${direction < 0 ? 'anteriores' : 'siguientes'} de ${title}`}
+                  className={`absolute z-40 grid cursor-pointer place-items-center rounded-full bg-brand-blue text-white shadow-md transition hover:bg-[#163A7A] disabled:cursor-not-allowed disabled:bg-brand-blue-soft ${arrived ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  style={{ ...arrowStyle, [direction < 0 ? 'left' : 'right']: (link - arrow) / 2 }}
+                >
+                  <Icon className="h-5 w-5" />
+                </button>
+              );
+            })}
           </>
         )}
       </div>
