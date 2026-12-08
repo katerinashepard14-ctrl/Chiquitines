@@ -107,33 +107,46 @@ function BigMap(info: Info) {
 /** Propuesta 2: un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
 function Collage(info: Info) {
   return (
-    <div className="relative rounded-[40px] px-3 py-6 md:px-6" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '380px' }}>
-      <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-0">
-        <div className="lg:col-span-4">
-          <figure className="relative -rotate-3 bg-white p-2.5 pb-3 shadow-xl">
-            <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 bg-brand-blue-soft/80" />
-            <img src={FRENTE} alt="Frente del local Chiquitines" className="aspect-[2/1] w-full object-cover" />
-            <figcaption className="pt-1 text-center font-brand text-xl text-brand-blue">¡Te esperamos!</figcaption>
-          </figure>
-          <div className="relative z-20 mt-5 -rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-white p-4 text-brand-blue shadow-xl lg:-mr-6 lg:-mt-3">
-            <Address />
-            <div className="my-3 text-brand-text"><Steps /></div>
-            <Actions {...info} />
+    <InkCard seed={11} className="w-full">
+      <div className="paper bg-brand-bg/60 px-3 py-5 md:px-6 lg:py-4">
+        <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-0">
+          <div className="lg:col-span-4">
+            <figure className="relative -rotate-3 bg-white p-2.5 pb-3 shadow-xl">
+              <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 bg-brand-blue-soft/80" />
+              <img src={FRENTE} alt="Frente del local Chiquitines" className="aspect-[2/1] w-full object-cover" />
+              <figcaption className="pt-1 text-center font-brand text-xl text-brand-blue">¡Te esperamos!</figcaption>
+            </figure>
+            <div className="relative z-20 mt-5 -rotate-1 drop-shadow-lg lg:-mr-6 lg:mt-7">
+              <InkCard seed={12} line={3} className="w-full">
+                <div className="bg-white p-4 text-brand-blue">
+                  <Address />
+                  <div className="my-2 text-brand-text"><Steps /></div>
+                  <Actions {...info} />
+                </div>
+              </InkCard>
+            </div>
+          </div>
+          <div className="relative z-10 rotate-2 bg-white p-3 shadow-2xl lg:col-span-5 lg:mt-12">
+            <IllustratedMap character={false} />
+          </div>
+          {/* Horarios arriba y el nene abajo, apoyado a la misma altura que la tarjeta de la dirección. */}
+          <div className="flex flex-col items-center gap-4 lg:col-span-3 lg:self-stretch lg:pl-3">
+            <div className="relative z-20 w-full rotate-1 drop-shadow-lg lg:mt-10">
+              <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-20 rotate-12 rounded-full bg-white p-2" />
+              <InkCard seed={13} line={3} className="w-full">
+                <div className="bg-brand-blue p-5 text-white [&_dl]:divide-white/40">
+                  <h3 className="mb-1 font-brand text-3xl">Horarios</h3>
+                  <Hours />
+                  <div className="mt-3"><Status {...info} /></div>
+                  <p className="mt-3 text-xs text-white/85">{COMFORT}</p>
+                </div>
+              </InkCard>
+            </div>
+            <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="w-[115px] lg:mt-auto" />
           </div>
         </div>
-        <div className="relative z-10 rotate-2 bg-white p-3 shadow-2xl lg:col-span-5 lg:mt-12">
-          <IllustratedMap />
-          <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute -right-3 -top-16 w-24" />
-        </div>
-        <div className="relative z-20 rotate-1 rounded-[28px] bg-brand-blue p-5 text-white shadow-xl lg:col-span-3 lg:-ml-4 lg:mt-24 [&_dl]:divide-white/40">
-          <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-4 -top-9 w-20 rotate-12 rounded-full bg-white p-2" />
-          <h3 className="mb-1 font-brand text-3xl">Horarios</h3>
-          <Hours />
-          <div className="mt-3"><Status {...info} /></div>
-          <p className="mt-3 text-xs text-white/85">{COMFORT}</p>
-        </div>
       </div>
-    </div>
+    </InkCard>
   );
 }
 
