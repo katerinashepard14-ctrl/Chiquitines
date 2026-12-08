@@ -170,13 +170,23 @@ export default function HandDrawnButtons() {
     };
   }, [enabled]);
 
+  // El interruptor se esconde al llegar a la barra inferior, para no tapar la firma.
+  const [atFooter, setAtFooter] = useState(false);
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setAtFooter(entry.intersectionRatio > 0.8), { threshold: [0, 0.8, 1] });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <button
       type="button"
       data-btn="fill"
       aria-pressed={enabled}
       onClick={() => setEnabled(!enabled)}
-      className="fixed bottom-4 right-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]"
+      className={`${atFooter ? 'invisible' : ''} fixed bottom-4 right-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]`}
     >
       <PenLine className="h-4 w-4" />
       {enabled ? 'Botones: dibujados' : 'Botones: clásicos'}
