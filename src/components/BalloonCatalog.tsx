@@ -363,7 +363,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
   }, [map, still]);
 
   return (
-    <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20" style={{ backgroundColor: SHEET, backgroundImage: `url(${PAPER})` }}>
+    <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20">
     <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1040px]' : 'max-w-[960px]'}`}>
       <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0">
         <path d={map.route} fill={RED} />

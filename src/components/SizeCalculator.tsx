@@ -121,7 +121,7 @@ export default function SizeCalculator() {
   const currentStage = AGE_STAGES[selectedStageIndex];
 
   return (
-    <section id="guia-talles" data-edge="top" data-line className="py-20 px-4 bg-brand-bg/40 border-b border-brand-blue-soft/20 relative overflow-hidden">
+    <section id="guia-talles" data-edge="top" data-line className="paper py-20 px-4 bg-brand-bg/40 border-b border-brand-blue-soft/20 relative overflow-hidden">
       {/* Background soft shapes */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-brand-mint rounded-full filter blur-3xl opacity-40 -translate-x-12 -translate-y-12"></div>
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-brand-blue-soft rounded-full filter blur-3xl opacity-40 translate-x-12 translate-y-12"></div>

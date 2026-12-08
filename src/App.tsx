@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { PAPER } from './ink';
 import Navbar from './components/Navbar';
 import CatalogSection from './components/CatalogSection';
 import BrandHighlights from './components/BrandHighlights';
@@ -31,6 +32,11 @@ export default function App() {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  // La textura de papel se genera una vez y la usan todas las secciones con la clase "paper".
+  useEffect(() => {
+    document.documentElement.style.setProperty('--paper', `url(${PAPER})`);
+  }, []);
 
   const handleClearInterest = () => {
     setProductInterest(null);
