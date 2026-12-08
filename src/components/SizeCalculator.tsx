@@ -156,7 +156,7 @@ function Growth({ selected, onSelect }: Props) {
             </button>
           ))}
         </div>
-        <div className="grid items-end gap-6 p-5 md:grid-cols-[220px_1fr] md:px-8">
+        <div className="grid items-end gap-6 p-5 md:grid-cols-[220px_minmax(0,36rem)] md:justify-center md:gap-10 md:px-8">
           <div className="flex h-60 items-end justify-center border-b-2 border-brand-blue">
             <motion.img key={selected} src={drawingFor(selected)} alt="" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="max-w-full origin-bottom object-contain" style={{ height: 100 + selected * 13 }} />
           </div>
