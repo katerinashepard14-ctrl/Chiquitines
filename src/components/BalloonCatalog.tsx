@@ -277,7 +277,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
   }, [map, still]);
 
   return (
-    <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20">
+    <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip pt-4">
       <div ref={rootRef} className="relative mx-auto max-w-[1520px]">
         <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0 transition-[clip-path] duration-700 ease-out">
           <path d={map.route} fill={RED} />

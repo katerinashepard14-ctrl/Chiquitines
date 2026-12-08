@@ -62,7 +62,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   return (
     <>
       <Areas onExplore={explore} />
-      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
+      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip pt-20 pb-3 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
         <div className="page max-w-6xl mx-auto">
           {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">
