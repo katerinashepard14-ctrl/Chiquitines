@@ -91,6 +91,7 @@ function PhotoCard({ src, alt, info, line, seed, isNew }: { src: string; alt: st
   const [ref, { width, height }] = useSize<HTMLButtonElement>();
   const [open, setOpen] = useState(false);
   const radius = Math.min(28, width * 0.09);
+  const small = width < 215;
   const outline = width > 0 ? roundedRect(line, line, width - line * 2, height - line * 2, radius) : [];
   // Punto del marco en la esquina superior derecha: ahí va el centro del sello.
   const corner = line + radius * 0.29;
@@ -108,11 +109,11 @@ function PhotoCard({ src, alt, info, line, seed, isNew }: { src: string; alt: st
     >
       <span className="absolute inset-0 block overflow-hidden bg-white" style={{ clipPath: clip }}>
         <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
-        <span className={`absolute inset-0 flex flex-col items-center justify-center gap-2 bg-brand-blue/50 px-4 text-center text-white transition-opacity duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-hover:opacity-100 group-focus-visible:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>
-          <span className="font-display text-xl leading-tight md:text-2xl" style={{ fontWeight: 300 }}>{info.model}</span>
+        <span className={`absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/50 text-center text-white transition-opacity duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-hover:opacity-100 group-focus-visible:opacity-100 ${small ? 'gap-1 px-1.5' : 'gap-2 px-4'} ${open ? 'opacity-100' : 'opacity-0'}`}>
+          <span className={`font-display leading-tight ${small ? 'text-sm' : 'text-xl md:text-2xl'}`} style={{ fontWeight: 300 }}>{info.model}</span>
           {[['Talles', info.sizes], ['Colores', info.colors]].map(([label, value]) => (
-            <span key={label} className="text-sm leading-snug">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em]">{label}</span>
+            <span key={label} className={`leading-snug ${small ? 'text-[11px]' : 'text-sm'}`}>
+              <span className={`block font-semibold uppercase tracking-[0.16em] ${small ? 'text-[8px]' : 'text-[10px]'}`}>{label}</span>
               {value}
             </span>
           ))}
@@ -132,7 +133,7 @@ function PhotoCard({ src, alt, info, line, seed, isNew }: { src: string; alt: st
   );
 }
 /** Fotos en recuadros, como en la galería original: tres por pantalla y deslizables. */
-function Photos({ gallery, line }: { gallery: BalloonGallery; line: number }) {
+function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: number; perPage: 3 | 4 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -161,7 +162,7 @@ function Photos({ gallery, line }: { gallery: BalloonGallery; line: number }) {
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
       <div ref={trackRef} onScroll={update} className="gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7" aria-label={`Galería de ${gallery.title}`}>
         {gallery.images.map((src, index) => (
-          <div key={src} className="relative w-full flex-none snap-start md:w-[calc((100%-4rem)/3)]">
+          <div key={src} className={`relative flex-none snap-start ${perPage === 4 ? 'w-[calc((100%-2rem)/2)] md:w-[calc((100%-6rem)/4)]' : 'w-full md:w-[calc((100%-4rem)/3)]'}`}>
             <PhotoCard src={src} alt={`${gallery.title}, foto ${index + 1} de ${gallery.images.length}`} info={photoInfo(gallery.group, src, index)} line={line} seed={index + 1} isNew={NEW_PHOTOS.has(src)} />
           </div>
         ))}
@@ -186,6 +187,17 @@ function TitleCloud({ gallery, right, line }: { gallery: BalloonGallery; right: 
       <div aria-hidden="true" className="relative mb-1 h-7 w-11 md:h-14 md:w-[101px]">
         <Cloud line={line} seed={5} />
       </div>
+    </div>
+  );
+}
+
+/** Versión sin nube: antetítulo en bold y título centrado con la tipografía del logotipo. */
+function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
+  return (
+    <div className="mx-auto mb-3 max-w-[74%] py-4 text-center text-brand-blue md:max-w-[60%]">
+      {gallery.eyebrow && <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.16em] md:text-[11px]">{gallery.eyebrow}</span>}
+      <h3 className="font-brand text-2xl leading-tight md:text-4xl">{gallery.title}</h3>
+      <p className="sr-only">{gallery.description}</p>
     </div>
   );
 }
@@ -264,7 +276,7 @@ function smooth(points: Point[]) {
  * Catálogo "en globo": el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
  */
-export default function BalloonCatalog({ galleries }: { galleries: BalloonGallery[] }) {
+export default function BalloonCatalog({ galleries, centered = false }: { galleries: BalloonGallery[]; centered?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
@@ -291,6 +303,21 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
         const rowHeight = row.offsetHeight;
         // Cada tramo cruza hacia el lado contrario del anterior.
         const x = (f: number) => width * (i % 2 === 0 && i > 0 ? 1 - f : f);
+        if (centered) {
+          // El recorrido pasa por el margen a la altura de los títulos y nunca los cruza;
+          // solo cambia de lado por detrás de las fotos.
+          const side = width * (width < 640 ? 0.045 : 0.07);
+          const margin = (right: boolean) => (right ? width - side : side);
+          const right = i % 2 === 0;
+          const titleTop = i === 0 ? rowTop - (row.previousElementSibling as HTMLElement).offsetHeight : top;
+          points.push(
+            [margin(right), titleTop + 6],
+            [margin(right), rowTop - 6],
+            [width * (right ? 0.62 : 0.38), rowTop + rowHeight * 0.5],
+          );
+          if (i < galleries.length - 1) points.push([width * (right ? 0.34 : 0.66), rowTop + rowHeight * 0.8]);
+          return;
+        }
         if (i > 0) {
           const band = rowTop - top;
           points.push([x(0.14), top - 10], [x(0.34), top + band * 0.55], [x(0.68), top + band * 0.8]);
@@ -315,7 +342,7 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     return () => observer.disconnect();
-  }, [galleries.length]);
+  }, [galleries.length, centered]);
 
   // El camino se va descubriendo a medida que se baja.
   useEffect(() => {
@@ -337,7 +364,7 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
 
   return (
     <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20" style={{ backgroundColor: SHEET, backgroundImage: `url(${PAPER})` }}>
-    <div ref={rootRef} className="relative mx-auto max-w-[960px]">
+    <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1040px]' : 'max-w-[960px]'}`}>
       <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0">
         <path d={map.route} fill={RED} />
       </svg>
@@ -352,10 +379,12 @@ export default function BalloonCatalog({ galleries }: { galleries: BalloonGaller
       />
 
       {galleries.map((gallery, i) => (
-        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : 0.68) : 0 }}>
-          <TitleCloud gallery={gallery} right={i % 2 === 1} line={line} />
+        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (centered ? 0.92 : map.width < 640 ? 0.85 : 0.68) : 0 }}>
+          {centered
+            ? <CenteredTitle gallery={gallery} />
+            : <TitleCloud gallery={gallery} right={i % 2 === 1} line={line} />}
           <div data-row className="relative">
-            <Photos gallery={gallery} line={line} />
+            <Photos gallery={gallery} line={line} perPage={centered ? 4 : 3} />
           </div>
         </section>
       ))}

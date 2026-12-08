@@ -101,7 +101,7 @@ const GALLERIES: { tab: 'clothing' | 'footwear'; group: PhotoGroup; eyebrow?: st
   { tab: 'footwear', group: 'calzado', eyebrow: 'Del talle 14 al 26', title: 'Calzado para cada pequeño paso', description: 'Modelos blandos para no caminantes y opciones anatómicas para quienes ya exploran el mundo sobre sus propios pies.', images: SHOES_IMAGES },
 ];
 
-const VIEWS = [{ id: 'globo', label: 'Vista en globo' }, { id: 'tren', label: 'Vista en tren' }] as const;
+const VIEWS = [{ id: 'globo', label: 'Vista en globo' }, { id: 'centrado', label: 'Globo centrado' }, { id: 'tren', label: 'Vista en tren' }] as const;
 
 const HIGHLIGHTS = [
   { title: 'Telas Orgánicas', subtitle: 'Cuidado natural en cada hilado', description: 'Prendas de algodón orgánico certificado, especiales para prematuros desde los 700 g y bebés.', action: 'Ver ropa de diseño', tab: 'clothing' as const, categories: ['clothing'], image: CLOTHES_IMG },
@@ -146,11 +146,11 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
         </div>
         {galleries.length > 0 && (
           <>
-            <div role="group" aria-label="Cómo ver las fotos" className="mb-10 flex justify-center gap-2">
+            <div role="group" aria-label="Cómo ver las fotos" className="mb-10 flex flex-wrap justify-center gap-2">
               {VIEWS.map((option) => <button key={option.id} type="button" data-btn={view === option.id ? 'fill' : 'line'} aria-pressed={view === option.id} onClick={() => setView(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${view === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
             </div>
-            {view === 'globo'
-              ? <div key={activeTab}><BalloonCatalog galleries={galleries} /></div>
+            {view !== 'tren'
+              ? <div key={`${activeTab}-${view}`}><BalloonCatalog galleries={galleries} centered={view === 'centrado'} /></div>
               : galleries.map(({ tab, ...gallery }) => <div key={gallery.group}><ProductGallery {...gallery} /></div>)}
           </>
         )}
