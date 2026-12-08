@@ -40,7 +40,7 @@ export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) =
                 <div className={`grid transition-all duration-500 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-hover:grid-rows-[1fr] group-hover:opacity-100 ${shown ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                   <div className="overflow-hidden">
                     <h3 className="pt-3 font-display text-xl md:text-2xl">{area.title}</h3>
-                    <p className="mx-auto mt-1 max-w-md text-xs text-white/95 md:text-sm">{area.description}</p>
+                    <p className="mx-auto mt-1 max-w-xs text-balance text-xs text-white/95 md:text-sm">{area.description}</p>
                   </div>
                 </div>
                 <button type="button" data-btn="fill" onClick={() => onExplore(area.filter)} aria-label={`Explorar ${area.name}`} className="mt-4 inline-flex cursor-pointer items-center gap-1 rounded-full bg-brand-blue px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#163A7A]">Explorar <ChevronRight className="h-3.5 w-3.5" /></button>
