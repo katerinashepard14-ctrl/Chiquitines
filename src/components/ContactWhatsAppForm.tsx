@@ -169,7 +169,6 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   const stepByStep = (
     <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[24.5rem_minmax(0,44rem)] lg:justify-center lg:gap-0">
       <div className="relative z-20 mx-auto w-full max-w-[26rem] -rotate-2 drop-shadow-lg lg:-mr-6 lg:justify-self-end">
-        <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-16 rotate-12" />
         <InkCard seed={14} line={3} className="w-full">
           <div className="bg-white px-3 py-6 text-center">
             <h3 className="whitespace-nowrap font-brand text-[clamp(22px,7vw,30px)] leading-tight text-brand-blue">¿Preferís escribir ya?</h3>
@@ -179,6 +178,9 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
         </InkCard>
       </div>
       <div className="relative w-full pt-6">
+        <div className="relative">
+        {/* Sticker sobre la línea derecha, un 10% por encima del botón Siguiente. */}
+        <img src={MARIPOSA} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-[calc(10%+4.5rem)] right-0 z-10 w-16 translate-x-[15%] rotate-12 rounded-full bg-white p-1.5 shadow-md ring-1 ring-brand-blue-soft/60 sm:translate-x-1/2" />
         <InkCard seed={9} className="w-full">
           <form onSubmit={handleStep} className="space-y-4 bg-white p-5 md:px-8">
             <ol className="flex items-start justify-between gap-2" aria-label="Pasos de la consulta">
@@ -202,6 +204,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
             {success}
           </form>
         </InkCard>
+        </div>
         <p className="mt-3 text-center text-[13.8px] text-[#7A6C61]">{hint}</p>
       </div>
     </div>
