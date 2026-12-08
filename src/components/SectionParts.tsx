@@ -13,6 +13,11 @@ export function SealPill({ icon, children, white = false }: { icon: React.ReactN
   );
 }
 
+/** En celular y tableta algunos diseños pasan de columnas a deslizarse en el mismo orden. */
+export function SwipeHint() {
+  return <p aria-hidden="true" className="mt-3 text-center text-[11px] font-bold text-brand-blue lg:hidden">Deslizá para ver más →</p>;
+}
+
 /** Encabezado de sección: antetítulo en barrita, título y bajada. */
 export function SectionHeading({ icon, eyebrow, title, children }: { icon: React.ReactNode; eyebrow: string; title: string; children?: React.ReactNode }) {
   return (

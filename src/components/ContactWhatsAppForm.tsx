@@ -151,7 +151,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   );
 
   const channels = (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2 max-lg:mt-2 lg:gap-3">
       <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-brand-sky py-2 pl-2 pr-5 text-brand-blue">
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /></span>
         <span className="leading-tight"><strong className="block font-brand text-[23px] font-normal">341 6044902</strong><span className="text-[13.8px]">Lunes a sábados</span></span>
@@ -167,17 +167,17 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
   // Una tarjeta inclinada de contacto directo, apenas montada sobre la consulta de a un paso por vez.
   const stepByStep = (
-    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[24.5rem_minmax(0,44rem)] lg:justify-center lg:gap-0">
+    <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-[24.5rem_minmax(0,44rem)] lg:justify-center lg:gap-0">
       <div className="relative z-20 mx-auto w-full max-w-[26rem] -rotate-2 drop-shadow-lg lg:-mr-6 lg:justify-self-end">
         <InkCard seed={14} line={3} className="w-full">
-          <div className="bg-white px-3 py-6 text-center">
+          <div className="bg-white px-3 py-3 text-center lg:py-6">
             <h3 className="whitespace-nowrap font-brand text-[clamp(22px,7vw,30px)] leading-tight text-brand-blue">¿Preferís escribir ya?</h3>
-            <p className="mb-5 mt-1 text-[16.1px]">Te asesoramos personalmente.</p>
+            <p className="mb-3 mt-1 text-[16.1px] max-lg:hidden lg:mb-5">Te asesoramos personalmente.</p>
             <div className="text-left">{channels}</div>
           </div>
         </InkCard>
       </div>
-      <div className="relative w-full pt-6">
+      <div className="relative w-full lg:pt-6">
         <div className="relative">
         {/* Sticker sobre la línea derecha, un 10% por encima del botón Siguiente. */}
         <img src={MARIPOSA} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-[calc(10%+4.5rem)] right-0 z-10 w-16 translate-x-[15%] rotate-12 rounded-full bg-white p-1.5 shadow-md ring-1 ring-brand-blue-soft/60 sm:translate-x-1/2" />
@@ -211,12 +211,14 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   );
 
   return (
-    <section id="contacto" data-edge="top" data-line className="paper relative bg-brand-bg/30 px-4 py-8">
+    <section id="contacto" data-edge="top" data-line data-screen="with-footer" className="paper relative bg-brand-bg/30 px-4 py-4 lg:py-8">
+      <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<MessageCircle className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Escribinos directo" title="Armá tu consulta">
           ¿Buscás asesoramiento personalizado? Contanos qué necesitás y seguimos por WhatsApp.
         </SectionHeading>
-        <div className="fit-screen">{stepByStep}</div>
+        <div>{stepByStep}</div>
+      </div>
       </div>
     </section>
   );

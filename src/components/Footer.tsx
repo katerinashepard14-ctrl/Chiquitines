@@ -81,9 +81,9 @@ function Hug() {
 
 export default function Footer() {
   return (
-    <footer data-edge="top" className="bg-brand-blue px-3 pb-4 pt-7 text-white md:px-5">
+    <footer data-edge="top" data-screen="footer" className="bg-brand-blue px-3 pb-4 pt-7 text-white md:px-5">
       {/* Mismos márgenes que la barra de navegación. */}
-      <div>
+      <div data-fit="scale">
         <Hug />
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/30 pt-3 text-[11px] text-white/75 md:flex-row">
           <p>© 2007 - 2026 Chiquitines Baby & Kids. Todos los derechos reservados.</p>

@@ -159,18 +159,18 @@ function Growth({ selected, onSelect }: Props) {
             </button>
           ))}
         </div>
-        <div className="grid items-end gap-6 p-5 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 md:px-[10%]">
-          <div className="flex h-60 items-end justify-center border-b-2 border-brand-blue">
+        <div className="grid items-end gap-3 p-4 lg:gap-6 lg:p-5 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 md:px-[10%]">
+          <div className="flex h-28 items-end justify-center border-b-2 border-brand-blue [&>img]:max-h-full md:h-60 md:[&>img]:max-h-none">
             <motion.img key={selected} src={drawingFor(selected)} alt="" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="max-w-full origin-bottom object-contain" style={{ height: 100 + selected * 13 }} />
           </div>
           <div aria-live="polite">
             <h3 className="font-brand text-3xl text-brand-blue md:text-4xl">{stage.label}</h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-2 gap-3 lg:mt-4 lg:gap-4">
               <Measure label="Ropa" value={stage.clothingSize} detail={`Altura: ${stage.minHeight} a ${stage.maxHeight}`} />
               <Measure label="Calzado" value={stage.shoeSize} detail={stage.shoeType} />
             </div>
-            <p className="mt-4 text-sm leading-relaxed">{stage.notes}</p>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><Consult /><Disclaimer /></div>
+            <p className="mt-3 text-sm leading-relaxed lg:mt-4">{stage.notes}</p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 lg:mt-5"><Consult /><Disclaimer /></div>
           </div>
         </div>
       </div>
@@ -182,12 +182,14 @@ export default function SizeCalculator() {
   const [selected, setSelected] = useState(1); // Recién Nacido
 
   return (
-    <section id="guia-talles" data-edge="top" data-line className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-8">
+    <section id="guia-talles" data-edge="top" data-line data-screen className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-4 lg:py-8">
+      <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<Ruler className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Herramienta interactiva" title="Probador de talles">
           ¿Tenés dudas sobre cuál es el talle indicado para regalar o para tu peque? Elegí la edad y estimá sus medidas al instante.
         </SectionHeading>
         <div className="size-scale"><Growth selected={selected} onSelect={setSelected} /></div>
+      </div>
       </div>
     </section>
   );

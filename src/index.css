@@ -63,7 +63,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,15 +111,37 @@ html {
 @media (min-width: 768px) {
   .grid-base { width: calc(80% + 1.4rem); max-width: calc(1520px * 0.8 + 1.4rem); }
 }
-/* En pantallas bajas de escritorio, cada diseño se reduce para verse entero. */
-@media (min-width: 1024px) and (max-height: 860px) { .fit-screen { zoom: 0.88; } }
-@media (min-width: 1024px) and (max-height: 780px) { .fit-screen { zoom: 0.78; } }
-@media (min-width: 1024px) and (max-height: 700px) { .fit-screen { zoom: 0.7; } }
-/* El probador de talles se agranda cuando la pantalla da el ancho y el alto. */
-@media (min-width: 1280px) and (min-height: 760px) { .size-scale { zoom: 1.15; } }
-@media (min-width: 1536px) and (min-height: 830px) { .size-scale { zoom: 1.35; } }
-@media (min-width: 1024px) and (max-height: 700px) { .size-scale { zoom: 0.85; } }
-
+/* Cada sección ocupa la pantalla completa bajo la barra y el desplazamiento frena en cada una. */
+:root { --nav: 4rem; --footer: 0px; }
+@media (min-width: 768px) { :root { --nav: 5rem; } }
+html { scroll-snap-type: y mandatory; scroll-padding-top: var(--nav); }
+[data-screen] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav));
+  min-height: calc(100svh - var(--nav));
+  scroll-snap-align: start;
+}
+[data-screen="with-footer"] {
+  min-height: calc(100svh - var(--nav) - var(--footer));
+}
+/* En escritorio el pie no es una pantalla aparte: cierra la del contacto. */
+@media (min-width: 1024px) { [data-screen="footer"] { min-height: 0; scroll-snap-align: end; } }
+/* El catálogo recorre varias pantallas: cada tramo de fotos ocupa una. */
+.catalog-stop { min-height: var(--screen, 0px); display: flex; flex-direction: column; justify-content: center; }
+.catalog-stop:not(:first-of-type) { scroll-snap-align: start; scroll-margin-top: 0; }
+.catalog-stop:first-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px)); }
+.catalog-stop:last-of-type { min-height: calc(var(--screen, 0px) - var(--tail, 0px)); }
+.catalog-stop:first-of-type:last-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px) - var(--tail, 0px)); }
+/* En pantallas angostas los chicos del final no entran junto al último tramo: tienen su pantalla. */
+@media (max-width: 1023px) {
+  .catalog-stop:last-of-type:not(:first-of-type) { min-height: var(--screen, 0px); }
+  .catalog-stop:first-of-type:last-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px)); }
+  [data-tail] { min-height: var(--screen, 0px); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; }
+}
+/* El probador de talles va ampliado en escritorio. */
+@media (min-width: 1024px) { .size-scale { zoom: 1.35; } }
 /* Textura de papel en las secciones de fondo claro. Va en una capa aparte porque
    el fondo de la sección ya lo usa el trazo de los cortes irregulares. */
 .paper {

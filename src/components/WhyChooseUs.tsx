@@ -14,7 +14,8 @@ export default function WhyChooseUs() {
   const [openTitle, setOpenTitle] = useState<string | null>(null);
 
   return (
-    <section id="ventajas" data-edge="top" className="relative z-20 bg-brand-blue px-4 py-8">
+    <section id="ventajas" data-edge="top" data-screen className="relative z-20 bg-brand-blue px-4 py-8">
+      <div data-fit="screen">
       <h2 className="mb-6 text-center font-display text-2xl tracking-tight text-white md:text-3xl">¿Por qué las familias nos eligen?</h2>
 
       <ul className="page mx-auto grid max-w-3xl grid-cols-2 justify-items-center gap-3 md:grid-cols-4 md:gap-6">
@@ -45,6 +46,7 @@ export default function WhyChooseUs() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

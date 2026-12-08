@@ -62,25 +62,30 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   return (
     <>
       <Areas onExplore={explore} />
-      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip pt-20 pb-3 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
+      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip bg-brand-bg/60 border-y border-brand-blue-soft/20" style={{ scrollSnapAlign: 'start' }}>
+        {/* El encabezado y los filtros comparten la primera pantalla con el primer grupo de fotos. */}
+        <div data-fit="scale">
+        <div data-head className="px-4 pt-4 md:pt-8 lg:pt-14">
         <div className="page max-w-6xl mx-auto">
           {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">
             {/* Misma escala de dibujo que el bebé gateando (90% de su ancho) para igualar trazo y espacio. */}
             <BrandCharacter src={MARIPOSA} from={-60} className="relative z-10 w-[90%] max-w-[135px] justify-self-end md:max-w-[180px]" />
-            <div className="text-center pb-8">
+            <div className="text-center pb-3 md:pb-8">
               <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
               <p className="mt-1 font-display font-medium text-base md:text-[19.2px] text-brand-text">Nuestros chiquitines</p>
             </div>
             <BrandCharacter src={BEBE_GATEANDO} from={60} hover={{ x: -14 }} className="relative z-10 w-full max-w-[150px] justify-self-start md:max-w-[200px]" />
           </div>
-          <div className="relative z-10 flex flex-wrap justify-center gap-2 mt-1 mb-6 lg:mb-0">
+          <div className="relative z-10 flex flex-wrap justify-center gap-2 mt-1">
             {TABS.map((tab) => {
               const active = filter === tab.id || tab.also.includes(filter);
-              return <button key={tab.id} type="button" data-btn={active ? 'fill' : 'line'} aria-pressed={active} onClick={() => setFilter(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${active ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>;
+              return <button key={tab.id} type="button" data-btn={active ? 'fill' : 'line'} aria-pressed={active} onClick={() => setFilter(tab.id)} className={`px-3 py-2 md:px-5 md:py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${active ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>;
             })}
           </div>
-          <div key={filter}><BalloonCatalog galleries={galleries} onConsult={onSelectProduct} /></div>
+        </div>
+        </div>
+        <div key={filter}><BalloonCatalog galleries={galleries} onConsult={onSelectProduct} /></div>
         </div>
       </section>
     </>

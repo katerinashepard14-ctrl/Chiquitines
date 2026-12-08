@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { Brand } from '../types';
 import { InkCard } from './InkFrame';
-import { SectionHeading } from './SectionParts';
+import { SectionHeading, SwipeHint } from './SectionParts';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
@@ -32,12 +32,12 @@ const Label = ({ children }: { children?: React.ReactNode }) => (
 /** Las dos marcas exclusivas, cada una con su estilo y descripción. */
 function ExclusiveBrands({ light = false }: { light?: boolean }) {
   return (
-    <div className="grid gap-4 text-left sm:grid-cols-2">
+    <div className="grid grid-cols-2 gap-3 text-left md:gap-4">
       {EXCLUSIVE.map((brand) => (
-        <div key={brand.id} className={`border-t-2 border-dashed pt-3 ${light ? 'border-white/40' : 'border-brand-blue-soft'}`}>
-          <h4 className={`font-brand text-2xl ${light ? 'text-white' : 'text-brand-blue'}`}>{brand.name}</h4>
-          <p className="text-xs font-extrabold">{brand.style}</p>
-          <p className="mt-1 text-xs leading-relaxed">{brand.description}</p>
+        <div key={brand.id} className={`border-t-2 border-dashed pt-2 md:pt-3 ${light ? 'border-white/40' : 'border-brand-blue-soft'}`}>
+          <h4 className={`font-brand text-xl md:text-2xl ${light ? 'text-white' : 'text-brand-blue'}`}>{brand.name}</h4>
+          <p className="text-[11px] font-extrabold md:text-xs">{brand.style}</p>
+          <p className="mt-1 text-[11px] leading-snug md:text-xs md:leading-relaxed">{brand.description}</p>
         </div>
       ))}
     </div>
@@ -53,21 +53,21 @@ const Chips = () => (
 /** Propuesta 1: la principal sobre papel y las otras tres apiladas al costado, todo a la vista. */
 function Ronda() {
   return (
-    <div className="grid gap-4 lg:grid-cols-[11fr_9fr]">
-      <InkCard seed={2}>
-        <div className="paper flex h-full flex-col justify-center bg-white p-6 text-center text-brand-text md:p-8">
+    <div className="gallery-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-[11fr_9fr] lg:overflow-visible">
+      <InkCard seed={2} className="w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
+        <div className="paper flex h-full flex-col justify-center bg-white text-center text-brand-text max-md:p-4 md:p-8">
           <div><Label>Exclusivos del local</Label></div>
-          <h3 className="mt-3 font-brand text-3xl leading-tight text-brand-blue md:text-4xl">{MAIN_TITLE}</h3>
-          <p className="mb-4 mt-3 text-sm leading-relaxed">{MAIN_TEXT}</p>
+          <h3 className="mt-2 font-brand text-2xl leading-tight text-brand-blue md:mt-3 md:text-4xl">{MAIN_TITLE}</h3>
+          <p className="mb-2 mt-2 text-xs leading-snug md:mb-4 md:mt-3 md:text-sm md:leading-relaxed">{MAIN_TEXT}</p>
           <ExclusiveBrands />
-          <div className="mt-4"><Chips /></div>
+          <div className="mt-3 md:mt-4"><Chips /></div>
         </div>
       </InkCard>
-      <div className="grid gap-4">
+      <div className="contents lg:grid lg:gap-4">
         {OTHERS.map((brand, i) => (
-          <div key={brand.id} className="flex">
+          <div key={brand.id} className="flex w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
             <InkCard seed={i + 3} className="w-full">
-              <div className="flex h-full items-center gap-4 bg-brand-bg px-5 py-3">
+              <div className="flex h-full flex-col items-center justify-center gap-4 bg-brand-bg px-5 py-3 text-center lg:flex-row lg:justify-start lg:text-left">
                 <img src={brand.drawing} alt="" className="h-24 w-20 flex-none object-contain" />
                 <div>
                   <h4 className="font-brand text-2xl leading-tight text-brand-blue">{brand.name}</h4>
@@ -102,8 +102,8 @@ function Swap({ front, back, label, seed }: { front: React.ReactNode; back: Reac
 /** Propuesta 2: la principal a lo ancho sobre la trama "Cielo" y debajo las otras tres; la información aparece al pasar. */
 function Cielo() {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <div className="flex md:col-span-3">
+    <div className="gallery-scroll flex snap-x gap-4 overflow-x-auto max-lg:flex-wrap lg:grid lg:grid-cols-3 lg:overflow-visible">
+      <div className="flex w-full lg:col-span-3">
         <Swap
           seed={6}
           label={`Ver la descripción de ${MAIN_TITLE}`}
@@ -125,13 +125,13 @@ function Cielo() {
         />
       </div>
       {OTHERS.map((brand, i) => (
-        <div key={brand.id} className="flex">
+        <div key={brand.id} className="flex w-full md:w-[calc((100%-2rem)/3)] lg:w-auto">
           <Swap
             seed={i + 7}
             label={`Ver la descripción de ${brand.name}`}
             front={
-              <span className="flex min-h-[240px] flex-1 flex-col items-center justify-center gap-2 bg-brand-bg p-4">
-                <img src={brand.drawing} alt="" className="h-28 w-28 object-contain" />
+              <span className="flex min-h-[120px] flex-1 flex-col items-center justify-center gap-2 bg-brand-bg p-3 md:min-h-[240px] lg:p-4">
+                <img src={brand.drawing} alt="" className="h-16 w-16 object-contain md:h-28 md:w-28" />
                 <span className="block font-brand text-3xl text-brand-blue">{brand.name}</span>
                 <Label>{brand.badge}</Label>
               </span>
@@ -154,7 +154,8 @@ function Cielo() {
 export default function BrandHighlights() {
   const [proposal, setProposal] = useState('ronda' as (typeof PROPOSALS)[number]['id']);
   return (
-    <section id="marcas" data-edge="top" data-line className="py-8 px-4 bg-white relative">
+    <section id="marcas" data-edge="top" data-line data-screen className="py-4 px-4 bg-white relative lg:py-8">
+      <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<Heart className="h-3.5 w-3.5 fill-current" />} eyebrow="Sellos de Calidad" title="Nuestra Selección de Marcas">
           Colecciones completas y exclusivas que solo encontrarás en nuestro local, con hilados nobles y diseños distinguidos.
@@ -164,7 +165,8 @@ export default function BrandHighlights() {
           {PROPOSALS.map((option) => <button key={option.id} type="button" data-btn={proposal === option.id ? 'fill' : 'line'} aria-pressed={proposal === option.id} onClick={() => setProposal(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${proposal === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
         </div>
 
-        <div className="fit-screen">{proposal === 'ronda' ? <Ronda /> : <Cielo />}</div>
+        <div>{proposal === 'ronda' ? <><Ronda /><SwipeHint /></> : <Cielo />}</div>
+      </div>
       </div>
     </section>
   );

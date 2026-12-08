@@ -186,7 +186,7 @@ export default function HandDrawnButtons() {
       data-btn="fill"
       aria-pressed={enabled}
       onClick={() => setEnabled(!enabled)}
-      className={`${atFooter ? 'invisible' : ''} fixed bottom-4 right-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]`}
+      className={`${atFooter ? 'invisible' : ''} fixed bottom-4 right-4 z-40 hidden lg:inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]`}
     >
       <PenLine className="h-4 w-4" />
       {enabled ? 'Botones: dibujados' : 'Botones: clásicos'}

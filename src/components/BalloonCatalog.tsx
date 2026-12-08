@@ -112,7 +112,7 @@ function Photos({ gallery, line, onMore }: { gallery: BalloonGallery; line: numb
 /** Antetítulo en bold y título centrado con la tipografía del logotipo. */
 function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
   return (
-    <div className="mx-auto mb-3 max-w-[74%] py-4 text-center text-brand-blue md:max-w-[60%]">
+    <div className="mx-auto mb-1 max-w-[74%] py-2 md:mb-3 md:py-4 text-center text-brand-blue md:max-w-[60%]">
       {gallery.eyebrow && <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.16em] md:text-[11px]">{gallery.eyebrow}</span>}
       <h3 className="font-brand text-lg leading-tight md:text-[27px]">{gallery.title}</h3>
       <p className="sr-only">{gallery.description}</p>
@@ -217,13 +217,15 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
     const measure = () => {
       const width = root.clientWidth;
       const base = root.getBoundingClientRect();
+      // Con la página escalada, las medidas en pantalla se devuelven a las del dibujo.
+      const zoom = base.width / root.offsetWidth || 1;
       const size = artScale(width);
       const points: Point[] = [[balloonX(width, size), 276 * size - balloonRise(size)]];
 
       (Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[]).forEach((stop, i) => {
         const row = stop.querySelector('[data-row]') as HTMLElement;
-        const top = stop.getBoundingClientRect().top - base.top;
-        const rowTop = row.getBoundingClientRect().top - base.top;
+        const top = (stop.getBoundingClientRect().top - base.top) / zoom;
+        const rowTop = (row.getBoundingClientRect().top - base.top) / zoom;
         const rowHeight = row.offsetHeight;
         // El recorrido pasa por el margen a la altura de los títulos y nunca los cruza;
         // solo cambia de lado por detrás de las fotos.
@@ -241,8 +243,8 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
 
       const launch = launchRef.current?.getBoundingClientRect();
       if (launch) {
-        const x = launch.left - base.left + launch.width / 2;
-        const y = launch.top - base.top;
+        const x = (launch.left - base.left + launch.width / 2) / zoom;
+        const y = (launch.top - base.top) / zoom;
         // Baja derecho por el hueco entre los chicos, sin pasarles por encima.
         points.push([x + width * 0.1, y - 420 * size], [x, y - 300 * size], [x, y - 150 * size], [x, y]);
       }
@@ -264,7 +266,8 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
       const route = routeRef.current;
       if (!root || !route) return;
       // La punta va a media pantalla, para que se vea avanzar.
-      const seen = window.innerHeight * 0.5 - root.getBoundingClientRect().top;
+      const rect = root.getBoundingClientRect();
+      const seen = (window.innerHeight * 0.5 - rect.top) / (rect.width / root.offsetWidth || 1);
       route.style.clipPath = still ? 'none' : `inset(0 0 ${Math.max(0, root.offsetHeight - seen)}px 0)`;
     };
     reveal();
@@ -277,7 +280,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
   }, [map, still]);
 
   return (
-    <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip pt-4">
+    <div className="relative w-full overflow-x-clip">
       <div ref={rootRef} className="relative mx-auto max-w-[1520px]">
         <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0 transition-[clip-path] duration-700 ease-out">
           <path d={map.route} fill={RED} />
@@ -293,7 +296,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.72 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.4 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
               <Photos gallery={gallery} line={line} onMore={setSelected} />
@@ -301,7 +304,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
           </section>
         ))}
 
-        <div className="relative">
+        <div data-tail className="relative">
           <Playground scale={scale} line={line} launchRef={launchRef} />
         </div>
       </div>
