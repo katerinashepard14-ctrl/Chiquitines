@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Store } from 'lucide-react';
+import { SectionHeading } from './SectionParts';
 import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
 import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
 
@@ -16,7 +17,8 @@ const AREAS: { name: string; title: string; description: string; filter: AreaFil
 export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) => void }) {
   const [open, setOpen] = useState('');
   return (
-    <section id="areas" aria-label="Áreas del local" className="bg-white px-4 pb-16 pt-4">
+    <section id="areas" aria-label="Áreas del local" className="bg-white px-4 pb-16 pt-10">
+      <SectionHeading icon={<Store className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Qué vas a encontrar" title="Nuestras áreas" />
       {/* Mismo ancho que el bloque de fotos y nubes de Colecciones. */}
       <div className="page mx-auto max-w-6xl">
       <div className="mx-auto max-w-[1520px]">
