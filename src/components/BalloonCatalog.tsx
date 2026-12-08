@@ -158,7 +158,8 @@ function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: num
   };
 
   return (
-    <div className={`relative ${perPage === 4 ? 'px-10 md:px-14' : 'px-12 md:px-20'}`}>
+    // De a 4, el grupo de fotos va un 20% más chico y las flechas se acercan con él.
+    <div className={`relative ${perPage === 4 ? 'px-10 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14' : 'px-12 md:px-20'}`}>
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
       <div ref={trackRef} onScroll={update} className="gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7" aria-label={`Galería de ${gallery.title}`}>
         {gallery.images.map((src, index) => (
