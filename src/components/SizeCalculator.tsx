@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Ruler, Sparkles, Footprints, FlameKindling, Info } from 'lucide-react';
-import { SizeRecommendation } from '../types';
-
+import { motion } from 'motion/react';
+import { Ruler } from 'lucide-react';
+import { InkCard } from './InkFrame';
+import { ProposalSwitch, SectionHeading } from './SectionParts';
+import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
+import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
+import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
+import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
+import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
 interface StageData {
   label: string;
   clothingSize: string;
@@ -115,125 +120,124 @@ const AGE_STAGES: StageData[] = [
   }
 ];
 
-export default function SizeCalculator() {
-  const [selectedStageIndex, setSelectedStageIndex] = useState<number>(1); // Default to Recién Nacido
+// El personaje acompaña la etapa elegida y crece con ella.
+const drawingFor = (i: number) => (i < 4 ? BEBE_CHUPETE : i === 4 ? BEBE_GATEANDO : i < 8 ? NENA_RULOS : NINO_SALTANDO);
 
-  const currentStage = AGE_STAGES[selectedStageIndex];
+type Props = { selected: number; onSelect: (index: number) => void };
+
+const Consult = () => (
+  <a href="#contacto" data-btn="fill" className="inline-block rounded-full bg-brand-blue px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#163A7A]">Consultar disponibilidad</a>
+);
+
+const Disclaimer = () => <p className="text-[11px] text-[#7A6C61]">* Los talles son de referencia comercial. Cada bebé crece a su ritmo.</p>;
+
+/** Un dato destacado: ropa o calzado. */
+function Measure({ label, value, detail }: { label: string; value: string; detail: string }) {
+  return (
+    <div className="rounded-3xl border-2 border-dashed border-brand-blue-soft bg-white p-4 text-center">
+      <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A6C61]">{label}</span>
+      <strong className="mt-1 block font-brand text-2xl font-normal leading-tight text-brand-blue">{value}</strong>
+      <span className="mt-1 block text-xs">{detail}</span>
+    </div>
+  );
+}
+
+/** Propuesta 1: un centímetro para elegir la etapa y un personaje que crece. */
+function Growth({ selected, onSelect }: Props) {
+  const stage = AGE_STAGES[selected];
+  return (
+    <InkCard seed={4} className="w-full">
+      <div className="bg-white">
+        <div className="gallery-scroll flex overflow-x-auto border-b-2 border-brand-blue bg-brand-sky" style={{ backgroundImage: 'repeating-linear-gradient(90deg, #1D4999 0 2px, transparent 2px 12px)', backgroundSize: '100% 10px', backgroundRepeat: 'no-repeat' }}>
+          {AGE_STAGES.map((option, i) => (
+            <button key={option.label} type="button" aria-pressed={selected === i} onClick={() => onSelect(i)} className={`min-w-[88px] flex-1 cursor-pointer border-r border-dashed border-brand-blue/30 px-1 pb-3 pt-5 text-center transition-colors ${selected === i ? 'bg-brand-blue text-white' : 'text-brand-blue hover:bg-white'}`}>
+              <span className="block font-brand text-lg leading-none">{option.maxHeight}</span>
+              <span className="mt-1.5 block text-[10px] font-bold uppercase leading-tight">{option.label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="grid items-end gap-6 p-6 md:grid-cols-[220px_1fr] md:p-8">
+          <div className="flex h-60 items-end justify-center border-b-2 border-brand-blue">
+            <motion.img key={selected} src={drawingFor(selected)} alt="" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="max-w-full origin-bottom object-contain" style={{ height: 100 + selected * 13 }} />
+          </div>
+          <div aria-live="polite">
+            <h3 className="font-brand text-3xl text-brand-blue md:text-4xl">{stage.label}</h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Measure label="Ropa" value={stage.clothingSize} detail={`Altura: ${stage.minHeight} a ${stage.maxHeight}`} />
+              <Measure label="Calzado" value={stage.shoeSize} detail={stage.shoeType} />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed">{stage.notes}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><Consult /><Disclaimer /></div>
+          </div>
+        </div>
+      </div>
+    </InkCard>
+  );
+}
+
+const GROUPS = [{ name: 'Bebés', from: 0, to: 5 }, { name: 'Primeros pasos', from: 5, to: 8 }, { name: 'Más grandes', from: 8, to: 11 }];
+
+/** Propuesta 2: las edades agrupadas a la vista y el resultado como una etiqueta colgante. */
+function Tag({ selected, onSelect }: Props) {
+  const stage = AGE_STAGES[selected];
+  return (
+    <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
+      <div className="grid content-start gap-5">
+        {GROUPS.map((group, g) => (
+          <div key={group.name} className="flex">
+            <InkCard seed={g + 2} className="w-full">
+              <div className="bg-white p-5">
+                <h3 className="mb-3 font-brand text-2xl text-brand-blue">{group.name}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {AGE_STAGES.slice(group.from, group.to).map((option, i) => {
+                    const index = group.from + i;
+                    return <button key={option.label} type="button" data-btn={selected === index ? 'fill' : 'line'} aria-pressed={selected === index} onClick={() => onSelect(index)} className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-bold ${selected === index ? 'bg-brand-blue text-white' : 'border border-brand-blue-soft bg-white text-brand-blue'}`}>{option.label}</button>;
+                  })}
+                </div>
+              </div>
+            </InkCard>
+          </div>
+        ))}
+      </div>
+      <div className="flex">
+        <InkCard seed={8} className="w-full">
+          <div className="flex h-full items-center justify-center p-5 md:p-10" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '340px' }}>
+            <motion.div key={selected} initial={{ rotate: -6, y: -8, opacity: 0 }} animate={{ rotate: -1.5, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 140, damping: 12 }} className="relative w-full max-w-sm origin-top rounded-b-[32px] rounded-t-[90px] border-[3px] border-brand-blue bg-white px-6 pb-6 pt-14 text-center shadow-xl" aria-live="polite">
+              <span aria-hidden="true" className="absolute left-1/2 top-4 h-6 w-6 -translate-x-1/2 rounded-full border-[3px] border-brand-blue bg-brand-sky" />
+              <img src={drawingFor(selected)} alt="" className="mx-auto h-24 w-24 object-contain" />
+              <h3 className="mt-2 font-brand text-3xl leading-tight text-brand-blue">{stage.label}</h3>
+              <dl className="mt-4 divide-y-2 divide-dashed divide-brand-blue-soft border-y-2 border-dashed border-brand-blue-soft text-left">
+                {[['Ropa', stage.clothingSize], ['Altura', `${stage.minHeight} a ${stage.maxHeight}`], ['Calzado', stage.shoeSize], ['Tipo', stage.shoeType]].map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-3 py-2">
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A6C61]">{label}</dt>
+                    <dd className="text-right text-sm font-bold text-brand-blue">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="my-4 text-xs leading-relaxed">{stage.notes}</p>
+              <Consult />
+              <div className="mt-3"><Disclaimer /></div>
+            </motion.div>
+          </div>
+        </InkCard>
+      </div>
+    </div>
+  );
+}
+
+export default function SizeCalculator() {
+  const [selected, setSelected] = useState(1); // Recién Nacido
+  const [proposal, setProposal] = useState(0);
+  const View = proposal === 0 ? Growth : Tag;
 
   return (
-    <section id="guia-talles" data-edge="top" data-line className="paper py-20 px-4 bg-brand-bg/40 border-b border-brand-blue-soft/20 relative overflow-hidden">
-      {/* Background soft shapes */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-brand-mint rounded-full filter blur-3xl opacity-40 -translate-x-12 -translate-y-12"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-brand-blue-soft rounded-full filter blur-3xl opacity-40 translate-x-12 translate-y-12"></div>
-
-      <div className="page max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
-            Herramienta Interactiva
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-brand-text mb-4">
-            Probador de Talles Virtual
-          </h2>
-          <p className="text-[#6B5E53] text-base max-w-xl mx-auto font-sans leading-relaxed">
-            ¿Tenés dudas sobre cuál es el talle indicado para regalar o para tu peque? Seleccioná la edad sugerida para estimar sus medidas al instante.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-          {/* Left panel: Selector list */}
-          <div className="md:col-span-12 lg:col-span-5 bg-white rounded-[32px] p-5 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between max-h-[460px] overflow-y-auto">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#7A6C61] mb-3 flex items-center gap-1.5">
-              <Ruler className="w-4 h-4 text-brand-blue" /> Selecciona la Edad
-            </h3>
-            <div className="space-y-1.5 pr-1">
-              {AGE_STAGES.map((stage, i) => (
-                <button
-                  key={stage.label}
-                  id={`stage-btn-${i}`}
-                  data-btn={selectedStageIndex === i ? 'fill' : undefined}
-                  onClick={() => setSelectedStageIndex(i)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-between cursor-pointer ${
-                    selectedStageIndex === i
-                      ? 'bg-brand-blue text-white shadow-sm scale-102'
-                      : 'hover:bg-brand-blue-soft/15 text-[#6B5E53]'
-                  }`}
-                >
-                  <span>{stage.label}</span>
-                  {selectedStageIndex === i && (
-                    <motion.div layoutId="activeSparkle" className="w-1.5 h-1.5 bg-white rounded-full"></motion.div>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Right panel: Details Card */}
-          <div className="md:col-span-12 lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedStageIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="bg-white rounded-[32px] p-6 md:p-8 border border-brand-blue-soft/30 shadow-xs flex flex-col justify-between h-full relative"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-brand-bg pb-4 mb-6">
-                    <div>
-                      <p className="text-[10px] font-extrabold text-brand-blue uppercase tracking-widest">Talles Estimados Para</p>
-                      <h4 className="text-2xl font-display font-black text-brand-text">{currentStage.label}</h4>
-                    </div>
-                    <div className="w-12 h-12 bg-brand-blue-soft/20 rounded-2xl flex items-center justify-center text-brand-blue">
-                      <Footprints className="w-6 h-6 fill-current text-brand-blue" />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                    {/* Clothing box */}
-                    <div className="bg-brand-blue-soft/10 rounded-2xl p-4 border border-brand-blue-soft/20">
-                      <span className="text-[10px] text-[#7A6C61] font-bold block mb-1 uppercase tracking-wider">Talle de Ropa</span>
-                      <strong className="text-lg text-brand-text font-black flex items-center gap-1.5 font-display">
-                        {currentStage.clothingSize}
-                      </strong>
-                      <span className="text-xs text-[#6B5E53] block mt-1.5 font-sans">
-                        Altura estimada: <span className="font-extrabold text-brand-text">{currentStage.minHeight} a {currentStage.maxHeight}</span>
-                      </span>
-                    </div>
-
-                    {/* Shoe box */}
-                    <div className="bg-brand-blue-soft/10 rounded-2xl p-4 border border-brand-blue-soft/20">
-                      <span className="text-[10px] text-[#7A6C61] font-bold block mb-1 uppercase tracking-wider">Calzado Recomendado</span>
-                      <strong className="text-lg text-brand-text font-black font-display">{currentStage.shoeSize}</strong>
-                      <span className="inline-flex mt-1.5 items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-brand-lime text-emerald-800">
-                        {currentStage.shoeType}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Dynamic Tip Info */}
-                  <div className="bg-brand-mint/40 border border-brand-mint/50 rounded-2xl p-4 flex gap-3 text-sm text-brand-text mb-6 shadow-xs">
-                    <Info className="w-5 h-5 flex-shrink-0 text-brand-blue mt-0.5 fill-current text-white" />
-                    <p className="font-sans font-medium leading-relaxed">{currentStage.notes}</p>
-                  </div>
-                </div>
-
-                <div className="border-t border-brand-bg pt-4 mt-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <p className="text-[10px] text-[#7A6C61] font-sans">
-                    * Los talles son de referencia comercial. Cada bebé crece a su ritmo.
-                  </p>
-                  <a
-                    href="#contacto"
-                    className="inline-flex items-center text-xs font-extrabold text-brand-blue hover:text-[#163A7A] transition-colors uppercase tracking-wider"
-                  >
-                    Consultar disponibilidad →
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+    <section id="guia-talles" data-edge="top" data-line className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-20">
+      <div className="page mx-auto max-w-5xl">
+        <SectionHeading icon={<Ruler className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Herramienta interactiva" title="Probador de talles">
+          ¿Tenés dudas sobre cuál es el talle indicado para regalar o para tu peque? Elegí la edad y estimá sus medidas al instante.
+        </SectionHeading>
+        <ProposalSwitch options={['Centímetro', 'Etiqueta']} value={proposal} onChange={setProposal} />
+        <View selected={selected} onSelect={setSelected} />
       </div>
     </section>
   );

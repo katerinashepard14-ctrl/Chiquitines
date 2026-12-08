@@ -26,7 +26,7 @@ export function inkFrame(width: number, height: number, line: number, seed: numb
 }
 
 /** Tarjeta con el mismo marco irregular de las fotos del catálogo. */
-export function InkCard({ children, className = '', seed = 1, line = 2.6 }: { children?: React.ReactNode; className?: string; seed?: number; line?: number }) {
+export function InkCard({ children, className = '', seed = 1, line = 2.6, color = '#1D4999' }: { children?: React.ReactNode; className?: string; seed?: number; line?: number; color?: string }) {
   const [ref, { width, height }] = useSize<HTMLDivElement>();
   const frame = inkFrame(width, height, line, seed);
   return (
@@ -34,7 +34,7 @@ export function InkCard({ children, className = '', seed = 1, line = 2.6 }: { ch
       <div className="flex w-full flex-col" style={{ clipPath: frame.clip }}>{children}</div>
       {width > 0 && (
         <svg aria-hidden="true" width={width} height={height} className="pointer-events-none absolute left-0 top-0 overflow-visible">
-          <path d={frame.path} fill="#1D4999" fillRule="evenodd" />
+          <path d={frame.path} fill={color} fillRule="evenodd" />
         </svg>
       )}
     </div>

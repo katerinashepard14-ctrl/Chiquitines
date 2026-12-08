@@ -1,0 +1,44 @@
+import React from 'react';
+
+/** Barrita con sello, como la de la ubicación en la portada. */
+export function SealPill({ icon, children }: { icon: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <p className="inline-flex items-center gap-2.5 rounded-3xl bg-brand-sky py-[3.5px] pl-2.5 pr-5 text-left text-[10px] font-bold uppercase tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
+      <span aria-hidden="true" className="relative flex h-[26px] w-[26px] flex-none rotate-12 items-center justify-center rounded-full border-2 border-white bg-brand-sky text-[#FF0000] shadow-md ring-1 ring-brand-blue-soft/60 sm:h-[29px] sm:w-[29px]">
+        <span className="absolute inset-px rounded-full border border-dashed border-brand-blue/30" />
+        {icon}
+      </span>
+      <span>{children}</span>
+    </p>
+  );
+}
+
+/** Encabezado de sección: antetítulo en barrita, título y bajada. */
+export function SectionHeading({ icon, eyebrow, title, children }: { icon: React.ReactNode; eyebrow: string; title: string; children?: React.ReactNode }) {
+  return (
+    <div className="mb-10 text-center">
+      <SealPill icon={icon}>{eyebrow}</SealPill>
+      <h2 className="mb-4 mt-4 font-display text-3xl uppercase tracking-wide text-brand-blue md:text-5xl">{title}</h2>
+      {children && <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#6B5E53]">{children}</p>}
+    </div>
+  );
+}
+
+/** Botones para alternar entre las propuestas de diseño. `onBlue` es para fondos azules. */
+export function ProposalSwitch({ options, value, onChange, onBlue = false }: { options: string[]; value: number; onChange: (index: number) => void; onBlue?: boolean }) {
+  return (
+    <div role="group" aria-label="Propuestas de diseño" className="mb-8 flex flex-wrap justify-center gap-2">
+      {options.map((label, i) => {
+        const active = value === i;
+        const style = onBlue
+          ? active ? 'bg-white text-brand-blue' : 'border border-white/60 text-white hover:bg-white/10'
+          : active ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky';
+        return (
+          <button key={label} type="button" data-btn={active ? 'fill' : onBlue ? 'line-light' : 'line'} aria-pressed={active} onClick={() => onChange(i)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${style}`}>
+            Propuesta {i + 1} · {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
