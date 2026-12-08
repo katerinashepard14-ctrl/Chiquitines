@@ -19,7 +19,7 @@ export function SectionHeading({ icon, eyebrow, title, children }: { icon: React
     <div className="mb-4 text-center">
       <SealPill icon={icon}>{eyebrow}</SealPill>
       <h2 className="mb-1 mt-2 font-display text-3xl uppercase tracking-wide text-brand-blue md:text-4xl">{title}</h2>
-      {children && <p className="mx-auto max-w-3xl text-sm leading-relaxed text-[#6B5E53] md:text-base">{children}</p>}
+      {children && <p className="mx-auto max-w-3xl text-[11.2px] leading-relaxed text-[#6B5E53] md:text-[12.8px]">{children}</p>}
     </div>
   );
 }

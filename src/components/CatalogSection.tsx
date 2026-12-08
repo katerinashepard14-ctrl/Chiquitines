@@ -70,7 +70,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
             <BrandCharacter src={MARIPOSA} from={-60} className="relative z-10 w-[90%] max-w-[135px] justify-self-end md:max-w-[180px]" />
             <div className="text-center pb-8">
               <h2 className="text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Colecciones</h2>
-              <p className="mt-1 font-display font-medium text-xl md:text-2xl text-brand-text">Nuestros chiquitines</p>
+              <p className="mt-1 font-display font-medium text-base md:text-[19.2px] text-brand-text">Nuestros chiquitines</p>
             </div>
             <BrandCharacter src={BEBE_GATEANDO} from={60} hover={{ x: -14 }} className="relative z-10 w-full max-w-[150px] justify-self-start md:max-w-[200px]" />
           </div>
