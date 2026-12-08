@@ -74,7 +74,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
             </div>
             <BrandCharacter src={BEBE_GATEANDO} from={60} hover={{ x: -14 }} className="relative z-10 w-full max-w-[150px] justify-self-start md:max-w-[200px]" />
           </div>
-          <div className="flex flex-wrap justify-center gap-2 mt-1 mb-12">
+          <div className="relative z-10 flex flex-wrap justify-center gap-2 mt-1 mb-6 lg:mb-0">
             {TABS.map((tab) => {
               const active = filter === tab.id || tab.also.includes(filter);
               return <button key={tab.id} type="button" data-btn={active ? 'fill' : 'line'} aria-pressed={active} onClick={() => setFilter(tab.id)} className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${active ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>;

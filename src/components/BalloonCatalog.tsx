@@ -293,7 +293,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.72 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
               <Photos gallery={gallery} line={line} onMore={setSelected} />
