@@ -107,8 +107,7 @@ function BigMap(info: Info) {
 /** Propuesta 2: un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
 function Collage(info: Info) {
   return (
-    <InkCard seed={11} className="w-full">
-      <div className="paper bg-brand-bg/60 px-3 py-5 md:px-6 lg:py-4">
+    <div className="px-3 py-5 md:px-6 lg:py-4">
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-0">
           <div className="lg:col-span-4">
             <figure className="relative -rotate-3 bg-white p-2.5 pb-3 shadow-xl">
@@ -131,7 +130,7 @@ function Collage(info: Info) {
           </div>
           {/* Horarios arriba y el nene abajo, apoyado a la misma altura que la tarjeta de la dirección. */}
           <div className="flex flex-col items-center gap-4 lg:col-span-3 lg:self-stretch lg:pl-3">
-            <div className="relative z-20 w-full rotate-1 drop-shadow-lg lg:mt-10">
+            <div className="relative z-20 w-full rotate-1 drop-shadow-lg lg:mt-6">
               <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-20 rotate-12 rounded-full bg-white p-2" />
               <InkCard seed={13} line={3} className="w-full">
                 <div className="bg-brand-blue p-5 text-white [&_dl]:divide-white/40">
@@ -142,11 +141,10 @@ function Collage(info: Info) {
                 </div>
               </InkCard>
             </div>
-            <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="w-[115px] lg:mt-auto" />
+            <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="w-[161px] lg:mt-auto" />
           </div>
         </div>
-      </div>
-    </InkCard>
+    </div>
   );
 }
 
