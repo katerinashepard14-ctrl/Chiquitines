@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import GLOBO from '../assets/illustrations/globo.svg';
+import GLOBO from '../assets/illustrations/globo-relleno.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
-import MARIPOSA from '../assets/illustrations/mariposa.svg';
+import MARIPOSA from '../assets/illustrations/mariposa-relleno.svg';
 import { PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink, roundedRect } from '../ink';
 
 const BLUE = '#1D4999';
