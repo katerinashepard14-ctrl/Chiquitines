@@ -14,7 +14,7 @@ const PHRASE = 'Ropa de diseño, blanquería y calzado para los más chicos, des
 const CONTACT = [
   { icon: MapPin, text: 'Mitre 830, Local 10, Galería Paseo Peatonal. Rosario.', href: 'https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina' },
   { icon: Clock, text: 'Lunes a sábados, 10 a 19 hs', href: '' },
-  { icon: MessageCircle, text: '341 6044902 (Silvia)', href: 'https://wa.me/5493416044902' },
+  { icon: MessageCircle, text: '341 6044902', href: 'https://wa.me/5493416044902' },
   { icon: Instagram, text: '@chiquitines_baby', href: 'https://instagram.com/chiquitines_baby' },
 ];
 
@@ -149,7 +149,7 @@ export default function Footer() {
         <View />
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/30 pt-5 text-[11px] text-white/75 md:flex-row">
           <p>© 2007 - 2026 Chiquitines Baby & Kids. Todos los derechos reservados.</p>
-          <p className="flex items-center gap-1">Diseño con amor para Silvia <Heart className="h-3.5 w-3.5 fill-current" /></p>
+          <p className="flex items-center gap-1">Diseño con amor <Heart className="h-3.5 w-3.5 fill-current" /></p>
         </div>
       </div>
     </footer>

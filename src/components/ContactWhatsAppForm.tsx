@@ -39,7 +39,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   const [selectedBrand, setSelectedBrand] = useState('todas');
   const [isSuccess, setIsSuccess] = useState(false);
 
-  // Default real WhatsApp number for Silvia: +54 9 341 604-4902
+  // Default real WhatsApp number: +54 9 341 604-4902
   const PHONE_NUMBER = '5493416044902'; 
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
     const brandText = selectedBrand !== 'todas' ? ` (interés en la marca ${selectedBrand})` : '';
 
-    const text = `¡Hola Silvia! Mi nombre es *${name || 'un cliente'}*.\n\n` +
+    const text = `¡Hola Chiquitines! Mi nombre es *${name || 'un cliente'}*.\n\n` +
       `Estuve visitando la página y quería consultar por *${interestText}*${brandText}.\n` +
       `Mi hijo tiene aproximadamente *${ageRange || 'no especificado'}*.\n` +
       (customMessage ? `\n*Consulta:* ${customMessage}\n` : '') +
@@ -159,7 +159,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   const success = isSuccess && (
     <motion.p initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
       <CheckCircle2 className="h-4 w-4 flex-none text-emerald-600" />
-      ¡Tu consulta ya se abrió en WhatsApp! En breve Silvia te responde.
+      ¡Tu consulta ya se abrió en WhatsApp! En breve te respondemos.
     </motion.p>
   );
 
@@ -167,7 +167,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
     <div className="flex flex-col gap-3">
       <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${light ? 'bg-white text-brand-blue' : 'bg-brand-sky text-brand-blue'}`}>
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /></span>
-        <span className="leading-tight"><strong className="block font-brand text-xl font-normal">341 6044902</strong><span className="text-xs">Silvia, lunes a sábados</span></span>
+        <span className="leading-tight"><strong className="block font-brand text-xl font-normal">341 6044902</strong><span className="text-xs">Lunes a sábados</span></span>
       </a>
       <a href="https://instagram.com/chiquitines_baby" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${light ? 'bg-white text-brand-blue' : 'bg-brand-sky text-brand-blue'}`}>
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-brand-blue text-white"><Instagram className="h-5 w-5" /></span>
@@ -183,7 +183,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
     <div className="grid items-start gap-6 lg:grid-cols-[2fr_3fr]">
       <div className="relative overflow-hidden rounded-[36px] bg-brand-blue p-7 text-white lg:sticky lg:top-28">
         <h3 className="font-brand text-4xl leading-tight">Hablemos</h3>
-        <p className="mb-6 mt-2 text-sm leading-relaxed text-white/90">Silvia te asesora con colecciones, colores y talles según el peso real de tu bebé.</p>
+        <p className="mb-6 mt-2 text-sm leading-relaxed text-white/90">Te asesoramos con colecciones, colores y talles según el peso real de tu bebé.</p>
         {channels(true)}
         <img src={NENA_SENALANDO} alt="" aria-hidden="true" className="mx-auto mt-6 w-36 rounded-full bg-white p-4" />
         <p className="mt-5 text-center text-xs text-white/80">{hint}</p>
@@ -210,7 +210,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
         <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -top-8 right-6 w-16 rotate-12" />
         <div className="max-w-sm rounded-3xl bg-white p-5 text-center shadow-md md:text-left">
           <h3 className="font-brand text-3xl text-brand-blue">¿Preferís escribir ya?</h3>
-          <p className="mt-1 text-sm">Silvia te asesora personalmente.</p>
+          <p className="mt-1 text-sm">Te asesoramos personalmente.</p>
         </div>
         <div className="rounded-[40px] bg-white p-3 shadow-md">{channels(false)}</div>
       </div>
