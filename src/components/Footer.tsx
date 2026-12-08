@@ -69,9 +69,12 @@ function Columns() {
       <div className="order-1 border-white/40 md:order-2 md:border-x-2 md:border-dashed md:px-10">
         <Identity />
       </div>
-      <div className="order-3 flex flex-col items-center md:items-start md:pl-8">
-        <h4 className={TITLE}>Contacto</h4>
-        <Contact />
+      {/* El bloque va al borde derecho; las líneas del centro no se mueven. */}
+      <div className="order-3 flex flex-col items-center md:items-end md:pl-8">
+        <div className="flex flex-col items-start">
+          <h4 className={TITLE}>Contacto</h4>
+          <Contact />
+        </div>
       </div>
     </div>
   );
