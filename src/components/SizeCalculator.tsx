@@ -133,9 +133,13 @@ const Disclaimer = () => <p className="text-[11px] text-[#7A6C61]">* Los talles 
 /** Un dato destacado: ropa o calzado. */
 function Measure({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="rounded-3xl border-2 border-dashed border-brand-blue-soft bg-white p-4 text-center">
+    // Todas miden lo que mide una con el título en dos renglones; la info queda centrada.
+    <div className="flex min-h-[8rem] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-brand-blue-soft bg-white px-2 py-3 text-center">
       <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A6C61]">{label}</span>
-      <strong className="mt-1 block font-brand text-2xl font-normal leading-tight text-brand-blue">{value}</strong>
+      {/* Un valor muy largo va en dos renglones, uno por opción, con letra algo menor. */}
+      <strong className={`mt-1 block font-brand font-normal leading-tight text-brand-blue ${value.length > 30 ? 'text-[18px]' : 'text-2xl'}`}>
+        {value.length > 30 ? value.split(' / ').map((line) => <span key={line} className="block">{line}</span>) : value}
+      </strong>
       <span className="mt-1 block text-xs">{detail}</span>
     </div>
   );
