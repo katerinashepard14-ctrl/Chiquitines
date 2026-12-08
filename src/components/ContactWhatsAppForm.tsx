@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Instagram, MessageCircle, Send } f
 import { ProductCatalogItem } from '../types';
 import { InkCard } from './InkFrame';
 import { SectionHeading } from './SectionParts';
-import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
 
 interface ContactWhatsAppFormProps {
@@ -169,7 +168,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   // Una tarjeta inclinada de contacto directo, apenas montada sobre la consulta de a un paso por vez.
   const stepByStep = (
     <div className="grid items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-0">
-      <div className="relative z-20 mx-auto w-full max-w-sm -rotate-2 drop-shadow-lg lg:-mr-6 lg:mt-12 lg:justify-self-end">
+      <div className="relative z-20 mx-auto w-full max-w-sm -rotate-2 drop-shadow-lg lg:-mr-6 lg:justify-self-end">
         <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-16 rotate-12" />
         <InkCard seed={14} line={3} className="w-full">
           <div className="bg-white p-6 text-center">
@@ -179,8 +178,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
           </div>
         </InkCard>
       </div>
-      <div className="relative w-full pt-16">
-        <img src={BEBE_CHUPETE} alt="" aria-hidden="true" className="absolute right-6 top-0 z-10 h-[70px] w-auto" />
+      <div className="relative w-full pt-6">
         <InkCard seed={9} className="w-full">
           <form onSubmit={handleStep} className="space-y-4 bg-white p-5 md:px-8">
             <ol className="flex items-start justify-between gap-2" aria-label="Pasos de la consulta">
