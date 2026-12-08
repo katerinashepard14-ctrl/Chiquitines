@@ -44,7 +44,7 @@ const BRANDS: Brand[] = [
 export default function BrandHighlights() {
   return (
     <section id="marcas" data-edge="top" data-line className="py-23 px-4 bg-white relative">
-      <div className="max-w-6xl mx-auto">
+      <div className="page max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-blue-soft/20 text-brand-blue mb-3">
             <Heart className="w-3.5 h-3.5 fill-current text-brand-blue" /> Sellos de Calidad

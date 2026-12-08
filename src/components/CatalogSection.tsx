@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, ChevronRight } from 'lucide-react';
 import { ProductCatalogItem } from '../types';
@@ -114,6 +114,11 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   const [activeTab, setActiveTab] = useState<'all' | 'accessories' | ProductCatalogItem['category']>('all');
   const [view, setView] = useState<(typeof VIEWS)[number]['id']>('globo');
   const galleries = GALLERIES.filter((gallery) => activeTab === 'all' || activeTab === gallery.tab);
+  const wide = view === 'centrado' && galleries.length > 0;
+  useEffect(() => {
+    document.documentElement.classList.toggle('wide', wide);
+    return () => document.documentElement.classList.remove('wide');
+  }, [wide]);
   const filteredItems = activeTab === 'all'
     ? CATALOG_ITEMS
     : activeTab === 'accessories'
@@ -130,7 +135,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
 
   return (
     <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip py-20 px-4 bg-brand-bg/60 border-y border-brand-blue-soft/20">
-      <div className="max-w-6xl mx-auto">
+      <div className="page max-w-6xl mx-auto">
         {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">
           {/* Misma escala de dibujo que el bebé gateando (90% de su ancho) para igualar trazo y espacio. */}

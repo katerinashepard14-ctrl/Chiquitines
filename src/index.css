@@ -101,6 +101,12 @@ html {
   box-shadow: inset 0 0 0 4px #A5B9DD;
 }
 
+/* Vista "Globo centrado": toda la web usa menos margen a los costados. */
+html.wide .page.max-w-3xl { max-width: 62rem; }
+html.wide .page.max-w-4xl { max-width: 72rem; }
+html.wide .page.max-w-5xl { max-width: 80rem; }
+html.wide .page.max-w-6xl { max-width: 96rem; }
+
 /* Textura de papel en las secciones de fondo claro. Va en una capa aparte porque
    el fondo de la sección ya lo usa el trazo de los cortes irregulares. */
 .paper {

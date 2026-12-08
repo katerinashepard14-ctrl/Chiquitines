@@ -158,7 +158,7 @@ function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: num
   };
 
   return (
-    <div className="relative px-12 md:px-20">
+    <div className={`relative ${perPage === 4 ? 'px-10 md:px-14' : 'px-12 md:px-20'}`}>
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
       <div ref={trackRef} onScroll={update} className="gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7" aria-label={`Galería de ${gallery.title}`}>
         {gallery.images.map((src, index) => (
@@ -196,7 +196,7 @@ function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
   return (
     <div className="mx-auto mb-3 max-w-[74%] py-4 text-center text-brand-blue md:max-w-[60%]">
       {gallery.eyebrow && <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.16em] md:text-[11px]">{gallery.eyebrow}</span>}
-      <h3 className="font-brand text-2xl leading-tight md:text-4xl">{gallery.title}</h3>
+      <h3 className="font-brand text-lg leading-tight md:text-[27px]">{gallery.title}</h3>
       <p className="sr-only">{gallery.description}</p>
     </div>
   );
@@ -262,6 +262,10 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
     </div>
   );
 }
+/** Centro del globo: en la vista centrada va corrido a la derecha, sin salirse. */
+const balloonX = (width: number, scale: number, centered: boolean) =>
+  centered ? Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) : width * 0.75;
+
 /** Curva suave que pasa por todos los puntos (como `d` de curvas Bézier). */
 function smooth(points: Point[]) {
   let d = `M${points[0][0]} ${points[0][1]}`;
@@ -294,7 +298,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
       const width = root.clientWidth;
       const base = root.getBoundingClientRect();
       const size = artScale(width);
-      const points: Point[] = [[width * 0.75, 276 * size]];
+      const points: Point[] = [[balloonX(width, size, centered), 276 * size]];
 
       (Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[]).forEach((stop, i) => {
         const row = stop.querySelector('[data-row]') as HTMLElement;
@@ -311,7 +315,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
           const right = i % 2 === 0;
           const titleTop = i === 0 ? rowTop - (row.previousElementSibling as HTMLElement).offsetHeight : top;
           points.push(
-            [margin(right), titleTop + 6],
+            [margin(right), i === 0 ? Math.max(titleTop, 330 * artScale(width)) : titleTop + 6],
             [margin(right), rowTop - 6],
             [width * (right ? 0.62 : 0.38), rowTop + rowHeight * 0.5],
           );
@@ -364,7 +368,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
 
   return (
     <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20">
-    <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1040px]' : 'max-w-[960px]'}`}>
+    <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1520px]' : 'max-w-[960px]'}`}>
       <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0">
         <path d={map.route} fill={RED} />
       </svg>
@@ -373,13 +377,13 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
         src={GLOBO}
         alt="Globo aerostático"
         className="absolute top-0 z-10 block h-auto"
-        style={{ width: balloon.width, left: `calc(75% - ${balloon.width / 2}px)` }}
+        style={{ width: balloon.width, left: centered && map.width ? balloonX(map.width, scale, true) - balloon.width / 2 : `calc(75% - ${balloon.width / 2}px)` }}
         animate={still ? undefined : { y: [0, -9, 0], rotate: [-1.5, 1.5, -1.5] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {galleries.map((gallery, i) => (
-        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (centered ? 0.92 : map.width < 640 ? 0.85 : 0.68) : 0 }}>
+        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : centered ? 0.55 : 0.68) : 0 }}>
           {centered
             ? <CenteredTitle gallery={gallery} />
             : <TitleCloud gallery={gallery} right={i % 2 === 1} line={line} />}

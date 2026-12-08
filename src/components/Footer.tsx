@@ -5,7 +5,7 @@ import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
 export default function Footer() {
   return (
     <footer data-edge="top" className="bg-brand-text text-white py-16 px-4 border-t border-brand-blue-soft/20">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="page max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
         
         {/* Logo and Tagline Column */}
         <div className="md:col-span-4 space-y-4">
@@ -61,7 +61,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto border-t border-brand-blue-soft/20 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] text-white/60 font-sans gap-4">
+      <div className="page max-w-6xl mx-auto border-t border-brand-blue-soft/20 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] text-white/60 font-sans gap-4">
         <p>© 2007 - 2026 Chiquitines Baby & Kids. Todos los derechos reservados.</p>
         <p className="flex items-center gap-1">
           <span>Diseño con amor para Silvia</span>

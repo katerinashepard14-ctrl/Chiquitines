@@ -80,7 +80,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
       <div className="absolute top-0 right-0 w-80 h-80 bg-brand-lime rounded-full filter blur-3xl opacity-20 -z-10"></div>
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-blue-soft rounded-full filter blur-3xl opacity-20 -z-10"></div>
 
-      <div className="max-w-4xl mx-auto">
+      <div className="page max-w-4xl mx-auto">
         <div className="bg-white rounded-[40px] border border-brand-blue-soft/30 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
           
           {/* Informative Side of the Card */}

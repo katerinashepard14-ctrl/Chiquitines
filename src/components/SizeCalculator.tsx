@@ -126,7 +126,7 @@ export default function SizeCalculator() {
       <div className="absolute top-0 left-0 w-64 h-64 bg-brand-mint rounded-full filter blur-3xl opacity-40 -translate-x-12 -translate-y-12"></div>
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-brand-blue-soft rounded-full filter blur-3xl opacity-40 translate-x-12 translate-y-12"></div>
 
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="page max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-text mb-3">
             <Sparkles className="w-3.5 h-3.5 text-brand-blue fill-current" />
