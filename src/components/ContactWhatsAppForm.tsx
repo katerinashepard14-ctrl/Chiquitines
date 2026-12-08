@@ -15,9 +15,9 @@ const BRANDS = ['Reino Mora', "L'elefantino", 'Gepetto', 'Brotecitos', 'Cari', '
 const CATEGORIES = [{ id: 'general', val: 'General' }, { id: 'ropa', val: 'Ropa / Ajuar' }, { id: 'calzado', val: 'Calzado' }, { id: 'blanquería', val: 'Blanquería' }];
 const STEP_NAMES = ['Sobre vos', 'Qué buscás', 'Tu mensaje'];
 
-const INPUT = 'w-full rounded-2xl border-2 border-brand-blue-soft/60 bg-white px-4 py-2.5 text-sm text-brand-text focus:border-brand-blue focus:outline-hidden';
-const LABEL = 'mb-1.5 block text-sm font-extrabold text-brand-blue';
-const SEND = 'inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#20ba5a]';
+const INPUT = 'w-full rounded-2xl border-2 border-brand-blue-soft/60 bg-white px-4 py-2.5 text-[16.1px] text-brand-text focus:border-brand-blue focus:outline-hidden';
+const LABEL = 'mb-1.5 block text-[16.1px] font-extrabold text-brand-blue';
+const SEND = 'inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-[16.1px] font-extrabold text-white shadow-md hover:bg-[#20ba5a]';
 
 export default function ContactWhatsAppForm({ initialProductInterest = null, onClearInterest }: ContactWhatsAppFormProps) {
   const [name, setName] = useState('');
@@ -96,9 +96,9 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   };
 
   const banner = initialProductInterest && (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-brand-blue bg-brand-sky px-4 py-3 text-sm">
+    <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-brand-blue bg-brand-sky px-4 py-3 text-[16.1px]">
       <span><strong className="text-brand-blue">Artículo:</strong> {initialProductInterest.name}</span>
-      <button type="button" onClick={onClearInterest} className="cursor-pointer text-xs font-extrabold uppercase text-brand-blue underline">Cambiar</button>
+      <button type="button" onClick={onClearInterest} className="cursor-pointer text-[13.8px] font-extrabold uppercase text-brand-blue underline">Cambiar</button>
     </div>
   );
 
@@ -120,7 +120,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
       {!initialProductInterest && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Categoría de la consulta">
           {CATEGORIES.map((cat) => (
-            <button key={cat.id} type="button" aria-pressed={interestScope === cat.id} data-btn={interestScope === cat.id ? 'fill' : 'line'} onClick={() => setInterestScope(cat.id)} className={`cursor-pointer rounded-full border px-4 py-2.5 text-sm font-bold ${interestScope === cat.id ? 'border-brand-blue bg-brand-blue text-white' : 'border-brand-blue-soft bg-white text-brand-blue'}`}>
+            <button key={cat.id} type="button" aria-pressed={interestScope === cat.id} data-btn={interestScope === cat.id ? 'fill' : 'line'} onClick={() => setInterestScope(cat.id)} className={`cursor-pointer rounded-full border px-4 py-2.5 text-[16.1px] font-bold ${interestScope === cat.id ? 'border-brand-blue bg-brand-blue text-white' : 'border-brand-blue-soft bg-white text-brand-blue'}`}>
               {cat.val}
             </button>
           ))}
@@ -144,7 +144,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   );
 
   const success = isSuccess && (
-    <motion.p initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+    <motion.p initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-[13.8px] text-emerald-800">
       <CheckCircle2 className="h-4 w-4 flex-none text-emerald-600" />
       ¡Tu consulta ya se abrió en WhatsApp! En breve te respondemos.
     </motion.p>
@@ -154,11 +154,11 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
     <div className="flex flex-col gap-3">
       <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-brand-sky py-2 pl-2 pr-5 text-brand-blue">
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /></span>
-        <span className="leading-tight"><strong className="block font-brand text-xl font-normal">341 6044902</strong><span className="text-xs">Lunes a sábados</span></span>
+        <span className="leading-tight"><strong className="block font-brand text-[23px] font-normal">341 6044902</strong><span className="text-[13.8px]">Lunes a sábados</span></span>
       </a>
       <a href="https://instagram.com/chiquitines_baby" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-brand-sky py-2 pl-2 pr-5 text-brand-blue">
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-brand-blue text-white"><Instagram className="h-5 w-5" /></span>
-        <span className="leading-tight"><strong className="block text-sm">@chiquitines_baby</strong><span className="text-xs">Seguinos en Instagram</span></span>
+        <span className="leading-tight"><strong className="block text-[16.1px]">@chiquitines_baby</strong><span className="text-[13.8px]">Seguinos en Instagram</span></span>
       </a>
     </div>
   );
@@ -167,13 +167,13 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
   // Una tarjeta inclinada de contacto directo, apenas montada sobre la consulta de a un paso por vez.
   const stepByStep = (
-    <div className="grid items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-0">
-      <div className="relative z-20 mx-auto w-full max-w-sm -rotate-2 drop-shadow-lg lg:-mr-6 lg:justify-self-end">
+    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[24.5rem_minmax(0,44rem)] lg:justify-center lg:gap-0">
+      <div className="relative z-20 mx-auto w-full max-w-[26rem] -rotate-2 drop-shadow-lg lg:-mr-6 lg:justify-self-end">
         <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-16 rotate-12" />
         <InkCard seed={14} line={3} className="w-full">
-          <div className="bg-white p-6 text-center">
-            <h3 className="whitespace-nowrap font-brand text-[26px] leading-tight text-brand-blue">¿Preferís escribir ya?</h3>
-            <p className="mb-5 mt-1 text-sm">Te asesoramos personalmente.</p>
+          <div className="bg-white px-3 py-6 text-center">
+            <h3 className="whitespace-nowrap font-brand text-[clamp(22px,7vw,30px)] leading-tight text-brand-blue">¿Preferís escribir ya?</h3>
+            <p className="mb-5 mt-1 text-[16.1px]">Te asesoramos personalmente.</p>
             <div className="text-left">{channels}</div>
           </div>
         </InkCard>
@@ -184,8 +184,8 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
             <ol className="flex items-start justify-between gap-2" aria-label="Pasos de la consulta">
               {STEP_NAMES.map((label, i) => (
                 <li key={label} aria-current={step === i ? 'step' : undefined} className="flex flex-1 flex-col items-center gap-1 text-center">
-                  <span className={`grid h-11 w-11 place-items-center rounded-full border-2 border-brand-blue font-brand text-xl ${i <= step ? 'bg-brand-blue text-white' : 'bg-white text-brand-blue'}`}>{i + 1}</span>
-                  <span className="text-xs font-bold text-brand-blue">{label}</span>
+                  <span className={`grid h-11 w-11 place-items-center rounded-full border-2 border-brand-blue font-brand text-[23px] ${i <= step ? 'bg-brand-blue text-white' : 'bg-white text-brand-blue'}`}>{i + 1}</span>
+                  <span className="text-[13.8px] font-bold text-brand-blue">{label}</span>
                 </li>
               ))}
             </ol>
@@ -194,15 +194,15 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
               {[about, search, message][step]}
             </motion.div>
             <div className="flex items-center gap-3">
-              {step > 0 && <button type="button" data-btn="line" onClick={() => setStep(step - 1)} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-blue-soft bg-white px-5 py-3.5 text-sm font-bold text-brand-blue"><ArrowLeft className="h-4 w-4" />Atrás</button>}
+              {step > 0 && <button type="button" data-btn="line" onClick={() => setStep(step - 1)} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-blue-soft bg-white px-5 py-3.5 text-[16.1px] font-bold text-brand-blue"><ArrowLeft className="h-4 w-4" />Atrás</button>}
               {step < 2
-                ? <button key="next" type="submit" data-btn="fill" className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-brand-blue px-7 py-3.5 text-sm font-extrabold text-white">Siguiente<ArrowRight className="h-4 w-4" /></button>
+                ? <button key="next" type="submit" data-btn="fill" className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-brand-blue px-7 py-3.5 text-[16.1px] font-extrabold text-white">Siguiente<ArrowRight className="h-4 w-4" /></button>
                 : <button key="send" type="submit" data-btn="fill" className={SEND}><Send className="h-4 w-4" />Abrir chat de WhatsApp</button>}
             </div>
             {success}
           </form>
         </InkCard>
-        <p className="mt-3 text-center text-xs text-[#7A6C61]">{hint}</p>
+        <p className="mt-3 text-center text-[13.8px] text-[#7A6C61]">{hint}</p>
       </div>
     </div>
   );
