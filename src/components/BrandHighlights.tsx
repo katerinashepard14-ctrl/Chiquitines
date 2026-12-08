@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { Brand } from '../types';
 import { InkCard } from './InkFrame';
+import { SectionHeading } from './SectionParts';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
@@ -53,29 +54,29 @@ const Chips = () => (
 /** Propuesta 1: la principal sobre la trama "Ronda" y las otras tres apiladas al costado, todo a la vista. */
 function Ronda() {
   return (
-    <div className="grid gap-6 lg:grid-cols-[11fr_9fr]">
+    <div className="grid gap-4 lg:grid-cols-[11fr_9fr]">
       <InkCard seed={2}>
-        <div className="flex h-full items-center justify-center p-5 md:p-10" style={{ backgroundImage: `url(${TRAMA_RONDA})`, backgroundSize: '320px' }}>
-          <div className="paper w-full overflow-hidden rounded-[28px] bg-white p-6 text-center text-brand-text shadow-xl md:p-8">
+        <div className="flex h-full items-center justify-center p-4 md:p-5" style={{ backgroundImage: `url(${TRAMA_RONDA})`, backgroundSize: '320px' }}>
+          <div className="paper w-full overflow-hidden rounded-[28px] bg-white p-5 text-center text-brand-text shadow-xl">
             <Label>Exclusivos del local</Label>
-            <h3 className="mt-3 font-brand text-3xl leading-tight text-brand-blue md:text-4xl">{MAIN_TITLE}</h3>
-            <p className="mb-5 mt-3 text-sm leading-relaxed">{MAIN_TEXT}</p>
+            <h3 className="mt-2 font-brand text-3xl leading-tight text-brand-blue">{MAIN_TITLE}</h3>
+            <p className="mb-3 mt-2 text-[13px] leading-relaxed">{MAIN_TEXT}</p>
             <ExclusiveBrands />
-            <div className="mt-5"><Chips /></div>
+            <div className="mt-3"><Chips /></div>
           </div>
         </div>
       </InkCard>
-      <div className="grid gap-6">
+      <div className="grid gap-4">
         {OTHERS.map((brand, i) => (
           <div key={brand.id} className="flex">
             <InkCard seed={i + 3} className="w-full">
-              <div className="flex h-full items-center gap-4 bg-brand-bg p-5">
-                <img src={brand.drawing} alt="" className="h-28 w-20 flex-none object-contain md:w-24" />
+              <div className="flex h-full items-center gap-4 bg-brand-bg px-5 py-3">
+                <img src={brand.drawing} alt="" className="h-24 w-20 flex-none object-contain" />
                 <div>
                   <h4 className="font-brand text-2xl leading-tight text-brand-blue">{brand.name}</h4>
                   <p className="text-xs font-extrabold text-brand-blue">{brand.badge} · {brand.style}</p>
-                  <p className="mt-1.5 text-xs leading-relaxed">{brand.description}</p>
-                  <p className="mt-2 text-[11px] font-bold text-brand-blue">{brand.sizes}</p>
+                  <p className="mt-1 text-xs leading-snug">{brand.description}</p>
+                  <p className="mt-1 text-[11px] font-bold text-brand-blue">{brand.sizes}</p>
                 </div>
               </div>
             </InkCard>
@@ -104,24 +105,24 @@ function Swap({ front, back, label, seed }: { front: React.ReactNode; back: Reac
 /** Propuesta 2: la principal a lo ancho sobre la trama "Cielo" y debajo las otras tres; la información aparece al pasar. */
 function Cielo() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3">
       <div className="flex md:col-span-3">
         <Swap
           seed={6}
           label={`Ver la descripción de ${MAIN_TITLE}`}
           front={
-            <span className="flex min-h-[380px] flex-1 items-center justify-center p-6" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '360px' }}>
-              <span className="block max-w-xl rounded-[32px] bg-white px-8 py-8 shadow-lg md:px-14">
+            <span className="flex min-h-[250px] flex-1 items-center justify-center p-4" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '360px' }}>
+              <span className="block max-w-xl rounded-[32px] bg-white px-8 py-5 shadow-lg md:px-14">
                 <Label>Exclusivos del local</Label>
-                <span className="mt-4 block font-brand text-4xl leading-tight text-brand-blue md:text-6xl">{MAIN_TITLE}</span>
+                <span className="mt-2 block font-brand text-3xl leading-tight text-brand-blue md:text-5xl">{MAIN_TITLE}</span>
               </span>
             </span>
           }
           back={
             <div className="max-w-3xl">
-              <p className="mb-5 text-sm leading-relaxed md:text-base">{MAIN_TEXT}</p>
+              <p className="mb-3 text-sm leading-relaxed">{MAIN_TEXT}</p>
               <ExclusiveBrands light />
-              <div className="mt-5"><Chips /></div>
+              <div className="mt-3"><Chips /></div>
             </div>
           }
         />
@@ -132,8 +133,8 @@ function Cielo() {
             seed={i + 7}
             label={`Ver la descripción de ${brand.name}`}
             front={
-              <span className="flex min-h-[340px] flex-1 flex-col items-center justify-center gap-3 bg-brand-bg p-6">
-                <img src={brand.drawing} alt="" className="h-40 w-40 object-contain" />
+              <span className="flex min-h-[240px] flex-1 flex-col items-center justify-center gap-2 bg-brand-bg p-4">
+                <img src={brand.drawing} alt="" className="h-28 w-28 object-contain" />
                 <span className="block font-brand text-3xl text-brand-blue">{brand.name}</span>
                 <Label>{brand.badge}</Label>
               </span>
@@ -156,28 +157,17 @@ function Cielo() {
 export default function BrandHighlights() {
   const [proposal, setProposal] = useState('ronda' as (typeof PROPOSALS)[number]['id']);
   return (
-    <section id="marcas" data-edge="top" data-line className="py-23 px-4 bg-white relative">
-      <div className="page max-w-6xl mx-auto">
-        <div className="text-center mb-10">
-          {/* Barrita con sello, como la de la ubicación en la portada */}
-          <p className="inline-flex items-center gap-2.5 rounded-3xl bg-brand-sky py-[3.5px] pl-2.5 pr-5 text-[10px] font-bold uppercase tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
-            <span aria-hidden="true" className="relative flex h-[26px] w-[26px] flex-none rotate-12 items-center justify-center rounded-full border-2 border-white bg-brand-sky shadow-md ring-1 ring-brand-blue-soft/60 sm:h-[29px] sm:w-[29px]">
-              <span className="absolute inset-px rounded-full border border-dashed border-brand-blue/30" />
-              <Heart className="h-3.5 w-3.5 fill-current text-[#FF0000]" />
-            </span>
-            <span>Sellos de Calidad</span>
-          </p>
-          <h2 className="mt-4 mb-4 text-3xl md:text-5xl font-display uppercase tracking-wide text-brand-blue">Nuestra Selección de Marcas</h2>
-          <p className="text-[#6B5E53] text-base max-w-2xl mx-auto font-sans leading-relaxed">
-            Te ofrecemos colecciones completas y exclusivas que solo encontrarás en nuestro local. Seleccionamos cuidadosamente hilados nobles y diseños distinguidos para abrazar a tus peques.
-          </p>
-        </div>
+    <section id="marcas" data-edge="top" data-line className="py-8 px-4 bg-white relative">
+      <div className="grid-base">
+        <SectionHeading icon={<Heart className="h-3.5 w-3.5 fill-current" />} eyebrow="Sellos de Calidad" title="Nuestra Selección de Marcas">
+          Colecciones completas y exclusivas que solo encontrarás en nuestro local, con hilados nobles y diseños distinguidos.
+        </SectionHeading>
 
-        <div role="group" aria-label="Cómo ver las marcas" className="mb-8 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label="Cómo ver las marcas" className="mb-5 flex flex-wrap justify-center gap-2">
           {PROPOSALS.map((option) => <button key={option.id} type="button" data-btn={proposal === option.id ? 'fill' : 'line'} aria-pressed={proposal === option.id} onClick={() => setProposal(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${proposal === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
         </div>
 
-        {proposal === 'ronda' ? <Ronda /> : <Cielo />}
+        <div className="fit-screen">{proposal === 'ronda' ? <Ronda /> : <Cielo />}</div>
       </div>
     </section>
   );

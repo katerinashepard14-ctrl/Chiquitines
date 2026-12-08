@@ -16,10 +16,10 @@ export function SealPill({ icon, children, white = false }: { icon: React.ReactN
 /** Encabezado de sección: antetítulo en barrita, título y bajada. */
 export function SectionHeading({ icon, eyebrow, title, children }: { icon: React.ReactNode; eyebrow: string; title: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-10 text-center">
+    <div className="mb-4 text-center">
       <SealPill icon={icon}>{eyebrow}</SealPill>
-      <h2 className="mb-4 mt-4 font-display text-3xl uppercase tracking-wide text-brand-blue md:text-5xl">{title}</h2>
-      {children && <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#6B5E53]">{children}</p>}
+      <h2 className="mb-1 mt-2 font-display text-3xl uppercase tracking-wide text-brand-blue md:text-4xl">{title}</h2>
+      {children && <p className="mx-auto max-w-3xl text-sm leading-relaxed text-[#6B5E53] md:text-base">{children}</p>}
     </div>
   );
 }
@@ -27,7 +27,7 @@ export function SectionHeading({ icon, eyebrow, title, children }: { icon: React
 /** Botones para alternar entre las propuestas de diseño. `onBlue` es para fondos azules. */
 export function ProposalSwitch({ options, value, onChange, onBlue = false }: { options: string[]; value: number; onChange: (index: number) => void; onBlue?: boolean }) {
   return (
-    <div role="group" aria-label="Propuestas de diseño" className="mb-8 flex flex-wrap justify-center gap-2">
+    <div role="group" aria-label="Propuestas de diseño" className="mb-5 flex flex-wrap justify-center gap-2">
       {options.map((label, i) => {
         const active = value === i;
         const style = onBlue

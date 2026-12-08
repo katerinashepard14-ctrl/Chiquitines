@@ -83,7 +83,7 @@ function BigMap(info: Info) {
   return (
     <div className="relative">
       <img src={GLOBO} alt="" aria-hidden="true" className="absolute -top-16 left-0 z-20 w-14 -rotate-6 md:w-24 lg:hidden" />
-      <InkCard seed={3} className="w-full lg:mx-auto lg:w-[64%]">
+      <InkCard seed={3} className="fit-map w-full lg:mx-auto lg:w-[56%]">
         <IllustratedMap character={false} />
       </InkCard>
       <div className="relative z-10 -mt-2 mx-3 -rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl lg:absolute lg:bottom-[-48px] lg:left-0 lg:mx-0 lg:mt-0 lg:w-[360px]">
@@ -99,7 +99,7 @@ function BigMap(info: Info) {
         <div className="mt-3"><Status {...info} /></div>
       </div>
       <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute bottom-[-48px] right-[2%] z-20 hidden w-32 lg:block" />
-      <p className="mt-6 text-center text-xs text-[#7A6C61] lg:mt-20">{COMFORT}</p>
+      <p className="mt-6 text-center text-xs text-[#7A6C61] lg:mt-14">{COMFORT}</p>
     </div>
   );
 }
@@ -107,23 +107,25 @@ function BigMap(info: Info) {
 /** Propuesta 2: un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
 function Collage(info: Info) {
   return (
-    <div className="relative rounded-[40px] px-3 py-8 md:px-8 md:py-12" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '380px' }}>
+    <div className="relative rounded-[40px] px-3 py-6 md:px-6" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '380px' }}>
       <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-0">
-        <figure className="relative -rotate-3 bg-white p-3 pb-4 shadow-xl lg:col-span-5 lg:col-start-1 lg:row-start-1">
-          <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 bg-brand-blue-soft/80" />
-          <img src={FRENTE} alt="Frente del local Chiquitines" className="aspect-[4/3] w-full object-cover" />
-          <figcaption className="pt-2 text-center font-brand text-2xl text-brand-blue">¡Te esperamos!</figcaption>
-        </figure>
-        <div className="relative z-10 rotate-2 bg-white p-3 shadow-2xl lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:mt-16">
+        <div className="lg:col-span-4">
+          <figure className="relative -rotate-3 bg-white p-2.5 pb-3 shadow-xl">
+            <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 bg-brand-blue-soft/80" />
+            <img src={FRENTE} alt="Frente del local Chiquitines" className="aspect-[2/1] w-full object-cover" />
+            <figcaption className="pt-1 text-center font-brand text-xl text-brand-blue">¡Te esperamos!</figcaption>
+          </figure>
+          <div className="relative z-20 mt-5 -rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-white p-4 text-brand-blue shadow-xl lg:-mr-6 lg:-mt-3">
+            <Address />
+            <div className="my-3 text-brand-text"><Steps /></div>
+            <Actions {...info} />
+          </div>
+        </div>
+        <div className="relative z-10 rotate-2 bg-white p-3 shadow-2xl lg:col-span-5 lg:mt-12">
           <IllustratedMap />
-          <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute -right-3 -top-16 w-24 md:w-32" />
+          <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute -right-3 -top-16 w-24" />
         </div>
-        <div className="relative z-20 -rotate-2 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:-mt-24">
-          <Address />
-          <div className="my-4 text-brand-text"><Steps /></div>
-          <Actions {...info} />
-        </div>
-        <div className="relative z-20 rotate-1 rounded-[28px] bg-brand-blue p-6 text-white shadow-xl lg:col-span-5 lg:col-start-7 lg:row-start-2 lg:mt-8 [&_dl]:divide-white/40">
+        <div className="relative z-20 rotate-1 rounded-[28px] bg-brand-blue p-5 text-white shadow-xl lg:col-span-3 lg:-ml-4 lg:mt-24 [&_dl]:divide-white/40">
           <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-4 -top-9 w-20 rotate-12 rounded-full bg-white p-2" />
           <h3 className="mb-1 font-brand text-3xl">Horarios</h3>
           <Hours />
@@ -138,36 +140,40 @@ function Collage(info: Info) {
 /** Propuesta 3: el camino hasta el local, contado por los personajes sobre azul. */
 function Journey(info: Info) {
   return (
-    <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-[40px] bg-brand-blue px-4 pb-24 pt-8 text-white md:px-10" style={{ backgroundImage: `linear-gradient(rgba(29,73,153,.9), rgba(29,73,153,.9)), url(${TRAMA_RONDA})`, backgroundSize: '340px' }}>
-        <h3 className="text-center font-brand text-3xl md:text-4xl">Cómo llegar</h3>
-        <ol className="relative mt-6 grid gap-5 md:grid-cols-3">
-          <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-[86px] hidden border-t-4 border-dashed border-[#FF0000] md:block" />
+    <div>
+      <div className="relative overflow-hidden rounded-[40px] bg-brand-blue px-4 pb-14 pt-4 text-white md:px-8" style={{ backgroundImage: `linear-gradient(rgba(29,73,153,.9), rgba(29,73,153,.9)), url(${TRAMA_RONDA})`, backgroundSize: '340px' }}>
+        <h3 className="text-center font-brand text-2xl">Cómo llegar</h3>
+        <ol className="relative mt-3 grid gap-4 md:grid-cols-3">
+          <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-[56px] hidden border-t-4 border-dashed border-[#FF0000] md:block" />
           {STEPS.map((step, i) => (
-            <li key={step.text} className={`relative flex flex-col items-center text-center ${i === 1 ? 'md:mt-8' : ''}`}>
-              <span className="relative grid h-44 w-44 place-items-center rounded-full border-[3px] border-white bg-white shadow-lg">
-                <img src={step.drawing} alt="" className="h-32 w-32 object-contain" />
-                <span className="absolute -left-1 -top-1 grid h-11 w-11 -rotate-12 place-items-center rounded-full border-2 border-white bg-brand-sky font-brand text-2xl text-brand-blue">{i + 1}</span>
+            <li key={step.text} className="relative flex flex-col items-center text-center">
+              <span className="relative grid h-28 w-28 place-items-center rounded-full border-[3px] border-white bg-white shadow-lg">
+                <img src={step.drawing} alt="" className="h-20 w-20 object-contain" />
+                <span className="absolute -left-2 -top-1 grid h-9 w-9 -rotate-12 place-items-center rounded-full border-2 border-white bg-brand-sky font-brand text-xl text-brand-blue">{i + 1}</span>
               </span>
-              <p className="mt-3 max-w-[220px] text-sm font-bold">{step.text}</p>
+              <p className="mt-2 max-w-[260px] text-sm font-bold">{step.text}</p>
             </li>
           ))}
         </ol>
       </div>
-      <div className="relative z-10 !-mt-16 grid items-end gap-6 px-2 lg:grid-cols-[3fr_2fr] md:px-8">
-        <div className="relative">
+      <div className="relative z-10 -mt-9 grid items-center gap-5 px-2 md:px-6 lg:grid-cols-[2fr_3fr]">
+        <div className="fit-map-short relative w-full">
           <InkCard seed={5} className="w-full bg-transparent shadow-xl">
             <IllustratedMap character={false} />
           </InkCard>
-          <img src={BEBE_CHUPETE} alt="" aria-hidden="true" className="absolute -bottom-4 -left-3 w-20 md:w-24" />
+          <img src={BEBE_CHUPETE} alt="" aria-hidden="true" className="absolute -bottom-3 -left-3 w-16 md:w-20" />
         </div>
-        <div className="relative rounded-[28px] border-[3px] border-brand-blue bg-white p-6 text-brand-blue shadow-xl">
+        <div className="relative grid gap-x-6 gap-y-2 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl sm:grid-cols-2 lg:self-end">
           <span aria-hidden="true" className="absolute -top-5 left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap rounded-full border-2 border-white bg-brand-blue px-5 py-1.5 font-brand text-xl text-white shadow-md">{info.isOpenNow ? 'Abierto' : 'Cerrado'}</span>
-          <div className="mt-2"><Address /></div>
-          <div className="my-3"><Hours /></div>
-          <Status {...info} />
-          <div className="mt-4"><Actions {...info} /></div>
-          <p className="mt-4 text-xs text-[#7A6C61]">{COMFORT}</p>
+          <div className="mt-2">
+            <Address />
+            <div className="mt-3"><Actions {...info} /></div>
+            <p className="mt-3 text-xs text-[#7A6C61]">{COMFORT}</p>
+          </div>
+          <div className="mt-2">
+            <Hours />
+            <div className="mt-2"><Status {...info} /></div>
+          </div>
         </div>
       </div>
     </div>
@@ -226,13 +232,13 @@ export default function LocationHours() {
   const View = VIEWS[proposal];
 
   return (
-    <section id="ubicacion" data-edge="top" data-line className="overflow-hidden border-b border-brand-blue-soft/20 bg-white px-4 py-20">
-      <div className="page mx-auto max-w-5xl">
+    <section id="ubicacion" data-edge="top" data-line className="overflow-hidden border-b border-brand-blue-soft/20 bg-white px-4 py-8">
+      <div className="grid-base">
         <SectionHeading icon={<MapPin className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="En el corazón de Rosario" title="Dónde encontrarnos & horarios">
           Buscá las vidrieras con las colecciones de recién nacidos y niños hasta 8 años.
         </SectionHeading>
         <ProposalSwitch options={['Mapa', 'Collage', 'Camino']} value={proposal} onChange={setProposal} />
-        <div className="pt-6"><View isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
+        <div className="fit-screen pt-4"><View isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
       </div>
     </section>
   );

@@ -122,7 +122,7 @@ export default function Footer() {
 
   return (
     <footer data-edge="top" className="bg-brand-blue px-4 pb-4 pt-7 text-white">
-      <div className="page mx-auto max-w-6xl">
+      <div className="grid-base">
         <div className="[&>div]:mb-5">
           <ProposalSwitch options={['Columnas', 'Abrazo', 'Ronda']} value={proposal} onChange={setProposal} onBlue />
         </div>
