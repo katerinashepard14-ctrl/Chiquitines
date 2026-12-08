@@ -87,6 +87,7 @@ function BigMap(info: Info) {
         <IllustratedMap character={false} />
       </InkCard>
       <div className="relative z-10 -mt-2 mx-3 -rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl lg:absolute lg:bottom-[-48px] lg:left-0 lg:mx-0 lg:mt-0 lg:w-[360px]">
+        <img src={NENA_RULOS} alt="" aria-hidden="true" className="absolute bottom-full right-6 -mb-1 hidden w-28 lg:block" />
         <Address />
         <div className="my-4 text-brand-text"><Steps /></div>
         <Actions {...info} />
@@ -97,7 +98,7 @@ function BigMap(info: Info) {
         <Hours />
         <div className="mt-3"><Status {...info} /></div>
       </div>
-      <img src={NENA_RULOS} alt="" aria-hidden="true" className="absolute bottom-[-48px] right-[2%] z-20 hidden w-32 lg:block" />
+      <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute bottom-[-48px] right-[2%] z-20 hidden w-32 lg:block" />
       <p className="mt-6 text-center text-xs text-[#7A6C61] lg:mt-20">{COMFORT}</p>
     </div>
   );
