@@ -1,9 +1,9 @@
 import React from 'react';
 
 /** Barrita con sello, como la de la ubicación en la portada. */
-export function SealPill({ icon, children }: { icon: React.ReactNode; children?: React.ReactNode }) {
+export function SealPill({ icon, children, white = false }: { icon: React.ReactNode; children?: React.ReactNode; white?: boolean }) {
   return (
-    <p className="inline-flex items-center gap-2.5 rounded-3xl bg-brand-sky py-[3.5px] pl-2.5 pr-5 text-left text-[10px] font-bold uppercase tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px]">
+    <p className={`inline-flex items-center gap-2.5 rounded-3xl py-[3.5px] pl-2.5 pr-5 text-left text-[10px] font-bold uppercase tracking-[0.04em] text-brand-blue shadow-sm sm:text-[11px] ${white ? 'bg-white' : 'bg-brand-sky'}`}>
       <span aria-hidden="true" className="relative flex h-[26px] w-[26px] flex-none rotate-12 items-center justify-center rounded-full border-2 border-white bg-brand-sky text-[#FF0000] shadow-md ring-1 ring-brand-blue-soft/60 sm:h-[29px] sm:w-[29px]">
         <span className="absolute inset-px rounded-full border border-dashed border-brand-blue/30" />
         {icon}
