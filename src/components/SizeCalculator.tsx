@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Ruler } from 'lucide-react';
 import { InkCard } from './InkFrame';
-import { ProposalSwitch, SectionHeading } from './SectionParts';
+import { SectionHeading } from './SectionParts';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
-import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
 interface StageData {
   label: string;
   clothingSize: string;
@@ -142,7 +141,7 @@ function Measure({ label, value, detail }: { label: string; value: string; detai
   );
 }
 
-/** Propuesta 1: un centímetro para elegir la etapa y un personaje que crece. */
+/** Un centímetro para elegir la etapa y un personaje que crece. */
 function Growth({ selected, onSelect }: Props) {
   const stage = AGE_STAGES[selected];
   return (
@@ -150,13 +149,13 @@ function Growth({ selected, onSelect }: Props) {
       <div className="bg-white">
         <div className="gallery-scroll flex overflow-x-auto border-b-2 border-brand-blue bg-brand-sky" style={{ backgroundImage: 'repeating-linear-gradient(90deg, #1D4999 0 2px, transparent 2px 12px)', backgroundSize: '100% 10px', backgroundRepeat: 'no-repeat' }}>
           {AGE_STAGES.map((option, i) => (
-            <button key={option.label} type="button" aria-pressed={selected === i} onClick={() => onSelect(i)} className={`min-w-[88px] flex-1 cursor-pointer border-r border-dashed border-brand-blue/30 px-1 pb-3 pt-5 text-center transition-colors ${selected === i ? 'bg-brand-blue text-white' : 'text-brand-blue hover:bg-white'}`}>
+            <button key={option.label} type="button" aria-pressed={selected === i} onClick={() => onSelect(i)} className={`min-w-[76px] flex-1 cursor-pointer border-r border-dashed border-brand-blue/30 px-1 pb-3 pt-5 text-center transition-colors ${selected === i ? 'bg-brand-blue text-white' : 'text-brand-blue hover:bg-white'}`}>
               <span className="block font-brand text-lg leading-none">{option.maxHeight}</span>
               <span className="mt-1.5 block text-[10px] font-bold uppercase leading-tight">{option.label}</span>
             </button>
           ))}
         </div>
-        <div className="grid items-end gap-6 p-5 md:grid-cols-[220px_minmax(0,36rem)] md:justify-center md:gap-10 md:px-8">
+        <div className="grid items-end gap-6 p-5 md:grid-cols-[220px_minmax(0,34rem)] md:justify-center md:gap-10 md:px-8">
           <div className="flex h-60 items-end justify-center border-b-2 border-brand-blue">
             <motion.img key={selected} src={drawingFor(selected)} alt="" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="max-w-full origin-bottom object-contain" style={{ height: 100 + selected * 13 }} />
           </div>
@@ -175,64 +174,8 @@ function Growth({ selected, onSelect }: Props) {
   );
 }
 
-const GROUPS = [{ name: 'Bebés', from: 0, to: 5 }, { name: 'Primeros pasos', from: 5, to: 8 }, { name: 'Más grandes', from: 8, to: 11 }];
-
-/** Propuesta 2: las edades agrupadas a la vista y el resultado como una etiqueta colgante. */
-function Tag({ selected, onSelect }: Props) {
-  const stage = AGE_STAGES[selected];
-  return (
-    <div className="grid gap-5 lg:grid-cols-[2fr_3fr]">
-      <div className="grid content-start gap-3">
-        {GROUPS.map((group, g) => (
-          <div key={group.name} className="flex">
-            <InkCard seed={g + 2} className="w-full">
-              <div className="bg-white px-5 py-3">
-                <h3 className="mb-2 font-brand text-2xl text-brand-blue">{group.name}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {AGE_STAGES.slice(group.from, group.to).map((option, i) => {
-                    const index = group.from + i;
-                    return <button key={option.label} type="button" data-btn={selected === index ? 'fill' : 'line'} aria-pressed={selected === index} onClick={() => onSelect(index)} className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-bold ${selected === index ? 'bg-brand-blue text-white' : 'border border-brand-blue-soft bg-white text-brand-blue'}`}>{option.label}</button>;
-                  })}
-                </div>
-              </div>
-            </InkCard>
-          </div>
-        ))}
-      </div>
-      <div className="flex">
-        <InkCard seed={8} className="w-full">
-          <div className="flex h-full items-center justify-center p-4" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '340px' }}>
-            <motion.div key={selected} initial={{ rotate: -6, y: -8, opacity: 0 }} animate={{ rotate: -1.5, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 140, damping: 12 }} className="relative w-full max-w-xl origin-top rounded-b-[32px] rounded-t-[70px] border-[3px] border-brand-blue bg-white px-6 pb-4 pt-12 text-center shadow-xl" aria-live="polite">
-              <span aria-hidden="true" className="absolute left-1/2 top-4 h-6 w-6 -translate-x-1/2 rounded-full border-[3px] border-brand-blue bg-brand-sky" />
-              <div className="grid items-center gap-4 sm:grid-cols-[2fr_3fr]">
-                <div>
-                  <img src={drawingFor(selected)} alt="" className="mx-auto h-28 w-28 object-contain" />
-                  <h3 className="mt-2 font-brand text-2xl leading-tight text-brand-blue">{stage.label}</h3>
-                </div>
-                <dl className="divide-y-2 divide-dashed divide-brand-blue-soft border-y-2 border-dashed border-brand-blue-soft text-left">
-                  {[['Ropa', stage.clothingSize], ['Altura', `${stage.minHeight} a ${stage.maxHeight}`], ['Calzado', stage.shoeSize], ['Tipo', stage.shoeType]].map(([label, value]) => (
-                    <div key={label} className="flex justify-between gap-3 py-2">
-                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A6C61]">{label}</dt>
-                      <dd className="text-right text-sm font-bold text-brand-blue">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <p className="my-3 text-xs leading-relaxed">{stage.notes}</p>
-              <Consult />
-              <div className="mt-2"><Disclaimer /></div>
-            </motion.div>
-          </div>
-        </InkCard>
-      </div>
-    </div>
-  );
-}
-
 export default function SizeCalculator() {
   const [selected, setSelected] = useState(1); // Recién Nacido
-  const [proposal, setProposal] = useState(0);
-  const View = proposal === 0 ? Growth : Tag;
 
   return (
     <section id="guia-talles" data-edge="top" data-line className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-8">
@@ -240,8 +183,7 @@ export default function SizeCalculator() {
         <SectionHeading icon={<Ruler className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Herramienta interactiva" title="Probador de talles">
           ¿Tenés dudas sobre cuál es el talle indicado para regalar o para tu peque? Elegí la edad y estimá sus medidas al instante.
         </SectionHeading>
-        <ProposalSwitch options={['Centímetro', 'Etiqueta']} value={proposal} onChange={setProposal} />
-        <div className="fit-screen"><View selected={selected} onSelect={setSelected} /></div>
+        <div className="size-scale"><Growth selected={selected} onSelect={setSelected} /></div>
       </div>
     </section>
   );
