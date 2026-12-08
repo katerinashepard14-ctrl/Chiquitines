@@ -7,7 +7,6 @@ import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
-import TRAMA_RONDA from '../assets/images/trama-ronda.jpg';
 
 const EXCLUSIVE: Brand[] = [
   { id: 'reino-mora', name: 'Reino Mora', badge: 'Diseño Exclusivo', style: 'Romántico & Artesanal', description: 'Estilo de autor con detalles bordados únicos, géneros delicados y terminaciones soñadas. Una propuesta prémium pensada para brillar en ocasiones especiales.' },
@@ -51,19 +50,17 @@ const Chips = () => (
   </ul>
 );
 
-/** Propuesta 1: la principal sobre la trama "Ronda" y las otras tres apiladas al costado, todo a la vista. */
+/** Propuesta 1: la principal sobre papel y las otras tres apiladas al costado, todo a la vista. */
 function Ronda() {
   return (
     <div className="grid gap-4 lg:grid-cols-[11fr_9fr]">
       <InkCard seed={2}>
-        <div className="flex h-full items-center justify-center p-4 md:p-5" style={{ backgroundImage: `url(${TRAMA_RONDA})`, backgroundSize: '320px' }}>
-          <div className="paper w-full overflow-hidden rounded-[28px] bg-white p-5 text-center text-brand-text shadow-xl">
-            <Label>Exclusivos del local</Label>
-            <h3 className="mt-2 font-brand text-3xl leading-tight text-brand-blue">{MAIN_TITLE}</h3>
-            <p className="mb-3 mt-2 text-[13px] leading-relaxed">{MAIN_TEXT}</p>
-            <ExclusiveBrands />
-            <div className="mt-3"><Chips /></div>
-          </div>
+        <div className="paper flex h-full flex-col justify-center bg-white p-6 text-center text-brand-text md:p-8">
+          <div><Label>Exclusivos del local</Label></div>
+          <h3 className="mt-3 font-brand text-3xl leading-tight text-brand-blue md:text-4xl">{MAIN_TITLE}</h3>
+          <p className="mb-4 mt-3 text-sm leading-relaxed">{MAIN_TEXT}</p>
+          <ExclusiveBrands />
+          <div className="mt-4"><Chips /></div>
         </div>
       </InkCard>
       <div className="grid gap-4">
