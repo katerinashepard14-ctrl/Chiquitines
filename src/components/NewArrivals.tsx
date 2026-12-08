@@ -3,7 +3,7 @@ import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import { ProductCatalogItem } from '../types';
 import { NEW_ARRIVALS } from '../newArrivals';
-import { CATALOG_ITEMS } from './CatalogSection';
+import { CATALOG_ITEMS } from '../products';
 import NewSticker from './NewSticker';
 import BrandCharacter from './BrandCharacter';
 

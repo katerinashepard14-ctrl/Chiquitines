@@ -7,13 +7,14 @@ import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
-import { INK_UNITS, PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink, roundedRect } from '../ink';
+import { INK_UNITS, PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink } from '../ink';
 import { NEW_ARRIVALS } from '../newArrivals';
-import { PhotoGroup, PhotoInfo, photoInfo } from '../photoInfo';
-import NewSticker from './NewSticker';
+import { ProductCatalogItem } from '../types';
+import { useSize } from './InkFrame';
+import PhotoCard, { Photo } from './PhotoCard';
+import ProductModal from './ProductModal';
 
-export type BalloonGallery = { group: PhotoGroup; eyebrow?: string; title: string; description: string; images: string[] };
-
+export type BalloonGallery = { group: string; eyebrow?: string; title: string; description: string; photos: Photo[] };
 const BLUE = '#1D4999';
 const RED = '#FF0000';
 const SHEET = '#F6F8FD'; // color del papel de fondo
@@ -29,22 +30,6 @@ const NEW_PHOTOS = new Set(Object.values(NEW_ARRIVALS));
 // `width` es el de la columna: desde 640 px los cinco chicos entran siempre en una sola fila.
 const artScale = (width: number) => (width < 640 ? 0.46 : Math.min(0.72, (width - 40) / 1300));
 const lineFor = (scale: number) => Math.max(1.8, scale * INK_UNITS);
-
-/** Tamaño en px de un elemento, para dibujar el trazo a escala real. */
-function useSize<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const measure = () => setSize({ width: node.offsetWidth, height: node.offsetHeight });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, size] as const;
-}
 
 /** Nube de papel con el marco azul (el papel es azul solo en las flechas). */
 function Cloud({ line, fill = SHEET, seed = 1 }: { line: number; fill?: string; seed?: number }) {
@@ -83,59 +68,11 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
   );
 }
 
-/**
- * Foto con marco irregular. Al pasar el mouse (o tocar) se tiñe de azul al 50%
- * y muestra nombre, talles y colores, como los sellos de "por qué nos eligen".
- */
-function PhotoCard({ src, alt, info, line, seed, isNew }: { src: string; alt: string; info: PhotoInfo; line: number; seed: number; isNew: boolean }) {
-  const [ref, { width, height }] = useSize<HTMLButtonElement>();
-  const [open, setOpen] = useState(false);
-  const radius = Math.min(28, width * 0.09);
-  const small = width < 215;
-  const outline = width > 0 ? roundedRect(line, line, width - line * 2, height - line * 2, radius) : [];
-  // Punto del marco en la esquina superior derecha: ahí va el centro del sello.
-  const corner = line + radius * 0.29;
-  const clip = outline.length ? `path('M${outline.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z')` : undefined;
-
-  return (
-    <button
-      ref={ref}
-      type="button"
-      aria-expanded={open}
-      onClick={() => setOpen(!open)}
-      onBlur={() => setOpen(false)}
-      onMouseLeave={() => setOpen(false)}
-      className="group relative block aspect-[4/5] w-full cursor-pointer"
-    >
-      <span className="absolute inset-0 block overflow-hidden bg-white" style={{ clipPath: clip }}>
-        <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
-        <span className={`absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/50 text-center text-white transition-opacity duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-hover:opacity-100 group-focus-visible:opacity-100 ${small ? 'gap-1 px-1.5' : 'gap-2 px-4'} ${open ? 'opacity-100' : 'opacity-0'}`}>
-          <span className={`font-display leading-tight ${small ? 'text-sm' : 'text-xl md:text-2xl'}`} style={{ fontWeight: 300 }}>{info.model}</span>
-          {[['Talles', info.sizes], ['Colores', info.colors]].map(([label, value]) => (
-            <span key={label} className={`leading-snug ${small ? 'text-[11px]' : 'text-sm'}`}>
-              <span className={`block font-semibold uppercase tracking-[0.16em] ${small ? 'text-[8px]' : 'text-[10px]'}`}>{label}</span>
-              {value}
-            </span>
-          ))}
-        </span>
-      </span>
-      {width > 0 && (
-        <svg aria-hidden="true" width={width} height={height} className="pointer-events-none absolute left-0 top-0 overflow-visible">
-          <path d={ink(outline, line, seed, true)} fill={BLUE} fillRule="evenodd" />
-        </svg>
-      )}
-      {isNew && width > 0 && (
-        <span className="pointer-events-none absolute h-0 w-0" style={{ right: corner, top: corner }}>
-          <NewSticker className="-left-7 -top-7" />
-        </span>
-      )}
-    </button>
-  );
-}
-/** Fotos en recuadros, como en la galería original: tres por pantalla y deslizables. */
-function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: number; perPage: 3 | 4 }) {
+/** Fotos en recuadros: cuatro por pantalla (dos en el celular) y deslizables. */
+function Photos({ gallery, line, onMore }: { gallery: BalloonGallery; line: number; onMore: (photo: Photo) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  const count = gallery.photos.length;
 
   const update = () => {
     const track = trackRef.current;
@@ -147,7 +84,7 @@ function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: num
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
-  }, []);
+  }, [count]);
 
   const move = (direction: -1 | 1) => {
     const track = trackRef.current;
@@ -158,13 +95,13 @@ function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: num
   };
 
   return (
-    // De a 4, el grupo de fotos va un 20% más chico y las flechas se acercan con él.
-    <div className={`relative ${perPage === 4 ? 'px-10 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14' : 'px-12 md:px-20'}`}>
+    // El grupo de fotos va un 20% más chico que la columna y las flechas se acercan con él.
+    <div className="relative px-10 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14">
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
-      <div ref={trackRef} onScroll={update} className="gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7" aria-label={`Galería de ${gallery.title}`}>
-        {gallery.images.map((src, index) => (
-          <div key={src} className={`relative flex-none snap-start ${perPage === 4 ? 'w-[calc((100%-2rem)/2)] md:w-[calc((100%-6rem)/4)]' : 'w-full md:w-[calc((100%-4rem)/3)]'}`}>
-            <PhotoCard src={src} alt={`${gallery.title}, foto ${index + 1} de ${gallery.images.length}`} info={photoInfo(gallery.group, src, index)} line={line} seed={index + 1} isNew={NEW_PHOTOS.has(src)} />
+      <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
+        {gallery.photos.map((photo, index) => (
+          <div key={photo.src ?? photo.item.id} className="relative w-[calc((100%-2rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
+            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} onMore={() => onMore(photo)} />
           </div>
         ))}
       </div>
@@ -172,27 +109,7 @@ function Photos({ gallery, line, perPage }: { gallery: BalloonGallery; line: num
     </div>
   );
 }
-
-/** Título de la sección dentro de una nube, alternando a izquierda y derecha. */
-function TitleCloud({ gallery, right, line }: { gallery: BalloonGallery; right: boolean; line: number }) {
-  return (
-    <div className={`mb-2 flex items-end px-2 md:px-16 ${right ? 'flex-row-reverse' : ''}`}>
-      <div className="relative w-[min(62%,23.8rem)] px-6 py-5 text-center md:px-10 md:py-7">
-        <Cloud line={line} seed={right ? 4 : 2} />
-        <div className="relative">
-          {gallery.eyebrow && <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-brand-blue md:text-[11px]">{gallery.eyebrow}</span>}
-          <h3 className="font-display text-sm leading-tight text-brand-blue md:text-xl" style={{ fontWeight: 300 }}>{gallery.title}</h3>
-          <p className="sr-only">{gallery.description}</p>
-        </div>
-      </div>
-      <div aria-hidden="true" className="relative mb-1 h-7 w-11 md:h-14 md:w-[101px]">
-        <Cloud line={line} seed={5} />
-      </div>
-    </div>
-  );
-}
-
-/** Versión sin nube: antetítulo en bold y título centrado con la tipografía del logotipo. */
+/** Antetítulo en bold y título centrado con la tipografía del logotipo. */
 function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
   return (
     <div className="mx-auto mb-3 max-w-[74%] py-4 text-center text-brand-blue md:max-w-[60%]">
@@ -263,13 +180,11 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
     </div>
   );
 }
-/** Centro del globo: en la vista centrada va corrido a la derecha, sin salirse. */
-const balloonX = (width: number, scale: number, centered: boolean) =>
-  centered ? Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) - 221.6 * scale * 0.25 : width * 0.75;
+/** Centro del globo: corrido a la derecha, sin salirse. */
+const balloonX = (width: number, scale: number) => Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) - 221.6 * scale * 0.25;
 
-/** Cuánto sube el globo en la vista centrada: un 20% de su alto. */
-const balloonRise = (scale: number, centered: boolean) => (centered ? 278.9 * scale * 0.2 : 0);
-
+/** Cuánto sube el globo: un 20% de su alto. */
+const balloonRise = (scale: number) => 278.9 * scale * 0.2;
 /** Curva suave que pasa por todos los puntos (como `d` de curvas Bézier). */
 function smooth(points: Point[]) {
   let d = `M${points[0][0]} ${points[0][1]}`;
@@ -281,14 +196,15 @@ function smooth(points: Point[]) {
 }
 
 /**
- * Catálogo "en globo": el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
+ * Catálogo en globo: el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
  */
-export default function BalloonCatalog({ galleries, centered = false }: { galleries: BalloonGallery[]; centered?: boolean }) {
+export default function BalloonCatalog({ galleries, onConsult }: { galleries: BalloonGallery[]; onConsult: (item: ProductCatalogItem) => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
   const [map, setMap] = useState({ width: 0, height: 0, route: '' });
+  const [selected, setSelected] = useState(null as Photo | null);
   const still = useReducedMotion();
 
   const scale = artScale(map.width || 1300);
@@ -302,35 +218,25 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
       const width = root.clientWidth;
       const base = root.getBoundingClientRect();
       const size = artScale(width);
-      const points: Point[] = [[balloonX(width, size, centered), 276 * size - balloonRise(size, centered)]];
+      const points: Point[] = [[balloonX(width, size), 276 * size - balloonRise(size)]];
 
       (Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[]).forEach((stop, i) => {
         const row = stop.querySelector('[data-row]') as HTMLElement;
         const top = stop.getBoundingClientRect().top - base.top;
         const rowTop = row.getBoundingClientRect().top - base.top;
         const rowHeight = row.offsetHeight;
-        // Cada tramo cruza hacia el lado contrario del anterior.
-        const x = (f: number) => width * (i % 2 === 0 && i > 0 ? 1 - f : f);
-        if (centered) {
-          // El recorrido pasa por el margen a la altura de los títulos y nunca los cruza;
-          // solo cambia de lado por detrás de las fotos.
-          const side = width * (width < 640 ? 0.045 : 0.07);
-          const margin = (right: boolean) => (right ? width - side : side);
-          const right = i % 2 === 0;
-          const titleTop = i === 0 ? rowTop - (row.previousElementSibling as HTMLElement).offsetHeight : top;
-          points.push(
-            [margin(right), i === 0 ? Math.max(titleTop, 330 * artScale(width)) : titleTop + 6],
-            [margin(right), rowTop - 6],
-            [width * (right ? 0.62 : 0.38), rowTop + rowHeight * 0.5],
-          );
-          if (i < galleries.length - 1) points.push([width * (right ? 0.34 : 0.66), rowTop + rowHeight * 0.8]);
-          return;
-        }
-        if (i > 0) {
-          const band = rowTop - top;
-          points.push([x(0.14), top - 10], [x(0.34), top + band * 0.55], [x(0.68), top + band * 0.8]);
-        }
-        points.push([x(0.64), rowTop + rowHeight * 0.45], [x(0.36), rowTop + rowHeight * 0.92]);
+        // El recorrido pasa por el margen a la altura de los títulos y nunca los cruza;
+        // solo cambia de lado por detrás de las fotos.
+        const side = width * (width < 640 ? 0.045 : 0.07);
+        const right = i % 2 === 0;
+        const margin = right ? width - side : side;
+        const titleTop = i === 0 ? rowTop - (row.previousElementSibling as HTMLElement).offsetHeight : top;
+        points.push(
+          [margin, i === 0 ? Math.max(titleTop, 330 * size) : titleTop + 6],
+          [margin, rowTop - 6],
+          [width * (right ? 0.62 : 0.38), rowTop + rowHeight * 0.5],
+        );
+        if (i < galleries.length - 1) points.push([width * (right ? 0.34 : 0.66), rowTop + rowHeight * 0.8]);
       });
 
       const launch = launchRef.current?.getBoundingClientRect();
@@ -350,8 +256,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     return () => observer.disconnect();
-  }, [galleries.length, centered]);
-
+  }, [galleries.length]);
   // El camino se va descubriendo a medida que se baja.
   useEffect(() => {
     const reveal = () => {
@@ -373,35 +278,45 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
 
   return (
     <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20">
-    <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1520px]' : 'max-w-[960px]'}`}>
-      <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0 transition-[clip-path] duration-700 ease-out">
-        <path d={map.route} fill={RED} />
-      </svg>
+      <div ref={rootRef} className="relative mx-auto max-w-[1520px]">
+        <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0 transition-[clip-path] duration-700 ease-out">
+          <path d={map.route} fill={RED} />
+        </svg>
 
-      <motion.img
-        src={GLOBO}
-        alt="Globo aerostático"
-        className="absolute top-0 z-10 block h-auto"
-        style={{ width: balloon.width, marginTop: -balloonRise(scale, centered), left: centered && map.width ? balloonX(map.width, scale, true) - balloon.width / 2 : `calc(75% - ${balloon.width / 2}px)` }}
-        animate={still ? undefined : { y: [0, -9, 0], rotate: [-1.5, 1.5, -1.5] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-      />
+        <motion.img
+          src={GLOBO}
+          alt="Globo aerostático"
+          className="absolute top-0 z-10 block h-auto"
+          style={{ width: balloon.width, marginTop: -balloonRise(scale), left: balloonX(map.width || 1300, scale) - balloon.width / 2 }}
+          animate={still ? undefined : { y: [0, -9, 0], rotate: [-1.5, 1.5, -1.5] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        />
 
-      {galleries.map((gallery, i) => (
-        <section key={gallery.title} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : centered ? 0.55 : 0.68) : 0 }}>
-          {centered
-            ? <CenteredTitle gallery={gallery} />
-            : <TitleCloud gallery={gallery} right={i % 2 === 1} line={line} />}
-          <div data-row className="relative">
-            <Photos gallery={gallery} line={line} perPage={centered ? 4 : 3} />
-          </div>
-        </section>
-      ))}
+        {galleries.map((gallery, i) => (
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.85 : 0.55) : 0 }}>
+            <CenteredTitle gallery={gallery} />
+            <div data-row className="relative">
+              <Photos gallery={gallery} line={line} onMore={setSelected} />
+            </div>
+          </section>
+        ))}
 
-      <div className="relative">
-        <Playground scale={scale} line={line} launchRef={launchRef} />
+        <div className="relative">
+          <Playground scale={scale} line={line} launchRef={launchRef} />
+        </div>
       </div>
-    </div>
+
+      {selected && (
+        <ProductModal
+          photo={selected}
+          onClose={() => setSelected(null)}
+          onConsult={(item) => {
+            setSelected(null);
+            // Primero se cierra la ventana y después se baja al formulario.
+            setTimeout(() => onConsult(item), 0);
+          }}
+        />
+      )}
     </div>
   );
 }

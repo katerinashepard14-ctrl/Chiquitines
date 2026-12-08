@@ -1,0 +1,43 @@
+import React, { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
+import FOOTWEAR_AND_BAG_IMG from '../assets/images/shoes_and_bag_1781707399010.jpg';
+
+export type AreaFilter = 'organica' | 'urbana' | 'footwear' | 'accessories';
+
+const AREAS: { name: string; title: string; description: string; filter: AreaFilter; image: string }[] = [
+  { name: 'Telas Orgánicas', title: 'Cuidado natural en cada hilado', description: 'Prendas de algodón orgánico certificado, especiales para prematuros desde los 700 g y bebés.', filter: 'organica', image: CLOTHES_IMG },
+  { name: 'Vestimenta urbana', title: 'Comodidad para todos los días', description: 'Telas prelavadas, resistentes y duraderas, con calce cómodo y moderno para niños de 12 meses a 8 años.', filter: 'urbana', image: CLOTHES_IMG },
+  { name: 'Calzados', title: 'Del talle 14 al 26', description: 'Modelos antideslizantes para no caminantes del 14 al 17 y anatómicos para caminantes del 18 al 26.', filter: 'footwear', image: FOOTWEAR_AND_BAG_IMG },
+  { name: 'Bolsos, mochilas y blanquería', title: 'Todo para acompañar al bebé', description: 'Bolsos y mochilas funcionales, sábanas, cambiadores, toallones y accesorios para tener todo a mano.', filter: 'accessories', image: FOOTWEAR_AND_BAG_IMG },
+];
+
+/** Las áreas del local: presentan lo que después se ve en Colecciones. */
+export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) => void }) {
+  const [open, setOpen] = useState('');
+  return (
+    <section id="areas" aria-label="Áreas del local" className="bg-white px-4 pb-16 pt-4">
+      <div className="page mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+        {AREAS.map((area) => {
+          const shown = open === area.name;
+          return (
+            <article key={area.name} onClick={() => setOpen(shown ? '' : area.name)} onMouseLeave={() => setOpen('')} className="group relative flex h-72 items-center justify-center overflow-hidden rounded-[32px] border border-brand-blue-soft/30 text-center text-white shadow-sm">
+              <img src={area.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className={`absolute inset-0 transition-colors duration-500 group-focus-within:bg-[#18233F]/75 group-hover:bg-[#18233F]/75 ${shown ? 'bg-[#18233F]/75' : 'bg-[#18233F]/30'}`} />
+              <div className="relative flex flex-col items-center px-6">
+                <span className="rounded bg-brand-blue px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider">{area.name}</span>
+                <div className={`grid transition-all duration-500 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-hover:grid-rows-[1fr] group-hover:opacity-100 ${shown ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                    <h3 className="pt-3 font-display text-xl md:text-2xl">{area.title}</h3>
+                    <p className="mx-auto mt-1 max-w-md text-xs text-white/95 md:text-sm">{area.description}</p>
+                  </div>
+                </div>
+                <button type="button" data-btn="fill" onClick={() => onExplore(area.filter)} aria-label={`Explorar ${area.name}`} className="mt-4 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-brand-blue hover:bg-brand-sky">Explorar <ChevronRight className="h-3.5 w-3.5" /></button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
