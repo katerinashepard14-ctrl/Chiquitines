@@ -17,11 +17,14 @@ export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) =
   const [open, setOpen] = useState('');
   return (
     <section id="areas" aria-label="Áreas del local" className="bg-white px-4 pb-16 pt-4">
-      <div className="page mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      {/* Mismo ancho que el bloque de fotos y nubes de Colecciones. */}
+      <div className="page mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1520px]">
+      <div className="mx-auto grid grid-cols-1 gap-6 md:w-[calc(80%+1.4rem)] md:grid-cols-2 lg:gap-5">
         {AREAS.map((area) => {
           const shown = open === area.name;
           return (
-            <article key={area.name} onClick={() => setOpen(shown ? '' : area.name)} onMouseLeave={() => setOpen('')} className="group relative flex h-72 items-center justify-center overflow-hidden rounded-[32px] border border-brand-blue-soft/30 text-center text-white shadow-sm">
+            <article key={area.name} onClick={() => setOpen(shown ? '' : area.name)} onMouseLeave={() => setOpen('')} className="group relative flex h-72 items-center lg:h-[232px] justify-center overflow-hidden rounded-[32px] border border-brand-blue-soft/30 text-center text-white shadow-sm">
               <img src={area.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className={`absolute inset-0 transition-colors duration-500 group-focus-within:bg-[#18233F]/75 group-hover:bg-[#18233F]/75 ${shown ? 'bg-[#18233F]/75' : 'bg-[#18233F]/30'}`} />
               <div className="relative flex flex-col items-center px-6">
@@ -37,6 +40,8 @@ export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) =
             </article>
           );
         })}
+      </div>
+      </div>
       </div>
     </section>
   );
