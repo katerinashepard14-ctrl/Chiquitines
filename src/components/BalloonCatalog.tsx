@@ -264,7 +264,10 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
 }
 /** Centro del globo: en la vista centrada va corrido a la derecha, sin salirse. */
 const balloonX = (width: number, scale: number, centered: boolean) =>
-  centered ? Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) : width * 0.75;
+  centered ? Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) - 221.6 * scale * 0.25 : width * 0.75;
+
+/** Cuánto sube el globo en la vista centrada: un 20% de su alto. */
+const balloonRise = (scale: number, centered: boolean) => (centered ? 278.9 * scale * 0.2 : 0);
 
 /** Curva suave que pasa por todos los puntos (como `d` de curvas Bézier). */
 function smooth(points: Point[]) {
@@ -298,7 +301,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
       const width = root.clientWidth;
       const base = root.getBoundingClientRect();
       const size = artScale(width);
-      const points: Point[] = [[balloonX(width, size, centered), 276 * size]];
+      const points: Point[] = [[balloonX(width, size, centered), 276 * size - balloonRise(size, centered)]];
 
       (Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[]).forEach((stop, i) => {
         const row = stop.querySelector('[data-row]') as HTMLElement;
@@ -378,7 +381,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
         src={GLOBO}
         alt="Globo aerostático"
         className="absolute top-0 z-10 block h-auto"
-        style={{ width: balloon.width, left: centered && map.width ? balloonX(map.width, scale, true) - balloon.width / 2 : `calc(75% - ${balloon.width / 2}px)` }}
+        style={{ width: balloon.width, marginTop: -balloonRise(scale, centered), left: centered && map.width ? balloonX(map.width, scale, true) - balloon.width / 2 : `calc(75% - ${balloon.width / 2}px)` }}
         animate={still ? undefined : { y: [0, -9, 0], rotate: [-1.5, 1.5, -1.5] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
