@@ -354,7 +354,8 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
       const root = rootRef.current;
       const route = routeRef.current;
       if (!root || !route) return;
-      const seen = window.innerHeight * 0.92 - root.getBoundingClientRect().top;
+      // La punta va a media pantalla, para que se vea avanzar.
+      const seen = window.innerHeight * 0.5 - root.getBoundingClientRect().top;
       route.style.clipPath = still ? 'none' : `inset(0 0 ${Math.max(0, root.offsetHeight - seen)}px 0)`;
     };
     reveal();
@@ -369,7 +370,7 @@ export default function BalloonCatalog({ galleries, centered = false }: { galler
   return (
     <div className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-x-clip py-4 md:mb-20">
     <div ref={rootRef} className={`relative mx-auto ${centered ? 'max-w-[1520px]' : 'max-w-[960px]'}`}>
-      <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0">
+      <svg ref={routeRef} aria-hidden="true" width={map.width} height={map.height} className="pointer-events-none absolute left-0 top-0 transition-[clip-path] duration-700 ease-out">
         <path d={map.route} fill={RED} />
       </svg>
 
