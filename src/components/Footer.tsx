@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Clock, Instagram, MapPin, MessageCircle } from 'lucide-react';
 import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
-import { ProposalSwitch } from './SectionParts';
 // Versiones con relleno blanco, para que se lean sobre la barra azul.
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando-relleno.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando-relleno.svg';
@@ -61,26 +60,7 @@ function Brands({ className = '' }: { className?: string }) {
 
 const Drawing = ({ src, className }: { src: string; className: string }) => <img src={src} alt="" aria-hidden="true" className={`w-auto flex-none ${className}`} />;
 
-/** Propuesta 1: las tres columnas, ahora bajas y con la frase como subtítulo. */
-function Columns() {
-  return (
-    <div className="grid items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-0">
-      <Brands className="order-2 text-center md:order-1 md:pr-8 md:text-left" />
-      <div className="order-1 border-white/40 md:order-2 md:border-x-2 md:border-dashed md:px-10">
-        <Identity />
-      </div>
-      {/* El bloque va al borde derecho; las líneas del centro no se mueven. */}
-      <div className="order-3 flex flex-col items-center md:items-end md:pl-8">
-        <div className="flex flex-col items-start">
-          <h4 className={TITLE}>Contacto</h4>
-          <Contact />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Propuesta 2: dos personajes acompañan el logo en el centro. */
+/** Dos personajes acompañan el logo en el centro. */
 function Hug() {
   return (
     <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
@@ -99,20 +79,12 @@ function Hug() {
   );
 }
 
-const VIEWS = [Columns, Hug];
-
 export default function Footer() {
-  const [proposal, setProposal] = useState(1); // Abrazo, la elegida
-  const View = VIEWS[proposal];
-
   return (
     <footer data-edge="top" className="bg-brand-blue px-3 pb-4 pt-7 text-white md:px-5">
       {/* Mismos márgenes que la barra de navegación. */}
       <div>
-        <div className="[&>div]:mb-5">
-          <ProposalSwitch options={['Columnas', 'Abrazo']} value={proposal} onChange={setProposal} onBlue />
-        </div>
-        <View />
+        <Hug />
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/30 pt-3 text-[11px] text-white/75 md:flex-row">
           <p>© 2007 - 2026 Chiquitines Baby & Kids. Todos los derechos reservados.</p>
           <p className="text-center leading-tight md:text-right">
