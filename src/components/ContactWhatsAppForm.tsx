@@ -3,11 +3,9 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Instagram, MessageCircle, Send } from 'lucide-react';
 import { ProductCatalogItem } from '../types';
 import { InkCard } from './InkFrame';
-import { ProposalSwitch, SectionHeading } from './SectionParts';
-import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
+import { SectionHeading } from './SectionParts';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
-import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
 
 interface ContactWhatsAppFormProps {
   initialProductInterest?: ProductCatalogItem | null;
@@ -22,15 +20,6 @@ const INPUT = 'w-full rounded-2xl border-2 border-brand-blue-soft/60 bg-white px
 const LABEL = 'mb-1.5 block text-sm font-extrabold text-brand-blue';
 const SEND = 'inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#20ba5a]';
 
-/** Encabezado numerado de cada bloque del formulario. */
-function BlockTitle({ n, children }: { n: number; children?: React.ReactNode }) {
-  return (
-    <h4 className="mb-2 flex items-center gap-3 font-brand text-xl text-brand-blue">
-      <span className="grid h-8 w-8 flex-none -rotate-6 place-items-center rounded-full bg-brand-blue text-lg text-white">{n}</span>
-      {children}
-    </h4>
-  );
-}
 export default function ContactWhatsAppForm({ initialProductInterest = null, onClearInterest }: ContactWhatsAppFormProps) {
   const [name, setName] = useState('');
   const [ageRange, setAgeRange] = useState('');
@@ -98,7 +87,6 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
     }, 5000);
   };
 
-  const [proposal, setProposal] = useState(0);
   const [step, setStep] = useState(0);
 
   // En el paso a paso, Enter o "Siguiente" avanzan; recién el último paso envía.
@@ -163,13 +151,13 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
     </motion.p>
   );
 
-  const channels = (light: boolean) => (
+  const channels = (
     <div className="flex flex-col gap-3">
-      <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${light ? 'bg-white text-brand-blue' : 'bg-brand-sky text-brand-blue'}`}>
+      <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-brand-sky py-2 pl-2 pr-5 text-brand-blue">
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /></span>
         <span className="leading-tight"><strong className="block font-brand text-xl font-normal">341 6044902</strong><span className="text-xs">Lunes a sábados</span></span>
       </a>
-      <a href="https://instagram.com/chiquitines_baby" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${light ? 'bg-white text-brand-blue' : 'bg-brand-sky text-brand-blue'}`}>
+      <a href="https://instagram.com/chiquitines_baby" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-brand-sky py-2 pl-2 pr-5 text-brand-blue">
         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-brand-blue text-white"><Instagram className="h-5 w-5" /></span>
         <span className="leading-tight"><strong className="block text-sm">@chiquitines_baby</strong><span className="text-xs">Seguinos en Instagram</span></span>
       </a>
@@ -178,43 +166,18 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
 
   const hint = 'Tip: desde el catálogo, el botón de cada producto carga los datos solo.';
 
-  // Propuesta 1: dos tarjetas separadas, una para escribir directo y otra para armar la consulta.
-  const twoCards = (
-    <div className="grid items-stretch gap-5 lg:grid-cols-[2fr_3fr]">
-      <div className="relative overflow-hidden rounded-[36px] bg-brand-blue p-6 text-white">
-        <h3 className="font-brand text-4xl leading-tight">Hablemos</h3>
-        <p className="mb-4 mt-1 text-sm leading-relaxed text-white/90">Te asesoramos con colecciones, colores y talles según el peso real de tu bebé.</p>
-        {channels(true)}
-        <img src={NENA_SENALANDO} alt="" aria-hidden="true" className="mx-auto mt-4 w-24 rounded-full bg-white p-3" />
-        <p className="mt-3 text-center text-xs text-white/80">{hint}</p>
-      </div>
-      <div className="flex">
-        <InkCard seed={6} className="w-full">
-          <form onSubmit={handleSend} className="space-y-4 bg-white p-5 md:px-8">
-            {banner}
-            <div><BlockTitle n={1}>{STEP_NAMES[0]}</BlockTitle>{about}</div>
-            <div className="grid gap-5 border-t-2 border-dashed border-brand-blue-soft pt-4 md:grid-cols-2">
-              <div><BlockTitle n={2}>{STEP_NAMES[1]}</BlockTitle>{search}</div>
-              <div><BlockTitle n={3}>{STEP_NAMES[2]}</BlockTitle>{message}</div>
-            </div>
-            <button type="submit" data-btn="fill" className={SEND}><Send className="h-4 w-4" />Abrir chat de WhatsApp</button>
-            {success}
-          </form>
-        </InkCard>
-      </div>
-    </div>
-  );
-
-  // Propuesta 2: una tarjeta de contacto arriba y la consulta de a un paso por vez.
+  // Una tarjeta inclinada de contacto directo, apenas montada sobre la consulta de a un paso por vez.
   const stepByStep = (
-    <div className="grid gap-5 lg:grid-cols-[2fr_3fr]">
-      <div className="relative flex flex-col items-center justify-center gap-4 rounded-[36px] p-6" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '340px' }}>
-        <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -top-8 right-6 w-16 rotate-12" />
-        <div className="max-w-sm rounded-3xl bg-white p-4 text-center shadow-md">
-          <h3 className="font-brand text-3xl text-brand-blue">¿Preferís escribir ya?</h3>
-          <p className="mt-1 text-sm">Te asesoramos personalmente.</p>
-        </div>
-        <div className="rounded-[40px] bg-white p-3 shadow-md">{channels(false)}</div>
+    <div className="grid items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-0">
+      <div className="relative z-20 mx-auto w-full max-w-sm -rotate-2 drop-shadow-lg lg:-mr-6 lg:mt-12 lg:justify-self-end">
+        <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-16 rotate-12" />
+        <InkCard seed={14} line={3} className="w-full">
+          <div className="bg-white p-6 text-center">
+            <h3 className="whitespace-nowrap font-brand text-[26px] leading-tight text-brand-blue">¿Preferís escribir ya?</h3>
+            <p className="mb-5 mt-1 text-sm">Te asesoramos personalmente.</p>
+            <div className="text-left">{channels}</div>
+          </div>
+        </InkCard>
       </div>
       <div className="relative w-full pt-16">
         <img src={BEBE_CHUPETE} alt="" aria-hidden="true" className="absolute right-6 top-0 z-10 h-[70px] w-auto" />
@@ -252,8 +215,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
         <SectionHeading icon={<MessageCircle className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Escribinos directo" title="Armá tu consulta">
           ¿Buscás asesoramiento personalizado? Contanos qué necesitás y seguimos por WhatsApp.
         </SectionHeading>
-        <ProposalSwitch options={['Dos tarjetas', 'Paso a paso']} value={proposal} onChange={setProposal} />
-        <div className="fit-screen">{proposal === 0 ? twoCards : stepByStep}</div>
+        <div className="fit-screen">{stepByStep}</div>
       </div>
     </section>
   );
