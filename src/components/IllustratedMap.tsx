@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import GLOBO from '../assets/illustrations/globo-relleno.svg';
-import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import MARIPOSA from '../assets/illustrations/mariposa-relleno.svg';
 import { PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink, roundedRect } from '../ink';
 
@@ -33,7 +32,7 @@ function house(x: number, y: number, w: number, h: number, seed: number) {
  * Mapa dibujado con el mismo trazo de las ilustraciones: calles, recorrido punteado rojo
  * y el globo marcando el local. Es esquemático; el botón "Ver mapa" abre el real.
  */
-export default function IllustratedMap({ className = '', character = true }: { className?: string; character?: boolean }) {
+export default function IllustratedMap({ className = '' }: { className?: string }) {
   const still = useReducedMotion();
   const route = dashes(bezierPoints('M60 355C140 355 250 360 300 350C305 320 300 290 300 262C300 245 320 235 345 235', 30), 14, 11);
   return (
@@ -77,7 +76,6 @@ export default function IllustratedMap({ className = '', character = true }: { c
         Chiquitines<span className="block font-sans text-[7px] font-bold uppercase tracking-widest md:text-[10px]">Local 10</span>
       </p>
       <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute left-[4%] top-[5%] w-[9%]" />
-      {character && <img src={NENA_SENALANDO} alt="" aria-hidden="true" className="absolute bottom-[1%] right-[2%] w-[17%]" />}
     </div>
   );
 }

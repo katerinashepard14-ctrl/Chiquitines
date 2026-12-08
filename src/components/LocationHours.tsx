@@ -2,22 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Clipboard, ClipboardCheck, ExternalLink, MapPin } from 'lucide-react';
 import IllustratedMap from './IllustratedMap';
 import { InkCard } from './InkFrame';
-import { ProposalSwitch, SectionHeading } from './SectionParts';
+import { SectionHeading } from './SectionParts';
 import FRENTE from '../../FotosSilvia/LocalNuevo/local-frente.jpg';
-import GLOBO from '../assets/illustrations/globo.svg';
-import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
-import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
-import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
-import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
-import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
-import TRAMA_RONDA from '../assets/images/trama-ronda.jpg';
 
 const STEPS = [
-  { text: 'Ingresá por calle Mitre 830', drawing: NINO_SALTANDO },
-  { text: 'Buscá el Local 10, en la Galería Paseo Peatonal', drawing: NENA_SENALANDO },
-  { text: 'Reconocé la vidriera con las colecciones de recién nacidos', drawing: BEBE_GATEANDO },
+  'Ingresá por calle Mitre 830',
+  'Buscá el Local 10, en la Galería Paseo Peatonal',
+  'Reconocé la vidriera con las colecciones de recién nacidos',
 ];
 const COMFORT = 'Edificio histórico techado, ideal para días de lluvia o mucho sol. Climatizado y accesible.';
 
@@ -65,46 +58,20 @@ function Actions({ copied, copyAddress }: Info) {
   );
 }
 
-function Steps({ light = false }: { light?: boolean }) {
+function Steps() {
   return (
     <ol className="space-y-2">
       {STEPS.map((step, i) => (
-        <li key={step.text} className="flex items-center gap-3 text-sm">
-          <span className={`grid h-7 w-7 flex-none place-items-center rounded-full font-brand text-base ${light ? 'bg-white text-brand-blue' : 'bg-brand-blue text-white'}`}>{i + 1}</span>
-          {step.text}
+        <li key={step} className="flex items-center gap-3 text-sm">
+          <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-brand-blue font-brand text-base text-white">{i + 1}</span>
+          {step}
         </li>
       ))}
     </ol>
   );
 }
 
-/** Propuesta 1: el mapa en grande y las tarjetas montadas sobre sus bordes. */
-function BigMap(info: Info) {
-  return (
-    <div className="relative">
-      <img src={GLOBO} alt="" aria-hidden="true" className="absolute -top-16 left-0 z-20 w-14 -rotate-6 md:w-24 lg:hidden" />
-      <InkCard seed={3} className="fit-map w-full lg:mx-auto lg:w-[56%]">
-        <IllustratedMap character={false} />
-      </InkCard>
-      <div className="relative z-10 -mt-2 mx-3 -rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl lg:absolute lg:bottom-[-48px] lg:left-0 lg:mx-0 lg:mt-0 lg:w-[360px]">
-        <img src={NENA_RULOS} alt="" aria-hidden="true" className="absolute bottom-full left-[20%] -mb-1 hidden w-28 lg:block" />
-        <Address />
-        <div className="my-4 text-brand-text"><Steps /></div>
-        <Actions {...info} />
-      </div>
-      <div className="relative z-10 mx-3 mt-5 rotate-1 rounded-[28px] border-[3px] border-brand-blue bg-brand-sky p-5 text-brand-blue shadow-xl lg:absolute lg:right-0 lg:top-8 lg:mx-0 lg:mt-0 lg:w-[290px]">
-        <img src={BEBE_GATEANDO} alt="" aria-hidden="true" className="absolute -top-[76px] right-4 hidden w-28 lg:block" />
-        <h3 className="mb-1 font-brand text-2xl">Horarios</h3>
-        <Hours />
-        <div className="mt-3"><Status {...info} /></div>
-      </div>
-      <img src={NINO_SALTANDO} alt="" aria-hidden="true" className="absolute bottom-[-48px] right-[2%] z-20 hidden w-32 lg:block" />
-      <p className="mt-6 text-center text-xs text-[#7A6C61] lg:mt-14">{COMFORT}</p>
-    </div>
-  );
-}
-
-/** Propuesta 2: un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
+/** Un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
 function Collage(info: Info) {
   return (
     <div className="px-3 py-5 md:px-6 lg:py-4">
@@ -126,7 +93,7 @@ function Collage(info: Info) {
             </div>
           </div>
           <div className="relative z-10 rotate-2 bg-white p-3 shadow-2xl lg:col-span-5 lg:mt-12">
-            <IllustratedMap character={false} />
+            <IllustratedMap />
           </div>
           {/* Horarios arriba y el nene abajo, apoyado a la misma altura que la tarjeta de la dirección. */}
           <div className="flex flex-col items-center gap-4 lg:col-span-3 lg:self-stretch lg:pl-3">
@@ -148,53 +115,7 @@ function Collage(info: Info) {
   );
 }
 
-/** Propuesta 3: el camino hasta el local, contado por los personajes sobre azul. */
-function Journey(info: Info) {
-  return (
-    <div>
-      <div className="relative overflow-hidden rounded-[40px] bg-brand-blue px-4 pb-14 pt-4 text-white md:px-8" style={{ backgroundImage: `linear-gradient(rgba(29,73,153,.9), rgba(29,73,153,.9)), url(${TRAMA_RONDA})`, backgroundSize: '340px' }}>
-        <h3 className="text-center font-brand text-2xl">Cómo llegar</h3>
-        <ol className="relative mt-3 grid gap-4 md:grid-cols-3">
-          <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-[56px] hidden border-t-4 border-dashed border-[#FF0000] md:block" />
-          {STEPS.map((step, i) => (
-            <li key={step.text} className="relative flex flex-col items-center text-center">
-              <span className="relative grid h-28 w-28 place-items-center rounded-full border-[3px] border-white bg-white shadow-lg">
-                <img src={step.drawing} alt="" className="h-20 w-20 object-contain" />
-                <span className="absolute -left-2 -top-1 grid h-9 w-9 -rotate-12 place-items-center rounded-full border-2 border-white bg-brand-sky font-brand text-xl text-brand-blue">{i + 1}</span>
-              </span>
-              <p className="mt-2 max-w-[260px] text-sm font-bold">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="relative z-10 -mt-9 grid items-center gap-5 px-2 md:px-6 lg:grid-cols-[2fr_3fr]">
-        <div className="fit-map-short relative w-full">
-          <InkCard seed={5} className="w-full bg-transparent shadow-xl">
-            <IllustratedMap character={false} />
-          </InkCard>
-          <img src={BEBE_CHUPETE} alt="" aria-hidden="true" className="absolute -bottom-3 -left-3 w-16 md:w-20" />
-        </div>
-        <div className="relative grid gap-x-6 gap-y-2 rounded-[28px] border-[3px] border-brand-blue bg-white p-5 text-brand-blue shadow-xl sm:grid-cols-2 lg:self-end">
-          <span aria-hidden="true" className="absolute -top-5 left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap rounded-full border-2 border-white bg-brand-blue px-5 py-1.5 font-brand text-xl text-white shadow-md">{info.isOpenNow ? 'Abierto' : 'Cerrado'}</span>
-          <div className="mt-2">
-            <Address />
-            <div className="mt-3"><Actions {...info} /></div>
-            <p className="mt-3 text-xs text-[#7A6C61]">{COMFORT}</p>
-          </div>
-          <div className="mt-2">
-            <Hours />
-            <div className="mt-2"><Status {...info} /></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const VIEWS = [BigMap, Collage, Journey];
-
 export default function LocationHours() {
-  const [proposal, setProposal] = useState(0);
   const [copied, setCopied] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState(false);
   const [statusText, setStatusText] = useState('Consultando estado comercial...');
@@ -240,16 +161,13 @@ export default function LocationHours() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const View = VIEWS[proposal];
-
   return (
     <section id="ubicacion" data-edge="top" data-line className="overflow-hidden border-b border-brand-blue-soft/20 bg-white px-4 py-8">
       <div className="grid-base">
         <SectionHeading icon={<MapPin className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="En el corazón de Rosario" title="Dónde encontrarnos & horarios">
           Buscá las vidrieras con las colecciones de recién nacidos y niños hasta 8 años.
         </SectionHeading>
-        <ProposalSwitch options={['Mapa', 'Collage', 'Camino']} value={proposal} onChange={setProposal} />
-        <div className="fit-screen pt-4"><View isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
+        <div className="fit-screen pt-4"><Collage isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
       </div>
     </section>
   );
