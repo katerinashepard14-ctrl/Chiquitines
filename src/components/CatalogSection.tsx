@@ -25,6 +25,9 @@ const GALLERIES: BalloonGallery[] = [
   { group: 'accesorios', eyebrow: 'Para su descanso y sus paseos', title: 'Blanquería, bolsos y mochilas', description: 'Sábanas, toallones, cambiadores, bolsos y mochilas maternales.', photos: ['10', '11', '12'].map((id) => ({ item: productById(id) })) },
 ];
 
+// Todas las fotos cargadas, para recorrer en la ficha las de un mismo producto.
+const ALBUM = GALLERIES.flatMap((gallery) => gallery.photos);
+
 type Filter = 'all' | ProductCatalogItem['category'] | AreaFilter;
 
 // Qué colecciones y qué categorías de producto muestra cada filtro.
@@ -89,7 +92,7 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
           {!desktop && <div className="relative z-20 mt-4 pb-5 [&>div]:mb-1"><MobileToggle active={tap} onChange={setTap} /></div>}
         </div>
         </div>
-        <div key={filter}><BalloonCatalog galleries={galleries} tap={desktop ? undefined : tap} onConsult={onSelectProduct} /></div>
+        <div key={filter}><BalloonCatalog galleries={galleries} album={ALBUM} tap={desktop ? undefined : tap} onConsult={onSelectProduct} /></div>
         </div>
       </section>
     </>

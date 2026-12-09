@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import GLOBO from '../assets/illustrations/globo.svg';
@@ -7,20 +7,17 @@ import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
-import { INK_UNITS, PAPER, PAPER_SIZE, Point, bezierPoints, dashes, ink } from '../ink';
+import { INK_UNITS, Point, bezierPoints, dashes, ink } from '../ink';
 import { NEW_ARRIVALS } from '../newArrivals';
 import { ProductCatalogItem } from '../types';
 import { useSize } from './InkFrame';
 import PhotoCard, { Photo } from './PhotoCard';
+import Cloud from './Cloud';
 import ProductModal from './ProductModal';
 
 export type BalloonGallery = { group: string; eyebrow?: string; title: string; description: string; photos: Photo[] };
 const BLUE = '#1D4999';
 const RED = '#FF0000';
-const SHEET = '#F6F8FD'; // color del papel de fondo
-const CLOUD =
-  'M38 92C15 95 2 77 14 62C0 47 11 27 36 32C39 11 69 2 88 18C105 1 141 4 150 26C176 18 199 35 188 56C203 72 189 96 162 90C151 106 119 109 104 96C87 110 52 108 38 92Z';
-const CLOUD_POINTS = bezierPoints(CLOUD).slice(0, -1);
 const NEW_PHOTOS = new Set(Object.values(NEW_ARRIVALS));
 
 /**
@@ -31,27 +28,6 @@ const NEW_PHOTOS = new Set(Object.values(NEW_ARRIVALS));
 const artScale = (width: number) => (width < 640 ? 0.46 : Math.min(0.72, (width - 40) / 1300));
 const lineFor = (scale: number) => Math.max(1.8, scale * INK_UNITS);
 
-/** Nube de papel con el marco azul (el papel es azul solo en las flechas). */
-function Cloud({ line, fill = SHEET, seed = 1 }: { line: number; fill?: string; seed?: number }) {
-  const [ref, { width, height }] = useSize<HTMLSpanElement>();
-  const paper = `papel-${useId().replace(/:/g, '')}`;
-  const points = CLOUD_POINTS.map(([x, y]): Point => [(x / 200) * width, (y / 110) * height]);
-  const shape = `M${points.map((p) => p.join(' ')).join('L')}Z`;
-  return (
-    <span ref={ref} aria-hidden="true" className="absolute inset-0 block">
-      {width > 0 && (
-        <svg width={width} height={height} className="block overflow-visible">
-          <pattern id={paper} patternUnits="userSpaceOnUse" width={PAPER_SIZE} height={PAPER_SIZE}>
-            <image href={PAPER} width={PAPER_SIZE} height={PAPER_SIZE} />
-          </pattern>
-          <path d={shape} fill={fill} />
-          <path d={shape} fill={`url(#${paper})`} />
-          <path d={ink(points, line, seed, true)} fill={BLUE} fillRule="evenodd" />
-        </svg>
-      )}
-    </span>
-  );
-}
 function CloudArrow({ direction, disabled, line, label, onClick }: { direction: -1 | 1; disabled: boolean; line: number; label: string; onClick: () => void }) {
   const Icon = direction < 0 ? ChevronLeft : ChevronRight;
   return (
@@ -239,7 +215,7 @@ function slotFor(index: number, count: number) {
  * Catálogo en globo: el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
  */
-export default function BalloonCatalog({ galleries, tap, onConsult }: { galleries: BalloonGallery[]; tap?: number; onConsult: (item: ProductCatalogItem) => void }) {
+export default function BalloonCatalog({ galleries, album, tap, onConsult }: { galleries: BalloonGallery[]; album: Photo[]; tap?: number; onConsult: (item: ProductCatalogItem) => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
@@ -378,6 +354,7 @@ export default function BalloonCatalog({ galleries, tap, onConsult }: { gallerie
       {selected && (
         <ProductModal
           photo={selected}
+          photos={album.filter((other) => other.src && other.item.id === selected.item.id)}
           onClose={() => setSelected(null)}
           onConsult={(item) => {
             setSelected(null);

@@ -28,22 +28,3 @@ export function SectionHeading({ icon, eyebrow, title, children }: { icon: React
     </div>
   );
 }
-
-/** Botones para alternar entre las propuestas de diseño. `onBlue` es para fondos azules. */
-export function ProposalSwitch({ options, value, onChange, onBlue = false }: { options: string[]; value: number; onChange: (index: number) => void; onBlue?: boolean }) {
-  return (
-    <div role="group" aria-label="Propuestas de diseño" className="mb-5 flex flex-wrap justify-center gap-2">
-      {options.map((label, i) => {
-        const active = value === i;
-        const style = onBlue
-          ? active ? 'bg-white text-brand-blue' : 'border border-white/60 text-white hover:bg-white/10'
-          : active ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky';
-        return (
-          <button key={label} type="button" data-btn={active ? 'fill' : onBlue ? 'line-light' : 'line'} aria-pressed={active} onClick={() => onChange(i)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${style}`}>
-            Propuesta {i + 1} · {label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}

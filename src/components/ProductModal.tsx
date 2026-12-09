@@ -1,138 +1,139 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Heart, MessageCircle, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, Heart, MessageCircle, X } from 'lucide-react';
 import { ProductCatalogItem } from '../types';
 import { NoPhoto, Photo } from './PhotoCard';
 import { InkCard } from './InkFrame';
-import { ProposalSwitch } from './SectionParts';
-import GLOBO from '../assets/illustrations/globo.svg';
-import MARIPOSA from '../assets/illustrations/mariposa.svg';
-import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
-import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
-import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
-import TRAMA_RONDA from '../assets/images/trama-ronda.jpg';
+import { useDesktop } from './MobileSwitch';
+import Cloud from './Cloud';
 
 const CATEGORY = { clothing: 'Vestimenta', footwear: 'Calzado', linen: 'Blanquería', bags: 'Maternidad' };
 
-// Se recuerda la propuesta elegida al abrir otra ficha.
-let lastProposal = 0;
-
-type ViewProps = { photo: Photo; onConsult: (item: ProductCatalogItem) => void };
-
-function Image({ photo, className }: { photo: Photo; className: string }) {
-  return photo.src ? <img src={photo.src} alt={photo.item.name} className={`object-cover ${className}`} /> : <div className={className}><NoPhoto /></div>;
-}
+// En escritorio la ficha mide siempre lo mismo; si la ventana es más chica, se achica entera.
+const WIDTH = 940;
+const HEIGHT = 590;
 
 /** "Talle 14" se muestra como "14" para que entre en la burbuja. */
 const shortSize = (size: string) => size.replace(/^talles?\s+/i, '');
 
-/** Propuesta 1: una página de álbum, clara, con la foto pegada y la ficha dibujada. */
-function Album({ photo, onConsult }: ViewProps) {
-  const { item } = photo;
+function useFit() {
+  const measure = () => Math.min(1, (window.innerWidth - 32) / WIDTH, (window.innerHeight - 24) / HEIGHT);
+  const [fit, setFit] = useState(measure);
+  useEffect(() => {
+    const update = () => setFit(measure());
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return fit;
+}
+
+function Arrow({ direction, onClick }: { direction: -1 | 1; onClick: () => void }) {
+  const Icon = direction < 0 ? ChevronLeft : ChevronRight;
   return (
-    <InkCard seed={7} line={3.2} className="w-full">
-      <div className="paper grid bg-white md:grid-cols-[5fr_6fr]">
-        <div className="relative p-5 pb-8 md:p-7" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '300px' }}>
-          <figure className="relative h-full -rotate-2 bg-white p-3 shadow-xl">
-            <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-7 w-28 -translate-x-1/2 rotate-3 bg-brand-blue-soft/85" />
-            <div className="relative h-56 md:h-full md:min-h-[430px]">
-              <Image photo={photo} className="absolute inset-0 h-full w-full" />
-            </div>
-          </figure>
-          <img src={BEBE_GATEANDO} alt="" aria-hidden="true" className="absolute -bottom-1 right-1 w-24 rounded-full bg-white p-2 shadow-md md:w-28" />
-        </div>
-        <div className="relative flex flex-col p-6 md:p-8">
-          <img src={GLOBO} alt="" aria-hidden="true" className="absolute right-4 top-14 hidden w-16 rotate-6 md:block" />
-          <p className="mb-3 flex flex-wrap items-center gap-2 pr-10">
-            <span className="rounded-full bg-brand-blue px-3 py-1 text-[11px] font-extrabold text-white">{item.tag}</span>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-brand-blue">{CATEGORY[item.category]} · {item.brand}</span>
-          </p>
-          <h3 id="ficha-titulo" className="font-brand text-[28px] leading-tight text-brand-blue md:pr-16 md:text-4xl">{item.name}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-brand-text">{item.description}</p>
-          <h4 className="mt-4 font-brand text-2xl text-brand-blue">Talles</h4>
-          <ul className="mt-1.5 flex flex-wrap gap-2">
-            {item.sizes.map((size) => <li key={size} className="grid h-12 min-w-12 place-items-center rounded-[46%_54%_50%_50%/52%_48%_52%_48%] border-[2.5px] border-brand-blue bg-white px-2 font-brand text-xl text-brand-blue">{shortSize(size)}</li>)}
-          </ul>
-          <ul className="my-4 space-y-1.5 border-t-2 border-dashed border-brand-blue-soft pt-4">
-            {item.features.map((feature) => <li key={feature} className="flex gap-2.5 text-sm"><Heart className="mt-0.5 h-3.5 w-3.5 flex-none fill-[#FF0000] text-[#FF0000]" />{feature}</li>)}
-          </ul>
-          <button type="button" data-btn="fill" onClick={() => onConsult(item)} className="mt-auto flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-brand-blue py-3 font-brand text-2xl text-white hover:bg-[#163A7A]">
-            <MessageCircle className="h-5 w-5" />Consultar por WhatsApp
-          </button>
-        </div>
-      </div>
-    </InkCard>
+    <button type="button" aria-label={direction < 0 ? 'Foto anterior' : 'Foto siguiente'} onClick={onClick} className="relative grid h-10 w-[52px] cursor-pointer place-items-center text-white transition hover:scale-110">
+      <Cloud line={2.2} fill="#1D4999" seed={direction + 3} />
+      <Icon className="relative h-5 w-5" strokeWidth={3} />
+    </button>
   );
 }
 
-/** Propuesta 2: la vidriera, toda en azul, con la foto en un arco como la entrada de un local. */
-function Window({ photo, onConsult }: ViewProps) {
-  const { item } = photo;
+/** La foto como una polaroid, con las flechas en nubes para recorrer las demás fotos del producto. */
+function Polaroid({ photos, index, onMove, desktop }: { photos: Photo[]; index: number; onMove: (step: number) => void; desktop: boolean }) {
+  const photo = photos[index];
+  const many = photos.length > 1;
   return (
-    <div className="overflow-hidden rounded-[44px] border-4 border-white bg-brand-blue text-white">
-      <div aria-hidden="true" className="h-3" style={{ backgroundImage: 'radial-gradient(circle at 12px 0, #FFFFFF 11px, transparent 12px)', backgroundSize: '24px 12px' }} />
-      <div className="grid md:grid-cols-[5fr_6fr]">
-        <div className="relative flex items-end p-5 pt-6 md:p-7" style={{ backgroundImage: `linear-gradient(rgba(29,73,153,.82), rgba(29,73,153,.82)), url(${TRAMA_RONDA})`, backgroundSize: '260px' }}>
-          <div className="relative h-72 w-full overflow-hidden rounded-t-[999px] rounded-b-3xl border-[6px] border-white bg-brand-sky shadow-2xl md:h-full md:min-h-[470px]">
-            <Image photo={photo} className="absolute inset-0 h-full w-full" />
-          </div>
-          <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute left-3 top-4 w-20 -rotate-12 rounded-full bg-white p-2" />
-          <p className="absolute bottom-9 left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap rounded-full border-[3px] border-brand-blue bg-white px-5 py-1 font-brand text-2xl text-brand-blue shadow-lg">{item.brand}</p>
+    <figure className={`flex -rotate-1 flex-col bg-white p-3 pb-2 shadow-xl ${desktop ? 'h-full' : 'mx-auto w-full max-w-sm'}`}>
+      <div className={`relative ${desktop ? 'min-h-0 flex-1' : 'aspect-[4/5]'}`}>
+        <div className="absolute inset-0 overflow-hidden bg-brand-sky">
+          {photo.src ? <img src={photo.src} alt={photo.item.name} className="h-full w-full object-cover" /> : <NoPhoto />}
         </div>
-        <div className="flex flex-col items-center p-6 text-center md:p-8">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-sky">{CATEGORY[item.category]} · {item.tag}</p>
-          <h3 id="ficha-titulo" className="mt-2 font-brand text-[30px] leading-tight md:text-[40px]">{item.name}</h3>
-          <span aria-hidden="true" className="mt-2 h-1 w-24 -rotate-1 rounded-full bg-[#FF0000]" />
-          <p className="mt-3 text-sm leading-relaxed text-white/90">{item.description}</p>
-          <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Talles disponibles">
-            {item.sizes.map((size) => <li key={size} className="rounded-2xl bg-white px-3.5 pb-1 pt-0.5 text-center text-brand-blue shadow-md"><span className="block text-[9px] font-extrabold uppercase tracking-widest">Talle</span><span className="font-brand text-2xl leading-none">{shortSize(size)}</span></li>)}
-          </ul>
-          <ul className="my-4 flex flex-wrap justify-center gap-2">
-            {item.features.map((feature) => <li key={feature} className="rounded-full border-2 border-dashed border-white/70 px-3 py-1 text-xs font-bold">{feature}</li>)}
-          </ul>
-          <div className="mt-auto flex w-full items-end gap-3">
-            <img src={NENA_SENALANDO} alt="" aria-hidden="true" className="w-20 flex-none rounded-t-full rounded-b-2xl bg-white p-2" />
-            <button type="button" data-btn="fill" onClick={() => onConsult(item)} className="mb-1 flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-3 py-3 font-brand text-2xl leading-tight text-brand-blue hover:bg-brand-sky">
-              <MessageCircle className="h-5 w-5 flex-none" />¡Lo quiero consultar!
-            </button>
+        {many && (
+          <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 gap-4">
+            <Arrow direction={-1} onClick={() => onMove(-1)} />
+            <Arrow direction={1} onClick={() => onMove(1)} />
           </div>
-        </div>
+        )}
       </div>
-    </div>
+      <figcaption aria-live="polite" className="flex h-12 items-end justify-center font-brand text-lg text-brand-blue">
+        {many ? `Foto ${index + 1} de ${photos.length}` : ''}
+      </figcaption>
+    </figure>
   );
 }
 
-/** Ficha completa del producto, en dos propuestas de diseño. */
-export default function ProductModal({ photo, onClose, onConsult }: { photo: Photo; onClose: () => void; onConsult: (item: ProductCatalogItem) => void }) {
+function Details({ item, onConsult }: { item: ProductCatalogItem; onConsult: (item: ProductCatalogItem) => void }) {
+  return (
+    <>
+      <p className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 pr-12">
+        <span className="rounded-full bg-brand-blue px-3 py-1 text-[11px] font-extrabold text-white">{item.tag}</span>
+        <span className="text-[11px] font-bold uppercase tracking-widest text-brand-blue">{CATEGORY[item.category]} · {item.brand}</span>
+      </p>
+      <h3 id="ficha-titulo" className="pr-8 font-brand text-[28px] leading-tight text-brand-blue lg:text-[32px]">{item.name}</h3>
+      <p className="mt-2.5 text-sm font-semibold leading-relaxed text-[#18233F]">{item.description}</p>
+      <h4 className="mt-3 font-brand text-xl text-brand-blue">Talles</h4>
+      <ul className="mt-1 flex flex-wrap gap-1.5">
+        {item.sizes.map((size) => <li key={size} className="grid h-11 min-w-11 place-items-center rounded-[46%_54%_50%_50%/52%_48%_52%_48%] border-[2.5px] border-brand-blue bg-white px-2 font-brand text-lg text-brand-blue">{shortSize(size)}</li>)}
+      </ul>
+      <ul className="my-3 space-y-1 border-t-2 border-dashed border-brand-blue-soft pt-3">
+        {item.features.map((feature) => <li key={feature} className="flex gap-2.5 text-sm font-semibold leading-snug text-[#18233F]"><Heart className="mt-0.5 h-3.5 w-3.5 flex-none fill-[#FF0000] text-[#FF0000]" />{feature}</li>)}
+      </ul>
+      <button type="button" data-btn="fill" onClick={() => onConsult(item)} className="mt-auto flex w-4/5 flex-none cursor-pointer items-center justify-center gap-2 self-center rounded-full bg-brand-blue whitespace-nowrap py-2.5 font-brand text-[15px] text-white lg:text-[19px] hover:bg-[#163A7A]">
+        <MessageCircle className="h-4 w-4 flex-none" />Consultar por WhatsApp
+      </button>
+    </>
+  );
+}
+
+/**
+ * Ficha completa del producto, como una página de álbum sobre papel. `photos` son todas las fotos
+ * cargadas de ese producto y `photo`, la que se tocó en el catálogo.
+ */
+export default function ProductModal({ photo, photos, onClose, onConsult }: { photo: Photo; photos: Photo[]; onClose: () => void; onConsult: (item: ProductCatalogItem) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [proposal, setProposal] = useState(lastProposal);
-  const View = proposal === 0 ? Album : Window;
+  const desktop = useDesktop();
+  const fit = useFit();
+  const all = photos.length ? photos : [photo];
+  const [index, setIndex] = useState(() => Math.max(0, all.findIndex((other) => other.src === photo.src)));
+  const move = (step: number) => setIndex((current) => (current + step + all.length) % all.length);
 
   useEffect(() => {
     const dialog = ref.current as HTMLDialogElement | null;
     if (dialog && !dialog.open) dialog.showModal();
   }, []);
 
-  const choose = (index: number) => {
-    lastProposal = index;
-    setProposal(index);
-  };
-
-  return (
+  // Va colgada del <body> para no heredar la escala de la sección del catálogo.
+  return createPortal(
     <dialog
       ref={ref}
       aria-labelledby="ficha-titulo"
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto max-h-[96dvh] w-[min(95vw,940px)] max-w-none overflow-y-auto bg-transparent p-0 text-left backdrop:bg-[#18233F]/75"
+      onKeyDown={(event) => {
+        if (all.length < 2) return;
+        if (event.key === 'ArrowLeft') move(-1);
+        if (event.key === 'ArrowRight') move(1);
+      }}
+      // El color va fijado: sin él, un visor en tema oscuro pinta de blanco el texto de la ventana.
+      style={{ colorScheme: 'light' }}
+      className={`m-auto max-w-none bg-transparent p-0 text-left text-[#18233F] backdrop:bg-[#18233F]/75 ${desktop ? 'max-h-none overflow-visible' : 'max-h-[94dvh] w-[min(94vw,460px)] overflow-y-auto'}`}
     >
-      {/* El cierre va primero en el código para que reciba el foco al abrir. */}
-      <div className="mb-2 flex items-center gap-2">
-        <button type="button" aria-label="Cerrar" onClick={onClose} className="order-last grid h-10 w-10 flex-none cursor-pointer place-items-center rounded-full border-2 border-brand-blue bg-white text-brand-blue shadow-md hover:bg-brand-sky"><X className="h-5 w-5" /></button>
-        <div className="flex-1 md:pl-12 [&>div]:mb-0">
-          <ProposalSwitch options={['Álbum', 'Vidriera']} value={proposal} onChange={choose} onBlue />
+      <div className="relative" style={desktop ? { width: WIDTH, zoom: fit } : undefined}>
+        {/* El cierre va primero en el código para que reciba el foco al abrir. */}
+        <div className="sticky top-2 z-30 h-0">
+          <button type="button" aria-label="Cerrar" onClick={onClose} className="absolute right-3 top-1 grid h-10 w-10 cursor-pointer place-items-center rounded-full border-2 border-brand-blue bg-white text-brand-blue shadow-md hover:bg-brand-sky"><X className="h-5 w-5" /></button>
         </div>
+        <InkCard seed={7} line={3.2} className="w-full">
+          <div className={`paper bg-white ${desktop ? 'grid grid-cols-[5fr_6fr]' : 'flex flex-col'}`} style={desktop ? { height: HEIGHT } : undefined}>
+            <div className={desktop ? 'min-h-0 py-7 pl-8 pr-3' : 'px-5 pt-14'}>
+              <Polaroid photos={all} index={index} onMove={move} desktop={desktop} />
+            </div>
+            <div className={`flex min-h-0 flex-col ${desktop ? 'px-8 py-7' : 'p-5 pb-6'}`}>
+              <Details item={photo.item} onConsult={onConsult} />
+            </div>
+          </div>
+        </InkCard>
       </div>
-      <View photo={photo} onConsult={onConsult} />
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
