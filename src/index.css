@@ -111,27 +111,40 @@ html {
 @media (min-width: 768px) {
   .grid-base { width: calc(80% + 1.4rem); max-width: calc(1520px * 0.8 + 1.4rem); }
 }
-/* En escritorio cada sección ocupa la pantalla bajo la barra. El desplazamiento es libre en todas las
-   resoluciones; en celular y tableta cada sección mide lo que su contenido. */
+/* En escritorio el desplazamiento frena pantalla por pantalla bajo la barra. En celular y tableta es libre
+   y cada sección mide lo que su contenido. */
 :root { --nav: 4rem; --footer: 0px; }
 @media (min-width: 768px) { :root { --nav: 5rem; } }
 html { scroll-padding-top: var(--nav); }
 @media (min-width: 1024px) {
+  html { scroll-snap-type: y mandatory; }
   [data-screen] {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: calc(100vh - var(--nav));
     min-height: calc(100svh - var(--nav));
+    scroll-snap-align: start;
   }
+  /* "Por qué nos eligen" y "Nuevos ingresos" comparten pantalla: la segunda ocupa lo que queda. */
+  [data-screen="pair"] > section:last-child { display: flex; flex: 1; flex-direction: column; justify-content: center; }
   [data-screen="with-footer"] { min-height: calc(100svh - var(--nav) - var(--footer)); }
   /* El pie no es una pantalla aparte: cierra la del contacto. */
-  [data-screen="footer"] { min-height: 0; }
-  /* El catálogo recorre varias pantallas: cada tramo de fotos ocupa una. */
-  .catalog-stop { min-height: var(--screen, 0px); display: flex; flex-direction: column; justify-content: center; }
-    .catalog-stop:first-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px)); }
-  .catalog-stop:last-of-type { min-height: calc(var(--screen, 0px) - var(--tail, 0px)); }
-  .catalog-stop:first-of-type:last-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px) - var(--tail, 0px)); }
+  [data-screen="footer"] { min-height: 0; scroll-snap-align: end; }
+
+  /* Catálogo: apertura con la primera tanda, después dos tandas por pantalla y los chicos solos. */
+  .catalog-stop { display: flex; flex-direction: column; justify-content: center; }
+  .catalog-stop[data-slot="first"] {
+    min-height: calc(var(--screen, 0px) - var(--head, 0px));
+    --photos: calc((var(--screen, 100vh) - var(--head, 0px) - 240px) * 3.2 + 13rem);
+  }
+  .catalog-stop[data-slot="top"], .catalog-stop[data-slot="bottom"] {
+    min-height: calc(var(--screen, 0px) / 2);
+    --photos: calc((var(--screen, 100vh) / 2 - 120px) * 3.2 + 13rem);
+  }
+  .catalog-stop[data-slot="single"] { min-height: var(--screen, 0px); }
+  #catalogo [data-tail] { display: flex; flex-direction: column; justify-content: center; min-height: var(--screen, 0px); }
+  #catalogo [data-head], .catalog-stop[data-slot="top"], .catalog-stop[data-slot="single"], #catalogo [data-tail] { scroll-snap-align: start; }
 }
 /* El probador de talles va ampliado en escritorio. */
 @media (min-width: 1024px) { .size-scale { zoom: 1.35; } }

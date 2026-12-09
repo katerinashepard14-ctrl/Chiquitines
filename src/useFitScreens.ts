@@ -33,7 +33,7 @@ export function useFitScreens() {
       const base = Math.max(0.68, Math.min(width / REF_WIDTH, screen / REF_HEIGHT));
 
       const fitOne = (el: HTMLElement) => {
-        el.style.zoom = String(base);
+        if (el.dataset.fit === 'scale') el.style.zoom = String(base);
         if (el.dataset.fit === 'scale') {
           el.style.setProperty('--screen', `${screen / base}px`);
           el.style.setProperty('--head', `${visualHeight(el.querySelector('[data-head]')) / base}px`);
@@ -42,16 +42,24 @@ export function useFitScreens() {
         }
         const box = el.closest('[data-screen]') as HTMLElement | null;
         if (!box) return;
-        const style = getComputedStyle(box);
-        let free = screen - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        // Las secciones que comparten pantalla se miden juntas y toman la misma escala.
+        const pair = box.dataset.screen === 'pair';
+        const parts = pair ? Array.from(box.querySelectorAll<HTMLElement>('[data-fit="screen"]')) : [el];
+        if (el !== parts[0]) return;
+        const padded = pair ? parts.map((part) => part.parentElement!) : [box];
+        let free = padded.reduce((left, node) => {
+          const style = getComputedStyle(node);
+          return left - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        }, screen);
         // El contacto comparte la última pantalla con el pie.
         if (box.dataset.screen === 'with-footer') free -= visualHeight(document.querySelector('footer'));
         let zoom = base;
+        parts.forEach((part) => (part.style.zoom = String(zoom)));
         for (let i = 0; i < 6; i++) {
-          const height = visualHeight(el);
+          const height = parts.reduce((sum, part) => sum + visualHeight(part), 0);
           if (height <= free + 0.5) break;
           zoom *= Math.max(0.6, free / height);
-          el.style.zoom = String(zoom);
+          parts.forEach((part) => (part.style.zoom = String(zoom)));
         }
       };
 

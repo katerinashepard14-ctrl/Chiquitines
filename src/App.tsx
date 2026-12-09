@@ -58,9 +58,12 @@ export default function App() {
         description="Descubrí colecciones de diseño exclusivo desde prematuros hasta los 8 años. Te brindamos telas nobles de puro algodón, calzado anatómico y blanquería artesanal de la mejor calidad."
       />
 
-      <WhyChooseUs />
+      {/* En escritorio las dos entran juntas en una pantalla. */}
+      <div data-screen="pair">
+        <WhyChooseUs />
 
-      <NewArrivals onSelectProduct={handleSelectProductForInquiry} />
+        <NewArrivals onSelectProduct={handleSelectProductForInquiry} />
+      </div>
 
       {/* Main Interactive Sections */}
       <CatalogSection onSelectProduct={handleSelectProductForInquiry} />

@@ -60,7 +60,7 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`absolute top-1/2 z-20 grid h-7 w-9 -translate-y-1/2 max-lg:top-[-40px] max-lg:translate-y-0 cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-[34px] md:w-[45px] ${direction < 0 ? 'left-0' : 'right-0'}`}
+      className={`absolute top-1/2 z-20 grid h-7 w-9 -translate-y-1/2 max-lg:top-[var(--photo-center,40%)] cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-[34px] md:w-[45px] ${direction < 0 ? 'left-0' : 'right-0'}`}
     >
       <Cloud line={line} fill={BLUE} seed={direction + 3} />
       <Icon className="relative h-4 w-4 md:h-5 md:w-5" strokeWidth={3} />
@@ -70,6 +70,7 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
 
 /** Fotos en recuadros: cuatro por pantalla (dos en el celular) y deslizables. */
 function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line: number; tap?: number; onMore: (photo: Photo) => void }) {
+  const boxRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const count = gallery.photos.length;
@@ -86,6 +87,21 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
     return () => window.removeEventListener('resize', update);
   }, [count]);
 
+  // En celular las flechas van a media altura de las fotos, sin contar lo escrito debajo.
+  useEffect(() => {
+    const box = boxRef.current;
+    const photo = box?.querySelector<HTMLElement>('.group');
+    if (!box || !photo) return;
+    const center = () => {
+      const rect = photo.getBoundingClientRect();
+      box.style.setProperty('--photo-center', `${rect.top + rect.height / 2 - box.getBoundingClientRect().top}px`);
+    };
+    const observer = new ResizeObserver(center);
+    observer.observe(photo);
+    center();
+    return () => observer.disconnect();
+  }, [count, tap]);
+
   const move = (direction: -1 | 1) => {
     const track = trackRef.current;
     if (!track) return;
@@ -96,7 +112,7 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
 
   return (
     // El grupo de fotos va un 20% más chico que la columna y las flechas se acercan con él.
-    <div className="relative px-9 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14">
+    <div ref={boxRef} className="relative px-9 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14 lg:max-w-[var(--photos,none)]">
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
       <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-3.5 md:gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
         {gallery.photos.map((photo, index) => (
@@ -112,7 +128,7 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
 /** Antetítulo en bold y título centrado con la tipografía del logotipo. */
 function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
   return (
-    <div className="mx-auto max-w-[72%] pt-2 lg:mb-3 lg:max-w-[60%] lg:py-4 text-center text-brand-blue">
+    <div className="mx-auto max-w-[72%] pt-2 lg:mb-1 lg:max-w-[60%] lg:py-2 text-center text-brand-blue">
       {gallery.eyebrow && <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.16em] md:text-[11px]">{gallery.eyebrow}</span>}
       <h3 className="font-brand text-lg leading-tight md:text-[27px]">{gallery.title}</h3>
       <p className="sr-only">{gallery.description}</p>
@@ -210,6 +226,13 @@ function upright(points: Point[]) {
     d += `C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`;
   }
   return d;
+}
+
+/** Pantallas del catálogo en escritorio: la primera tanda abre sola y las demás entran de a dos. */
+function slotFor(index: number, count: number) {
+  if (index === 0) return 'first';
+  if (index % 2 === 0) return 'bottom';
+  return index === count - 1 ? 'single' : 'top';
 }
 
 /**
@@ -339,7 +362,7 @@ export default function BalloonCatalog({ galleries, tap, onConsult }: { gallerie
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 1 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop data-slot={slotFor(i, galleries.length)} aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 1 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
               <Photos gallery={gallery} line={line} tap={tap} onMore={setSelected} />

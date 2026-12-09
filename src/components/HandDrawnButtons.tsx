@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { PenLine } from 'lucide-react';
+import { useEffect } from 'react';
 
 /**
  * Botones con contorno irregular, como el trazo del logotipo.
@@ -13,7 +12,6 @@ import { PenLine } from 'lucide-react';
  *   "hang" franja que cuelga debajo de la barra de navegación
  * Con data-line se traza además la línea en azul, para cortes entre fondos claros.
  */
-const STORAGE_KEY = 'chiquitines-botones';
 const LINE_COLORS: Record<string, string> = { line: '#1D4999', 'line-light': '#FFFFFF' };
 
 const AMP = 0.98;
@@ -116,25 +114,8 @@ function clear(el: HTMLElement) {
   el.style.backgroundRepeat = '';
 }
 
-function readPreference() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) !== 'clasicos';
-  } catch {
-    return true;
-  }
-}
-
 export default function HandDrawnButtons() {
-  const [enabled, setEnabled] = useState(readPreference);
-
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, enabled ? 'dibujados' : 'clasicos');
-    } catch {
-      /* sin almacenamiento: la elección dura mientras la página esté abierta */
-    }
-    if (!enabled) return;
-
     document.documentElement.classList.add('hand-buttons');
     const watched = new Set<HTMLElement>();
     const resize = new ResizeObserver((entries) => entries.forEach((entry) => draw(entry.target as HTMLElement)));
@@ -168,28 +149,7 @@ export default function HandDrawnButtons() {
       watched.forEach(clear);
       document.documentElement.classList.remove('hand-buttons');
     };
-  }, [enabled]);
-
-  // El interruptor se esconde al llegar a la barra inferior, para no tapar la firma.
-  const [atFooter, setAtFooter] = useState(false);
-  useEffect(() => {
-    const footer = document.querySelector('footer');
-    if (!footer) return;
-    const observer = new IntersectionObserver(([entry]) => setAtFooter(entry.intersectionRatio > 0.8), { threshold: [0, 0.8, 1] });
-    observer.observe(footer);
-    return () => observer.disconnect();
   }, []);
 
-  return (
-    <button
-      type="button"
-      data-btn="fill"
-      aria-pressed={enabled}
-      onClick={() => setEnabled(!enabled)}
-      className={`${atFooter ? 'invisible' : ''} fixed bottom-4 right-4 z-40 hidden lg:inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-1 ring-white/50 hover:bg-[#163A7A]`}
-    >
-      <PenLine className="h-4 w-4" />
-      {enabled ? 'Botones: dibujados' : 'Botones: clásicos'}
-    </button>
-  );
+  return null;
 }

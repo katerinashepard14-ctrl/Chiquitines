@@ -12,11 +12,11 @@ export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (pro
   if (!items.length) return null;
 
   return (
-    <section id="nuevos-ingresos" data-edge="top" data-screen className="overflow-hidden bg-white px-4 py-[29px] lg:py-12">
+    <section id="nuevos-ingresos" data-edge="top" className="overflow-hidden bg-white px-4 py-[29px] lg:py-6">
       <div data-fit="screen">
       <div className="mx-auto max-w-[1560px]">
         {/* En pantallas chicas los personajes van a los lados del título, todo apoyado abajo. */}
-        <div className="mb-5 flex items-end justify-center gap-3 lg:mb-8 lg:block">
+        <div className="mb-5 flex items-end justify-center gap-3 lg:mb-4 lg:block">
           <BrandCharacter src={NENA_RULOS} from={-30} className="w-16 flex-none md:w-24 lg:hidden" />
           <h2 className="text-center font-display text-2xl uppercase leading-tight tracking-wide text-brand-blue md:text-4xl lg:leading-[2.5rem]">Nuevos ingresos</h2>
           <BrandCharacter src={NENA_SENALANDO} from={30} className="w-16 flex-none md:w-24 lg:hidden" />

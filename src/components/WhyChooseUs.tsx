@@ -56,7 +56,7 @@ export default function WhyChooseUs() {
   const desktop = useDesktop();
 
   return (
-    <section id="ventajas" data-edge="top" data-screen className="relative z-20 bg-brand-blue px-4 py-8 max-lg:py-[38px]">
+    <section id="ventajas" data-edge="top" className="relative z-20 bg-brand-blue px-4 py-8 max-lg:py-[38px]">
       <div data-fit="screen">
       <h2 className="mb-6 text-center font-display text-2xl tracking-tight text-white md:text-3xl">¿Por qué las familias nos eligen?</h2>
 
