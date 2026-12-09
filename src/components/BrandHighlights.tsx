@@ -2,25 +2,27 @@ import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { Brand } from '../types';
 import { InkCard } from './InkFrame';
+import { useDesktop } from './MobileSwitch';
+import MobileBrands from './MobileBrands';
 import { SectionHeading, SwipeHint } from './SectionParts';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
 import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
 
-const EXCLUSIVE: Brand[] = [
+export const EXCLUSIVE: Brand[] = [
   { id: 'reino-mora', name: 'Reino Mora', badge: 'Diseño Exclusivo', style: 'Romántico & Artesanal', description: 'Estilo de autor con detalles bordados únicos, géneros delicados y terminaciones soñadas. Una propuesta prémium pensada para brillar en ocasiones especiales.' },
   { id: 'lelefantino', name: "L'elefantino", badge: 'Diseño Exclusivo', style: 'Estilo & Tendencia', description: 'La delicadeza máxima hecha para no pasar desapercibidos. Prendas que pueden combinarse entre sí y ofrecen diferentes outfits dentro de la misma línea.' },
 ];
 
-const OTHERS: (Brand & { sizes: string; drawing: string })[] = [
+export const OTHERS: (Brand & { sizes: string; drawing: string })[] = [
   { id: 'gepetto', name: 'Gepetto', badge: 'Moda Activa', style: 'Colorido & Divertido', sizes: 'Talles desde 12 meses a 8 años', drawing: NINO_SALTANDO, description: 'Prendas súper cómodas y duraderas pensadas para niños exploradores de 12 meses a 8 años. Jeans flex, camperitas cancheras y remeras confeccionadas para jugar sin límites.' },
   { id: 'brotecitos', name: 'Brotecitos', badge: 'Básicos Esenciales', style: 'Algodón 100% Noble', sizes: 'Talles desde prematuro a 12 meses', drawing: BEBE_CHUPETE, description: 'El mejor algodón orgánico certificado para vestir en el día a día. Ranitas, bodies, batitas y enteritos en algodón súper peinado que resiste cientos de lavados sin perder su suavidad.' },
   { id: 'cari', name: 'Cari', badge: 'Casual Chic', style: 'Práctico & Versátil', sizes: 'Talles desde recién nacido a 8 años', drawing: NENA_RULOS, description: 'Conjuntos que siguen las tendencias de los más grandes, adaptados a la inocencia y practicidad infantil. Excelente equilibrio entre diseño y confort.' },
 ];
 
-const MAIN_TITLE = "Reino Mora & L'elefantino";
-const MAIN_TEXT = 'Representamos con orgullo las firmas más selectas del sector de moda infantil. Estas marcas traen un concepto de diseño y confección que transforma el vestuario de los recién nacidos y niños en piezas de colección.';
+export const MAIN_TITLE = "Reino Mora & L'elefantino";
+export const MAIN_TEXT = 'Representamos con orgullo las firmas más selectas del sector de moda infantil. Estas marcas traen un concepto de diseño y confección que transforma el vestuario de los recién nacidos y niños en piezas de colección.';
 const CHIPS = ['Algodón Pima Prémium', 'Ajuares y Sastrería de Cuna', 'Diseños Únicos en Galería Paseo Peatonal'];
 
 const PROPOSALS = [{ id: 'ronda', label: 'Propuesta 1 · Ronda' }, { id: 'cielo', label: 'Propuesta 2 · Cielo' }] as const;
@@ -153,6 +155,7 @@ function Cielo() {
 
 export default function BrandHighlights() {
   const [proposal, setProposal] = useState('ronda' as (typeof PROPOSALS)[number]['id']);
+  const desktop = useDesktop();
   return (
     <section id="marcas" data-edge="top" data-line data-screen className="py-4 px-4 bg-white relative lg:py-8">
       <div data-fit="screen">
@@ -161,11 +164,13 @@ export default function BrandHighlights() {
           Colecciones completas y exclusivas que solo encontrarás en nuestro local, con hilados nobles y diseños distinguidos.
         </SectionHeading>
 
+        {!desktop ? <MobileBrands /> : <>
         <div role="group" aria-label="Cómo ver las marcas" className="mb-5 flex flex-wrap justify-center gap-2">
           {PROPOSALS.map((option) => <button key={option.id} type="button" data-btn={proposal === option.id ? 'fill' : 'line'} aria-pressed={proposal === option.id} onClick={() => setProposal(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${proposal === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
         </div>
 
         <div>{proposal === 'ronda' ? <Ronda /> : <Cielo />}<SwipeHint /></div>
+        </>}
       </div>
       </div>
     </section>

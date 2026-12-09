@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Clipboard, ClipboardCheck, ExternalLink, MapPin } from 'lucide-react';
 import IllustratedMap from './IllustratedMap';
 import { InkCard } from './InkFrame';
+import { useDesktop } from './MobileSwitch';
+import MobileLocation from './MobileLocation';
 import { SectionHeading, SwipeHint } from './SectionParts';
 import FRENTE from '../../FotosSilvia/LocalNuevo/local-frente.jpg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
@@ -12,12 +14,12 @@ const STEPS = [
   'Buscá el Local 10, en la Galería Paseo Peatonal',
   'Reconocé la vidriera con las colecciones de recién nacidos',
 ];
-const COMFORT = 'Edificio histórico techado, ideal para días de lluvia o mucho sol. Climatizado y accesible.';
+export const COMFORT = 'Edificio histórico techado, ideal para días de lluvia o mucho sol. Climatizado y accesible.';
 
-type Info = { isOpenNow: boolean; statusText: string; copied: boolean; copyAddress: () => void };
+export type Info = { isOpenNow: boolean; statusText: string; copied: boolean; copyAddress: () => void };
 
 /** Cartel de abierto o cerrado, con la hora actual. */
-function Status({ isOpenNow, statusText }: Info) {
+export function Status({ isOpenNow, statusText }: Info) {
   return (
     <p className="flex items-center gap-2.5 text-sm font-bold">
       <span aria-hidden="true" className={`h-3 w-3 flex-none rounded-full ${isOpenNow ? 'bg-emerald-500' : 'bg-[#FF0000]'}`} />
@@ -26,7 +28,7 @@ function Status({ isOpenNow, statusText }: Info) {
   );
 }
 
-function Hours() {
+export function Hours() {
   return (
     <dl className="divide-y-2 divide-dashed divide-brand-blue-soft">
       {[['Lunes a sábados', '10 a 19 hs'], ['Domingos y feriados', 'Cerrado']].map(([day, hours]) => (
@@ -39,7 +41,7 @@ function Hours() {
   );
 }
 
-function Address() {
+export function Address() {
   return (
     <p className="text-sm leading-relaxed">
       <span className="block font-brand text-2xl leading-tight">Mitre 830, Local 10</span>
@@ -48,7 +50,7 @@ function Address() {
   );
 }
 
-function Actions({ copied, copyAddress }: Info) {
+export function Actions({ copied, copyAddress }: Info) {
   const Icon = copied ? ClipboardCheck : Clipboard;
   return (
     <div className="flex flex-wrap gap-2">
@@ -58,7 +60,7 @@ function Actions({ copied, copyAddress }: Info) {
   );
 }
 
-function Steps() {
+export function Steps() {
   return (
     <ol className="space-y-2">
       {STEPS.map((step, i) => (
@@ -117,6 +119,7 @@ function Collage(info: Info) {
 }
 
 export default function LocationHours() {
+  const desktop = useDesktop();
   const [copied, setCopied] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState(false);
   const [statusText, setStatusText] = useState('Consultando estado comercial...');
@@ -169,7 +172,9 @@ export default function LocationHours() {
         <SectionHeading icon={<MapPin className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="En el corazón de Rosario" title="Dónde encontrarnos & horarios">
           Buscá las vidrieras con las colecciones de recién nacidos y niños hasta 8 años.
         </SectionHeading>
-        <div className="pt-4"><Collage isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
+        {desktop
+          ? <div className="pt-4"><Collage isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} /></div>
+          : <MobileLocation isOpenNow={isOpenNow} statusText={statusText} copied={copied} copyAddress={copyAddress} />}
       </div>
       </div>
     </section>

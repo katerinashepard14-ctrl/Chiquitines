@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Instagram, MessageCircle, Send } from 'lucide-react';
 import { ProductCatalogItem } from '../types';
 import { InkCard } from './InkFrame';
+import { useDesktop } from './MobileSwitch';
+import MobileContact from './MobileContact';
 import { SectionHeading } from './SectionParts';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
 
@@ -87,6 +89,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   };
 
   const [step, setStep] = useState(0);
+  const desktop = useDesktop();
 
   // En el paso a paso, Enter o "Siguiente" avanzan; recién el último paso envía.
   const handleStep = (e: React.FormEvent) => {
@@ -217,7 +220,9 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
         <SectionHeading icon={<MessageCircle className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Escribinos directo" title="Armá tu consulta">
           ¿Buscás asesoramiento personalizado? Contanos qué necesitás y seguimos por WhatsApp.
         </SectionHeading>
-        <div>{stepByStep}</div>
+        {desktop
+          ? <div>{stepByStep}</div>
+          : <MobileContact phone={PHONE_NUMBER} step={step} setStep={setStep} stepNames={STEP_NAMES} onStep={handleStep} onSend={handleSend} banner={banner} about={about} search={search} message={message} success={success} hint={hint} sendClass={SEND} />}
       </div>
       </div>
     </section>

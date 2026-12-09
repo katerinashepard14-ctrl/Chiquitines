@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Ruler } from 'lucide-react';
 import { InkCard } from './InkFrame';
+import { useDesktop } from './MobileSwitch';
+import MobileSizes from './MobileSizes';
 import { SectionHeading } from './SectionParts';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
@@ -17,7 +19,7 @@ interface StageData {
   notes: string;
 }
 
-const AGE_STAGES: StageData[] = [
+export const AGE_STAGES: StageData[] = [
   {
     label: 'Prematuro',
     clothingSize: 'Talle 00 / Prematuro',
@@ -120,18 +122,18 @@ const AGE_STAGES: StageData[] = [
 ];
 
 // El personaje acompaña la etapa elegida y crece con ella.
-const drawingFor = (i: number) => (i < 4 ? BEBE_CHUPETE : i === 4 ? BEBE_GATEANDO : i < 8 ? NENA_RULOS : NINO_SALTANDO);
+export const drawingFor = (i: number) => (i < 4 ? BEBE_CHUPETE : i === 4 ? BEBE_GATEANDO : i < 8 ? NENA_RULOS : NINO_SALTANDO);
 
 type Props = { selected: number; onSelect: (index: number) => void };
 
-const Consult = () => (
+export const Consult = () => (
   <a href="#contacto" data-btn="fill" className="inline-block rounded-full bg-brand-blue px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#163A7A]">Consultar disponibilidad</a>
 );
 
-const Disclaimer = () => <p className="text-[11px] text-[#7A6C61]">* Los talles son de referencia comercial. Cada bebé crece a su ritmo.</p>;
+export const Disclaimer = () => <p className="text-[11px] text-[#7A6C61]">* Los talles son de referencia comercial. Cada bebé crece a su ritmo.</p>;
 
 /** Un dato destacado: ropa o calzado. */
-function Measure({ label, value, detail }: { label: string; value: string; detail: string }) {
+export function Measure({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
     // Todas miden lo que mide una con el título en dos renglones; la info queda centrada.
     <div className="flex min-h-[8rem] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-brand-blue-soft bg-white px-2 py-3 text-center">
@@ -180,6 +182,7 @@ function Growth({ selected, onSelect }: Props) {
 
 export default function SizeCalculator() {
   const [selected, setSelected] = useState(1); // Recién Nacido
+  const desktop = useDesktop();
 
   return (
     <section id="guia-talles" data-edge="top" data-line data-screen className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-4 lg:py-8">
@@ -188,7 +191,9 @@ export default function SizeCalculator() {
         <SectionHeading icon={<Ruler className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Herramienta interactiva" title="Probador de talles">
           ¿Tenés dudas sobre cuál es el talle indicado para regalar o para tu peque? Elegí la edad y estimá sus medidas al instante.
         </SectionHeading>
-        <div className="size-scale"><Growth selected={selected} onSelect={setSelected} /></div>
+        {desktop
+          ? <div className="size-scale"><Growth selected={selected} onSelect={setSelected} /></div>
+          : <MobileSizes selected={selected} onSelect={setSelected} />}
       </div>
       </div>
     </section>
