@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import GLOBO from '../assets/illustrations/globo.svg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import NENA_RULOS from '../assets/illustrations/nena-de-rulos.svg';
@@ -179,6 +179,32 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
     </div>
   );
 }
+const NEXT_SECTIONS = [
+  { href: '#marcas', label: 'Marcas' },
+  { href: '#guia-talles', label: 'Probador de talles' },
+  { href: '#ubicacion', label: 'Ubicación' },
+  { href: '#contacto', label: 'Armá tu consulta' },
+];
+
+/** En escritorio, bajo los chicos: atajos a lo que sigue y una flecha para continuar bajando. */
+function NextSections() {
+  return (
+    <nav aria-label="Secciones siguientes" className="hidden flex-col items-center gap-4 pt-8 lg:flex">
+      <ul className="flex flex-wrap justify-center gap-2">
+        {NEXT_SECTIONS.map(({ href, label }) => (
+          <li key={href}>
+            <a href={href} data-btn="line" className="block rounded-full border border-brand-blue-soft/30 bg-white px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#6B5E53] transition-colors hover:bg-brand-sky hover:text-brand-blue">{label}</a>
+          </li>
+        ))}
+      </ul>
+      <a href="#marcas" aria-label="Seguir bajando" className="flex flex-col items-center text-brand-blue">
+        <span className="font-brand text-xl">Seguí bajando</span>
+        <ChevronDown className="h-9 w-9 animate-bounce motion-reduce:animate-none" strokeWidth={3} />
+      </a>
+    </nav>
+  );
+}
+
 /** Centro del globo: corrido a la derecha, sin salirse. */
 const balloonX = (width: number, scale: number) => Math.min(width * 0.9, width - (221.6 * scale) / 2 - 4) - 221.6 * scale * 0.25;
 
@@ -348,6 +374,7 @@ export default function BalloonCatalog({ galleries, album, tap, onConsult }: { g
 
         <div data-tail className="relative">
           <Playground scale={scale} line={line} launchRef={launchRef} />
+          <NextSections />
         </div>
       </div>
 
