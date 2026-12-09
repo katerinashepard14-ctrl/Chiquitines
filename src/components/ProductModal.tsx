@@ -12,6 +12,8 @@ const CATEGORY = { clothing: 'Vestimenta', footwear: 'Calzado', linen: 'Blanquer
 // En escritorio la ficha mide siempre lo mismo; si la ventana es más chica, se achica entera.
 const WIDTH = 940;
 const HEIGHT = 590;
+/** La ficha de escritorio se muestra un 30% más chica, con todo en proporción. */
+const SCALE = 0.7;
 
 /** "Talle 14" se muestra como "14" para que entre en la burbuja. */
 const shortSize = (size: string) => size.replace(/^talles?\s+/i, '');
@@ -117,7 +119,7 @@ export default function ProductModal({ photo, photos, onClose, onConsult }: { ph
       style={{ colorScheme: 'light' }}
       className={`m-auto max-w-none bg-transparent p-0 text-left text-[#18233F] backdrop:bg-[#18233F]/75 ${desktop ? 'max-h-none overflow-visible' : 'max-h-[94dvh] w-[min(94vw,460px)] overflow-y-auto'}`}
     >
-      <div className="relative" style={desktop ? { width: WIDTH, zoom: fit } : undefined}>
+      <div className="relative" style={desktop ? { width: WIDTH, zoom: fit * SCALE } : undefined}>
         {/* El cierre va primero en el código para que reciba el foco al abrir. */}
         <div className="sticky top-2 z-30 h-0">
           <button type="button" aria-label="Cerrar" onClick={onClose} className="absolute right-3 top-1 grid h-10 w-10 cursor-pointer place-items-center rounded-full border-2 border-brand-blue bg-white text-brand-blue shadow-md hover:bg-brand-sky"><X className="h-5 w-5" /></button>
