@@ -335,7 +335,10 @@ export default function BalloonCatalog({ galleries, album, tap, onConsult }: { g
       if (!root || !route) return;
       // La punta va a media pantalla, para que se vea avanzar.
       const rect = root.getBoundingClientRect();
-      const seen = (window.innerHeight * 0.5 - rect.top) / (rect.width / root.offsetWidth || 1);
+      // Con la ilustración de los chicos ya en pantalla, el recorrido se completa.
+      const tail = root.querySelector('[data-tail]') as HTMLElement;
+      const arrived = tail.getBoundingClientRect().top < window.innerHeight * 0.4;
+      const seen = arrived ? root.offsetHeight : (window.innerHeight * 0.5 - rect.top) / (rect.width / root.offsetWidth || 1);
       route.style.clipPath = still ? 'none' : `inset(0 0 ${Math.max(0, root.offsetHeight - seen)}px 0)`;
     };
     reveal();
