@@ -78,7 +78,7 @@ function Collage(info: Info) {
   return (
     <div className="px-3 py-5 md:px-6 lg:py-4">
         <div className="gallery-scroll flex snap-x snap-mandatory items-center gap-6 overflow-x-auto py-3 lg:grid lg:grid-cols-12 lg:items-start lg:gap-0 lg:overflow-visible lg:py-0">
-          <div className="w-[88%] flex-none snap-center px-1 md:w-[60%] lg:col-span-4 lg:w-auto lg:px-0">
+          <div className="w-[88%] flex-none snap-center lg:snap-align-none px-1 md:w-[60%] lg:col-span-4 lg:w-auto lg:px-0">
             <figure className="relative -rotate-3 bg-white p-2.5 pb-3 shadow-xl">
               <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2 bg-brand-blue-soft/80" />
               <img src={FRENTE} alt="Frente del local Chiquitines" className="aspect-[2/1] w-full object-cover" />
@@ -94,11 +94,11 @@ function Collage(info: Info) {
               </InkCard>
             </div>
           </div>
-          <div className="relative z-10 w-[88%] flex-none snap-center rotate-1 bg-white p-3 shadow-2xl md:w-[60%] lg:col-span-5 lg:mt-12 lg:w-auto lg:rotate-2">
+          <div className="relative z-10 w-[88%] flex-none snap-center lg:snap-align-none rotate-1 bg-white p-3 shadow-2xl md:w-[60%] lg:col-span-5 lg:mt-12 lg:w-auto lg:rotate-2">
             <IllustratedMap />
           </div>
           {/* Horarios arriba y el nene abajo, apoyado a la misma altura que la tarjeta de la dirección. */}
-          <div className="flex w-[88%] flex-none snap-center flex-col items-center gap-4 px-2 pt-8 md:w-[60%] lg:col-span-3 lg:w-auto lg:self-stretch lg:px-0 lg:pl-3 lg:pt-0">
+          <div className="flex w-[88%] flex-none snap-center lg:snap-align-none flex-col items-center gap-4 px-2 pt-8 md:w-[60%] lg:col-span-3 lg:w-auto lg:self-stretch lg:px-0 lg:pl-3 lg:pt-0">
             <div className="relative z-20 w-full rotate-1 drop-shadow-lg lg:mt-6">
               <img src={MARIPOSA} alt="" aria-hidden="true" className="absolute -right-3 -top-9 z-10 w-20 rotate-12 rounded-full bg-white p-2" />
               <InkCard seed={13} line={3} className="w-full">

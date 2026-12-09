@@ -56,7 +56,7 @@ const Chips = () => (
 function Ronda() {
   return (
     <div className="gallery-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-[11fr_9fr] lg:overflow-visible">
-      <InkCard seed={2} className="w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
+      <InkCard seed={2} className="w-[86%] flex-none snap-center lg:snap-align-none md:w-[62%] lg:w-auto">
         <div className="paper flex h-full flex-col justify-center bg-white text-center text-brand-text max-md:p-4 md:p-8">
           <div><Label>Exclusivos del local</Label></div>
           <h3 className="mt-2 font-brand text-2xl leading-tight text-brand-blue md:mt-3 md:text-4xl">{MAIN_TITLE}</h3>
@@ -67,7 +67,7 @@ function Ronda() {
       </InkCard>
       <div className="contents lg:grid lg:gap-4">
         {OTHERS.map((brand, i) => (
-          <div key={brand.id} className="flex w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
+          <div key={brand.id} className="flex w-[86%] flex-none snap-center lg:snap-align-none md:w-[62%] lg:w-auto">
             <InkCard seed={i + 3} className="w-full">
               <div className="flex h-full flex-col items-center justify-center gap-4 bg-brand-bg px-5 py-3 text-center lg:flex-row lg:justify-start lg:text-left">
                 <img src={brand.drawing} alt="" className="h-24 w-20 flex-none object-contain" />
@@ -105,7 +105,7 @@ function Swap({ front, back, label, seed }: { front: React.ReactNode; back: Reac
 function Cielo() {
   return (
     <div className="gallery-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-3 lg:overflow-visible">
-      <div className="flex w-[86%] flex-none snap-center md:w-[62%] lg:col-span-3 lg:w-auto">
+      <div className="flex w-[86%] flex-none snap-center lg:snap-align-none md:w-[62%] lg:col-span-3 lg:w-auto">
         <Swap
           seed={6}
           label={`Ver la descripción de ${MAIN_TITLE}`}
@@ -127,7 +127,7 @@ function Cielo() {
         />
       </div>
       {OTHERS.map((brand, i) => (
-        <div key={brand.id} className="flex w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
+        <div key={brand.id} className="flex w-[86%] flex-none snap-center lg:snap-align-none md:w-[62%] lg:w-auto">
           <Swap
             seed={i + 7}
             label={`Ver la descripción de ${brand.name}`}
