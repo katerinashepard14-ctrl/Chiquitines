@@ -62,7 +62,7 @@ export default function PhotoCard({ photo, alt, line, seed, isNew, tap, onMore }
       )}
       {isNew && width > 0 && (
         <span className="pointer-events-none absolute h-0 w-0" style={{ right: corner, top: corner }}>
-          <NewSticker className="-left-7 -top-7" />
+          <NewSticker className={tap === undefined ? '-left-7 -top-7' : '-left-[52px] -top-1'} />
         </span>
       )}
       {tap === 1 && (

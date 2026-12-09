@@ -84,7 +84,7 @@ function Hug() {
 
 export default function Footer() {
   return (
-    <footer data-edge="top" data-screen="footer" className="bg-brand-blue px-3 pb-4 pt-7 text-white md:px-5">
+    <footer data-edge="top" data-screen="footer" className="bg-brand-blue px-3 pb-[19px] pt-[34px] text-white lg:pb-4 lg:pt-7 md:px-5">
       {/* Mismos márgenes que la barra de navegación. */}
       <div data-fit="scale">
         <Hug />

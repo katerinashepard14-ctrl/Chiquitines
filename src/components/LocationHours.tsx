@@ -166,7 +166,7 @@ export default function LocationHours() {
   };
 
   return (
-    <section id="ubicacion" data-edge="top" data-line data-screen className="overflow-hidden border-b border-brand-blue-soft/20 bg-white px-4 py-4 lg:py-8">
+    <section id="ubicacion" data-edge="top" data-line data-screen className="overflow-hidden border-b border-brand-blue-soft/20 bg-white px-4 py-[19px] lg:py-8">
       <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<MapPin className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="En el corazón de Rosario" title="Dónde encontrarnos & horarios">

@@ -12,7 +12,7 @@ export default function NewArrivals({ onSelectProduct }: { onSelectProduct: (pro
   if (!items.length) return null;
 
   return (
-    <section id="nuevos-ingresos" data-edge="top" data-screen className="overflow-hidden bg-white px-4 py-6 lg:py-12">
+    <section id="nuevos-ingresos" data-edge="top" data-screen className="overflow-hidden bg-white px-4 py-[29px] lg:py-12">
       <div data-fit="screen">
       <div className="mx-auto max-w-[1560px]">
         {/* En pantallas chicas los personajes van a los lados del título, todo apoyado abajo. */}

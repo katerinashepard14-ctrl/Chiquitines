@@ -214,7 +214,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
   );
 
   return (
-    <section id="contacto" data-edge="top" data-line data-screen="with-footer" className="paper relative bg-brand-bg/30 px-4 py-4 lg:py-8">
+    <section id="contacto" data-edge="top" data-line data-screen="with-footer" className="paper relative bg-brand-bg/30 px-4 py-[19px] lg:py-8">
       <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<MessageCircle className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Escribinos directo" title="Armá tu consulta">

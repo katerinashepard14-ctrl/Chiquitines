@@ -111,28 +111,25 @@ html {
 @media (min-width: 768px) {
   .grid-base { width: calc(80% + 1.4rem); max-width: calc(1520px * 0.8 + 1.4rem); }
 }
-/* En escritorio cada sección ocupa la pantalla bajo la barra y el desplazamiento frena en cada una.
-   En celular y tableta el desplazamiento es libre y cada sección mide lo que su contenido. */
+/* En escritorio cada sección ocupa la pantalla bajo la barra. El desplazamiento es libre en todas las
+   resoluciones; en celular y tableta cada sección mide lo que su contenido. */
 :root { --nav: 4rem; --footer: 0px; }
 @media (min-width: 768px) { :root { --nav: 5rem; } }
 html { scroll-padding-top: var(--nav); }
 @media (min-width: 1024px) {
-  html { scroll-snap-type: y mandatory; }
   [data-screen] {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: calc(100vh - var(--nav));
     min-height: calc(100svh - var(--nav));
-    scroll-snap-align: start;
   }
   [data-screen="with-footer"] { min-height: calc(100svh - var(--nav) - var(--footer)); }
   /* El pie no es una pantalla aparte: cierra la del contacto. */
-  [data-screen="footer"] { min-height: 0; scroll-snap-align: end; }
+  [data-screen="footer"] { min-height: 0; }
   /* El catálogo recorre varias pantallas: cada tramo de fotos ocupa una. */
   .catalog-stop { min-height: var(--screen, 0px); display: flex; flex-direction: column; justify-content: center; }
-  .catalog-stop:not(:first-of-type) { scroll-snap-align: start; scroll-margin-top: 0; }
-  .catalog-stop:first-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px)); }
+    .catalog-stop:first-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px)); }
   .catalog-stop:last-of-type { min-height: calc(var(--screen, 0px) - var(--tail, 0px)); }
   .catalog-stop:first-of-type:last-of-type { min-height: calc(var(--screen, 0px) - var(--head, 0px) - var(--tail, 0px)); }
 }

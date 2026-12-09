@@ -60,7 +60,7 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`absolute top-1/2 z-20 grid h-7 w-9 -translate-y-1/2 cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-[34px] md:w-[45px] ${direction < 0 ? 'left-0' : 'right-0'}`}
+      className={`absolute top-1/2 z-20 grid h-7 w-9 -translate-y-1/2 max-lg:top-[-40px] max-lg:translate-y-0 cursor-pointer place-items-center text-white transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 md:h-[34px] md:w-[45px] ${direction < 0 ? 'left-0' : 'right-0'}`}
     >
       <Cloud line={line} fill={BLUE} seed={direction + 3} />
       <Icon className="relative h-4 w-4 md:h-5 md:w-5" strokeWidth={3} />
@@ -112,7 +112,7 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
 /** Antetítulo en bold y título centrado con la tipografía del logotipo. */
 function CenteredTitle({ gallery }: { gallery: BalloonGallery }) {
   return (
-    <div className="mx-auto mb-1 max-w-[74%] py-2 md:mb-3 md:py-4 text-center text-brand-blue md:max-w-[60%]">
+    <div className="mx-auto max-w-[72%] pt-2 lg:mb-3 lg:max-w-[60%] lg:py-4 text-center text-brand-blue">
       {gallery.eyebrow && <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.16em] md:text-[11px]">{gallery.eyebrow}</span>}
       <h3 className="font-brand text-lg leading-tight md:text-[27px]">{gallery.title}</h3>
       <p className="sr-only">{gallery.description}</p>
@@ -202,6 +202,16 @@ function smooth(points: Point[]) {
   return d;
 }
 
+/** Curva que entra y sale en vertical de cada punto, así nunca se desborda hacia los costados. */
+function upright(points: Point[]) {
+  let d = `M${points[0][0]} ${points[0][1]}`;
+  for (let i = 1; i < points.length; i++) {
+    const [[ax, ay], [bx, by]] = [points[i - 1], points[i]];
+    d += `C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`;
+  }
+  return d;
+}
+
 /**
  * Catálogo en globo: el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
@@ -229,7 +239,12 @@ export default function BalloonCatalog({ galleries, tap, onConsult }: { gallerie
       const size = artScale(width);
       const points: Point[] = [[balloonX(width, size), 276 * size - balloonRise(size)]];
 
-      (Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[]).forEach((stop, i) => {
+      // En celular el recorrido va por el margen, junto a títulos y descripciones, y solo
+      // cambia de lado por detrás de las fotos, para no cruzar ningún texto.
+      const phone = window.innerWidth < 1024;
+      const stops = Array.from(root.querySelectorAll('[data-stop]')) as HTMLElement[];
+
+      (phone ? [] : stops).forEach((stop, i) => {
         const row = stop.querySelector('[data-row]') as HTMLElement;
         const top = (stop.getBoundingClientRect().top - base.top) / zoom;
         const rowTop = (row.getBoundingClientRect().top - base.top) / zoom;
@@ -248,15 +263,36 @@ export default function BalloonCatalog({ galleries, tap, onConsult }: { gallerie
         if (i < galleries.length - 1) points.push([width * (right ? 0.34 : 0.66), rowTop + rowHeight * 0.8]);
       });
 
+      if (phone) {
+        const edge = Math.max(10, width * 0.032);
+        let margin = width - edge;
+        stops.forEach((stop, i) => {
+          const row = stop.querySelector('[data-row]') as HTMLElement;
+          const photo = row.querySelector('.group') as HTMLElement | null;
+          if (!photo) return;
+          const rect = photo.getBoundingClientRect();
+          const photoTop = rect.top - base.top;
+          const title = (row.previousElementSibling as HTMLElement).getBoundingClientRect();
+          points.push([margin, title.top - base.top + (i === 0 ? -14 : 6)], [margin, photoTop + rect.height * 0.15]);
+          margin = width - margin;
+          points.push([margin, photoTop + rect.height * 0.85], [margin, stop.getBoundingClientRect().bottom - base.top]);
+        });
+      }
+
       const launch = launchRef.current?.getBoundingClientRect();
-      if (launch) {
+      if (launch && phone) {
+        const x = launch.left - base.left + launch.width / 2;
+        const y = launch.top - base.top;
+        const tail = (root.querySelector('[data-tail]') as HTMLElement).getBoundingClientRect().top - base.top;
+        points.push([x, tail + 130 * size], [x, y]);
+      } else if (launch) {
         const x = (launch.left - base.left + launch.width / 2) / zoom;
         const y = (launch.top - base.top) / zoom;
         // Baja derecho por el hueco entre los chicos, sin pasarles por encima.
         points.push([x + width * 0.1, y - 420 * size], [x, y - 300 * size], [x, y - 150 * size], [x, y]);
       }
       const stroke = lineFor(size);
-      const route = dashes(bezierPoints(smooth(points), 40), stroke * 5.5, stroke * 4)
+      const route = dashes(bezierPoints(phone ? upright(points) : smooth(points), 40), stroke * 5.5, stroke * 4)
         .map((part, i) => ink(part, stroke, i + 1))
         .join('');
       setMap({ width, height: root.offsetHeight, route });
@@ -303,7 +339,7 @@ export default function BalloonCatalog({ galleries, tap, onConsult }: { gallerie
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.72 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 1 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
               <Photos gallery={gallery} line={line} tap={tap} onMore={setSelected} />

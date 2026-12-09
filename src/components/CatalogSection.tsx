@@ -65,10 +65,10 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
   return (
     <>
       <Areas onExplore={explore} />
-      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip bg-brand-bg/60 border-y border-brand-blue-soft/20" style={{ scrollSnapAlign: 'start' }}>
+      <section id="catalogo" data-edge="top" data-line className="paper overflow-x-clip bg-brand-bg/60 border-y border-brand-blue-soft/20">
         {/* El encabezado y los filtros comparten la primera pantalla con el primer grupo de fotos. */}
         <div data-fit="scale">
-        <div data-head className="px-4 pt-4 md:pt-8 lg:pt-14">
+        <div data-head className="px-4 pt-[19px] md:pt-[38px] lg:pt-14">
         <div className="page max-w-6xl mx-auto">
           {/* Los personajes van a los lados del título, apoyados sobre los botones de filtro. */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2 md:gap-x-6">

@@ -25,7 +25,7 @@ export const MAIN_TITLE = "Reino Mora & L'elefantino";
 export const MAIN_TEXT = 'Representamos con orgullo las firmas más selectas del sector de moda infantil. Estas marcas traen un concepto de diseño y confección que transforma el vestuario de los recién nacidos y niños en piezas de colección.';
 const CHIPS = ['Algodón Pima Prémium', 'Ajuares y Sastrería de Cuna', 'Diseños Únicos en Galería Paseo Peatonal'];
 
-const PROPOSALS = [{ id: 'ronda', label: 'Propuesta 1 · Ronda' }, { id: 'cielo', label: 'Propuesta 2 · Cielo' }] as const;
+const PROPOSALS = [{ id: 'ronda', label: 'Propuesta 1 · Ronda' }, { id: 'cielo', label: 'Propuesta 2 · Cielo' }, { id: 'lista', label: 'Propuesta 3 · Lista' }] as const;
 
 const Label = ({ children }: { children?: React.ReactNode }) => (
   <span className="inline-block rounded-full bg-brand-blue px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{children}</span>
@@ -157,7 +157,7 @@ export default function BrandHighlights() {
   const [proposal, setProposal] = useState('ronda' as (typeof PROPOSALS)[number]['id']);
   const desktop = useDesktop();
   return (
-    <section id="marcas" data-edge="top" data-line data-screen className="py-4 px-4 bg-white relative lg:py-8">
+    <section id="marcas" data-edge="top" data-line data-screen className="py-[19px] px-4 bg-white relative lg:py-8">
       <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<Heart className="h-3.5 w-3.5 fill-current" />} eyebrow="Sellos de Calidad" title="Nuestra Selección de Marcas">
@@ -169,7 +169,7 @@ export default function BrandHighlights() {
           {PROPOSALS.map((option) => <button key={option.id} type="button" data-btn={proposal === option.id ? 'fill' : 'line'} aria-pressed={proposal === option.id} onClick={() => setProposal(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${proposal === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
         </div>
 
-        <div>{proposal === 'ronda' ? <Ronda /> : <Cielo />}<SwipeHint /></div>
+        <div>{proposal === 'ronda' ? <Ronda /> : proposal === 'cielo' ? <Cielo /> : <MobileBrands wide />}<SwipeHint /></div>
         </>}
       </div>
       </div>

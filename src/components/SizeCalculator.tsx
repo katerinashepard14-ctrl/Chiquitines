@@ -185,7 +185,7 @@ export default function SizeCalculator() {
   const desktop = useDesktop();
 
   return (
-    <section id="guia-talles" data-edge="top" data-line data-screen className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-4 lg:py-8">
+    <section id="guia-talles" data-edge="top" data-line data-screen className="paper relative overflow-hidden border-b border-brand-blue-soft/20 bg-brand-bg/40 px-4 py-[19px] lg:py-8">
       <div data-fit="screen">
       <div className="grid-base">
         <SectionHeading icon={<Ruler className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Herramienta interactiva" title="Probador de talles">
