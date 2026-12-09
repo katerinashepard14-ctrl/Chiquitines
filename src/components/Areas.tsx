@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Backpack, ChevronRight, Footprints, Leaf, Shirt, Store } from 'lucide-react';
+import { Backpack, ChevronRight, Footprints, Leaf, Plus, Shirt, Store, X } from 'lucide-react';
+import MobileToggle, { useDesktop } from './MobileSwitch';
 import { InkCard } from './InkFrame';
 import { SealPill, SectionHeading } from './SectionParts';
 import CLOTHES_IMG from '../assets/images/baby_garments_1781707386010.jpg';
@@ -16,14 +17,70 @@ const AREAS: { name: string; title: string; description: string; filter: AreaFil
 
 const ICONS = { organica: Leaf, urbana: Shirt, footwear: Footprints, accessories: Backpack };
 
+type Explore = (filter: AreaFilter) => void;
+
+const ExploreButton = ({ area, onExplore }: { area: (typeof AREAS)[number]; onExplore: Explore }) => (
+  <button type="button" data-btn="fill" onClick={() => onExplore(area.filter)} aria-label={`Explorar ${area.name}`} className="mt-3 inline-flex cursor-pointer items-center gap-1 rounded-full bg-brand-blue px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white">Explorar <ChevronRight className="h-3.5 w-3.5" /></button>
+);
+
+/**
+ * Celular. Con `plus` en falso toda la información está a la vista; en verdadero cada foto
+ * tiene un botón "+" que despliega la descripción debajo.
+ */
+function MobileAreas({ plus, onExplore }: { plus: boolean; onExplore: Explore }) {
+  const [open, setOpen] = useState('');
+  return (
+    <div className="mx-auto grid max-w-lg gap-4 md:max-w-none md:grid-cols-2">
+      {AREAS.map((area, i) => {
+        const shown = !plus || open === area.name;
+        const Icon = ICONS[area.filter];
+        return (
+          <div key={area.name} className="flex items-start">
+            <InkCard seed={i * 3 + 2} line={3} className="w-full">
+              <article className="bg-brand-bg text-center">
+                <div className="relative flex h-32 items-end justify-center pb-3">
+                  <img src={area.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="relative"><SealPill white icon={<Icon className="h-3.5 w-3.5" strokeWidth={2.5} />}>{area.name}</SealPill></div>
+                  {plus && (
+                    <button type="button" aria-expanded={shown} aria-label={`Información de ${area.name}`} onClick={() => setOpen(shown ? '' : area.name)} className="absolute inset-0 cursor-pointer">
+                      <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-[#FF0000] text-white shadow-md">
+                        {shown ? <X className="h-5 w-5" strokeWidth={3} /> : <Plus className="h-5 w-5" strokeWidth={3} />}
+                      </span>
+                    </button>
+                  )}
+                </div>
+                {shown && (
+                  <div className="px-4 pb-4 pt-3">
+                    <h3 className="font-display text-base leading-tight text-brand-blue">{area.title}</h3>
+                    <p className="mx-auto mt-1 max-w-xs text-xs leading-snug text-brand-text">{area.description}</p>
+                    <ExploreButton area={area} onExplore={onExplore} />
+                  </div>
+                )}
+              </article>
+            </InkCard>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Las áreas del local: presentan lo que después se ve en Colecciones. */
 export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) => void }) {
   const [open, setOpen] = useState('');
+  const [tap, setTap] = useState(0);
+  const desktop = useDesktop();
   return (
     <section id="areas" aria-label="Áreas del local" data-screen className="bg-white px-4 py-6 lg:pb-10 lg:pt-8">
       <div data-fit="screen">
       <SectionHeading icon={<Store className="h-3.5 w-3.5" strokeWidth={2.5} />} eyebrow="Qué vas a encontrar" title="Nuestras áreas" />
-      {/* Mismo ancho que el bloque de fotos y nubes de Colecciones. */}
+      {!desktop ? (
+        <>
+          <MobileToggle active={tap} onChange={setTap} />
+          <div key={tap}><MobileAreas plus={tap === 1} onExplore={onExplore} /></div>
+        </>
+      ) : (
+      // Mismo ancho que el bloque de fotos y nubes de Colecciones.
       <div className="page mx-auto max-w-6xl">
       <div className="mx-auto max-w-[1520px]">
       <div className="mx-auto grid grid-cols-1 gap-3 md:gap-6 md:w-[calc(80%+1.4rem)] md:grid-cols-2 lg:gap-5">
@@ -55,6 +112,7 @@ export default function Areas({ onExplore }: { onExplore: (filter: AreaFilter) =
       </div>
       </div>
       </div>
+      )}
       </div>
     </section>
   );

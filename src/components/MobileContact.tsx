@@ -1,8 +1,5 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, Instagram, MessageCircle, Send } from 'lucide-react';
-import { InkCard } from './InkFrame';
-import MobileProposals from './MobileSwitch';
-import MARIPOSA from '../assets/illustrations/mariposa.svg';
 
 type Props = {
   phone: string;
@@ -10,7 +7,6 @@ type Props = {
   setStep: (step: number) => void;
   stepNames: string[];
   onStep: (e: React.FormEvent) => void;
-  onSend: (e: React.FormEvent) => void;
   banner: React.ReactNode;
   about: React.ReactNode;
   search: React.ReactNode;
@@ -20,60 +16,27 @@ type Props = {
   sendClass: string;
 };
 
-const WHATSAPP = (phone: string) => `https://wa.me/${phone}`;
 const INSTAGRAM = 'https://instagram.com/chiquitines_baby';
 
-const Bubble = ({ children }: { children?: React.ReactNode }) => (
-  <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 py-2.5 text-[13px] shadow-sm">{children}</p>
-);
-
-/** La consulta como una charla: una sola pantalla, sin pasos. */
-function Chat(p: Props) {
+/** Sello como los de "por qué nos eligen", con toda la información a la vista. */
+function Sticker({ href, icon, name, detail, tilt }: { href: string; icon: React.ReactNode; name: string; detail: string; tilt: string }) {
   return (
-    <div>
-      <InkCard seed={9} className="w-full">
-        <form onSubmit={p.onSend}>
-          <div className="flex items-center gap-3 bg-brand-blue px-4 py-3 text-white">
-            <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-white p-1.5"><img src={MARIPOSA} alt="" className="h-full w-full object-contain" /></span>
-            <span className="leading-tight"><strong className="block font-brand text-xl font-normal">Chiquitines</strong><span className="text-[11px]">Lunes a sábados, 10 a 19 hs</span></span>
-          </div>
-          <div className="space-y-3 bg-brand-sky p-4">
-            <Bubble>¡Hola! ¿Cómo te llamás y qué edad tiene tu peque?</Bubble>
-            <div className="rounded-2xl bg-white p-3">{p.about}</div>
-            <Bubble>¿Qué estás buscando?</Bubble>
-            <div className="rounded-2xl bg-white p-3">{p.banner}{p.search}</div>
-            <Bubble>¿Algo más que quieras contarnos?</Bubble>
-            <div className="rounded-2xl bg-white p-3">{p.message}</div>
-          </div>
-          <div className="space-y-3 bg-white p-4">
-            <button type="submit" data-btn="fill" className={p.sendClass}><Send className="h-4 w-4" />Abrir chat de WhatsApp</button>
-            {p.success}
-          </div>
-        </form>
-      </InkCard>
-      <p className="mt-4 text-center text-xs font-bold text-brand-blue">
-        ¿Preferís escribir ya? <a href={WHATSAPP(p.phone)} target="_blank" rel="noopener noreferrer" className="underline">341 6044902</a> · <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="underline">@chiquitines_baby</a>
-      </p>
-    </div>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`relative flex aspect-square w-full max-w-[158px] flex-col items-center justify-center gap-1 justify-self-center rounded-full border-4 border-white bg-brand-sky px-2 text-center text-brand-blue shadow-md ring-1 ring-brand-blue-soft/60 ${tilt}`}>
+      <span aria-hidden="true" className="absolute inset-1.5 rounded-full border-2 border-dashed border-brand-blue/30" />
+      {icon}
+      <strong className="font-display text-base leading-none">{name}</strong>
+      <span className="text-[10.5px] font-bold leading-tight">{detail}</span>
+    </a>
   );
 }
 
-/** Primero los accesos directos y debajo el paso a paso, más liviano. */
-function Shortcuts(p: Props) {
-  const tile = 'flex flex-col items-center gap-1.5 rounded-3xl px-2 py-4 text-center text-white shadow-md';
+/** Celular: primero los accesos directos y debajo el paso a paso, más liviano. */
+export default function MobileContact(p: Props) {
   return (
-    <div>
+    <div className="mx-auto max-w-lg">
       <div className="grid grid-cols-2 gap-3">
-        <a href={WHATSAPP(p.phone)} target="_blank" rel="noopener noreferrer" className={`${tile} bg-[#25D366]`}>
-          <MessageCircle className="h-7 w-7" />
-          <strong className="font-brand text-xl font-normal leading-none">WhatsApp</strong>
-          <span className="text-[11px] font-bold">341 6044902</span>
-        </a>
-        <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={`${tile} bg-brand-blue`}>
-          <Instagram className="h-7 w-7" />
-          <strong className="font-brand text-xl font-normal leading-none">Instagram</strong>
-          <span className="text-[11px] font-bold">@chiquitines_baby</span>
-        </a>
+        <Sticker href={`https://wa.me/${p.phone}`} tilt="-rotate-3" name="WhatsApp" detail="341 6044902" icon={<MessageCircle className="h-8 w-8" strokeWidth={1.75} />} />
+        <Sticker href={INSTAGRAM} tilt="rotate-3" name="Instagram" detail="@chiquitines_baby" icon={<Instagram className="h-8 w-8" strokeWidth={1.75} />} />
       </div>
       <p className="my-4 flex items-center gap-3 text-xs font-extrabold uppercase tracking-wide text-brand-blue before:h-px before:flex-1 before:bg-brand-blue-soft after:h-px after:flex-1 after:bg-brand-blue-soft">o armá tu consulta</p>
       <form onSubmit={p.onStep} className="space-y-4 rounded-3xl bg-white p-4 shadow-md">
@@ -96,8 +59,4 @@ function Shortcuts(p: Props) {
       <p className="mt-3 text-center text-xs text-[#7A6C61]">{p.hint}</p>
     </div>
   );
-}
-
-export default function MobileContact(props: Props) {
-  return <MobileProposals names={['Charla', 'Accesos']} views={[() => <div key="a"><Chat {...props} /></div>, () => <div key="b"><Shortcuts {...props} /></div>]} />;
 }

@@ -69,7 +69,7 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
 }
 
 /** Fotos en recuadros: cuatro por pantalla (dos en el celular) y deslizables. */
-function Photos({ gallery, line, onMore }: { gallery: BalloonGallery; line: number; onMore: (photo: Photo) => void }) {
+function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line: number; tap?: number; onMore: (photo: Photo) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const count = gallery.photos.length;
@@ -96,12 +96,12 @@ function Photos({ gallery, line, onMore }: { gallery: BalloonGallery; line: numb
 
   return (
     // El grupo de fotos va un 20% más chico que la columna y las flechas se acercan con él.
-    <div className="relative px-10 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14">
+    <div className="relative px-9 md:mx-auto md:w-[calc(80%+1.4rem)] md:px-14">
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
-      <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
+      <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-3.5 md:gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
         {gallery.photos.map((photo, index) => (
-          <div key={photo.src ?? photo.item.id} className="relative w-[calc((100%-2rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
-            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} onMore={() => onMore(photo)} />
+          <div key={photo.src ?? photo.item.id} className="relative w-[calc((100%-0.875rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
+            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} tap={tap} onMore={() => onMore(photo)} />
           </div>
         ))}
       </div>
@@ -206,7 +206,7 @@ function smooth(points: Point[]) {
  * Catálogo en globo: el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
  */
-export default function BalloonCatalog({ galleries, onConsult }: { galleries: BalloonGallery[]; onConsult: (item: ProductCatalogItem) => void }) {
+export default function BalloonCatalog({ galleries, tap, onConsult }: { galleries: BalloonGallery[]; tap?: number; onConsult: (item: ProductCatalogItem) => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
@@ -303,10 +303,10 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.4 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.72 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
-              <Photos gallery={gallery} line={line} onMore={setSelected} />
+              <Photos gallery={gallery} line={line} tap={tap} onMore={setSelected} />
             </div>
           </section>
         ))}

@@ -3,6 +3,7 @@ import { ProductCatalogItem } from '../types';
 import BalloonCatalog, { BalloonGallery } from './BalloonCatalog';
 import Areas, { AreaFilter } from './Areas';
 import BrandCharacter from './BrandCharacter';
+import MobileToggle, { useDesktop } from './MobileSwitch';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import { productById, productFor } from '../products';
@@ -48,6 +49,8 @@ const TABS: { id: Filter; label: string; also: Filter[] }[] = [
 
 export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (product: ProductCatalogItem) => void }) {
   const [filter, setFilter] = useState('all' as Filter);
+  const [tap, setTap] = useState(0);
+  const desktop = useDesktop();
   const { groups, categories } = FILTERS[filter];
   const galleries = GALLERIES
     .filter((gallery) => !groups || groups.includes(gallery.group))
@@ -83,9 +86,10 @@ export default function CatalogSection({ onSelectProduct }: { onSelectProduct: (
               return <button key={tab.id} type="button" data-btn={active ? 'fill' : 'line'} aria-pressed={active} onClick={() => setFilter(tab.id)} className={`px-3 py-2 md:px-5 md:py-2.5 rounded-full text-xs md:text-sm font-extrabold transition-all uppercase tracking-wide cursor-pointer ${active ? 'bg-brand-blue text-white shadow-md scale-102' : 'bg-white hover:bg-brand-blue-soft/20 text-[#6B5E53] border border-brand-blue-soft/30'}`}>{tab.label}</button>;
             })}
           </div>
+          {!desktop && <div className="relative z-20 mt-4 pb-5 [&>div]:mb-1"><MobileToggle active={tap} onChange={setTap} /></div>}
         </div>
         </div>
-        <div key={filter}><BalloonCatalog galleries={galleries} onConsult={onSelectProduct} /></div>
+        <div key={filter}><BalloonCatalog galleries={galleries} tap={desktop ? undefined : tap} onConsult={onSelectProduct} /></div>
         </div>
       </section>
     </>

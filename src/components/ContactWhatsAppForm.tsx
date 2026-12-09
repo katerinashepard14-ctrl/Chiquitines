@@ -222,7 +222,7 @@ export default function ContactWhatsAppForm({ initialProductInterest = null, onC
         </SectionHeading>
         {desktop
           ? <div>{stepByStep}</div>
-          : <MobileContact phone={PHONE_NUMBER} step={step} setStep={setStep} stepNames={STEP_NAMES} onStep={handleStep} onSend={handleSend} banner={banner} about={about} search={search} message={message} success={success} hint={hint} sendClass={SEND} />}
+          : <MobileContact phone={PHONE_NUMBER} step={step} setStep={setStep} stepNames={STEP_NAMES} onStep={handleStep} banner={banner} about={about} search={search} message={message} success={success} hint={hint} sendClass={SEND} />}
       </div>
       </div>
     </section>
