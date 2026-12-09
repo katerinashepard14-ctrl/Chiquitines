@@ -45,7 +45,7 @@ function CloudArrow({ direction, disabled, line, label, onClick }: { direction: 
 }
 
 /** Fotos en recuadros: cuatro por pantalla (dos en el celular) y deslizables. */
-function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line: number; tap?: number; onMore: (photo: Photo) => void }) {
+function Photos({ gallery, line, touch, onMore }: { gallery: BalloonGallery; line: number; touch?: boolean; onMore: (photo: Photo) => void }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -76,7 +76,7 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
     observer.observe(photo);
     center();
     return () => observer.disconnect();
-  }, [count, tap]);
+  }, [count, touch]);
 
   const move = (direction: -1 | 1) => {
     const track = trackRef.current;
@@ -93,7 +93,7 @@ function Photos({ gallery, line, tap, onMore }: { gallery: BalloonGallery; line:
       <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-3.5 md:gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
         {gallery.photos.map((photo, index) => (
           <div key={photo.src ?? photo.item.id} className="relative w-[calc((100%-0.875rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
-            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} tap={tap} onMore={() => onMore(photo)} />
+            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} touch={touch} onMore={() => onMore(photo)} />
           </div>
         ))}
       </div>
@@ -241,7 +241,7 @@ function slotFor(index: number, count: number) {
  * Catálogo en globo: el globo arriba, su recorrido en línea de puntos roja (como en un mapa)
  * que se va descubriendo al bajar, y al final el paisaje desde donde despegó.
  */
-export default function BalloonCatalog({ galleries, album, tap, onConsult }: { galleries: BalloonGallery[]; album: Photo[]; tap?: number; onConsult: (item: ProductCatalogItem) => void }) {
+export default function BalloonCatalog({ galleries, album, touch, onConsult }: { galleries: BalloonGallery[]; album: Photo[]; touch?: boolean; onConsult: (item: ProductCatalogItem) => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGSVGElement>(null);
   const launchRef = useRef<HTMLSpanElement>(null);
@@ -370,7 +370,7 @@ export default function BalloonCatalog({ galleries, album, tap, onConsult }: { g
           <section key={gallery.group} data-stop data-slot={slotFor(i, galleries.length)} aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 1 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
-              <Photos gallery={gallery} line={line} tap={tap} onMore={setSelected} />
+              <Photos gallery={gallery} line={line} touch={touch} onMore={setSelected} />
             </div>
           </section>
         ))}

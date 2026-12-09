@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
 import { ProductCatalogItem } from '../types';
 import { inkFrame, useSize } from './InkFrame';
@@ -23,8 +22,8 @@ export function NoPhoto() {
  * Foto con marco irregular. Al pasar el mouse (o tocar) se tiñe de azul, muestra lo principal
  * del producto y el botón "Ver más", que abre la ficha completa.
  */
-export default function PhotoCard({ photo, alt, line, seed, isNew, tap, onMore }: { photo: Photo; alt: string; line: number; seed: number; isNew: boolean; tap?: number; onMore: () => void }) {
-  // `tap` solo llega en celular: 0 deja los datos a la vista y 1 marca la foto con un botón +.
+export default function PhotoCard({ photo, alt, line, seed, isNew, touch, onMore }: { photo: Photo; alt: string; line: number; seed: number; isNew: boolean; touch?: boolean; onMore: () => void }) {
+  // En celular (`touch`) no hay mouse: los datos y el botón van a la vista, debajo de la foto.
   const [ref, { width, height }] = useSize<HTMLDivElement>();
   const [open, setOpen] = useState(false);
   const { item, src } = photo;
@@ -40,8 +39,8 @@ export default function PhotoCard({ photo, alt, line, seed, isNew, tap, onMore }
         {src
           ? <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
           : <NoPhoto />}
-        <button type="button" aria-expanded={tap === undefined ? open : undefined} aria-label={`Datos de ${item.name}`} onClick={tap === undefined ? () => setOpen(!open) : onMore} className="absolute inset-0 cursor-pointer" />
-        {tap === undefined && <div className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/65 text-center text-white transition-all duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${small ? 'gap-1.5 px-2' : 'gap-2.5 px-4'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+        <button type="button" aria-expanded={touch ? undefined : open} aria-label={`Datos de ${item.name}`} onClick={touch ? onMore : () => setOpen(!open)} className="absolute inset-0 cursor-pointer" />
+        {!touch && <div className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/65 text-center text-white transition-all duration-300 [text-shadow:0_1px_6px_rgba(10,25,60,0.75)] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${small ? 'gap-1.5 px-2' : 'gap-2.5 px-4'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}>
           <span className={`line-clamp-3 font-display leading-tight ${tiny ? 'text-xs' : small ? 'text-sm' : 'text-lg'}`} style={{ fontWeight: 500 }}>{item.name}</span>
           {!tiny && (
             <>
@@ -62,18 +61,13 @@ export default function PhotoCard({ photo, alt, line, seed, isNew, tap, onMore }
       )}
       {isNew && width > 0 && (
         <span className="pointer-events-none absolute h-0 w-0" style={{ right: corner, top: corner }}>
-          <NewSticker className={tap === undefined ? '-left-7 -top-7' : '-left-[52px] -top-1'} />
-        </span>
-      )}
-      {tap === 1 && (
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-brand-blue text-white shadow-md">
-          <Plus className="h-5 w-5" strokeWidth={3} />
+          <NewSticker className={touch ? '-left-[52px] -top-1' : '-left-7 -top-7'} />
         </span>
       )}
     </div>
   );
 
-  if (tap !== 0) return card;
+  if (!touch) return card;
   return (
     <div className="flex h-full flex-col text-center">
       {card}
