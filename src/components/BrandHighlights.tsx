@@ -92,7 +92,7 @@ function Swap({ front, back, label, seed }: { front: React.ReactNode; back: Reac
       <InkCard seed={seed} className="w-full">
         <span className="grid h-full [&>span]:[grid-area:1/1]">
           <span className="flex flex-col">{front}</span>
-          <span className={`flex flex-col items-center justify-center bg-brand-blue p-6 text-white transition-opacity duration-300 group-focus-visible:opacity-100 group-hover:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>{back}</span>
+          <span className={`flex flex-col items-center justify-center bg-brand-blue p-4 text-white md:p-6 transition-opacity duration-300 group-focus-visible:opacity-100 group-hover:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>{back}</span>
         </span>
       </InkCard>
     </button>
@@ -102,14 +102,14 @@ function Swap({ front, back, label, seed }: { front: React.ReactNode; back: Reac
 /** Propuesta 2: la principal a lo ancho sobre la trama "Cielo" y debajo las otras tres; la información aparece al pasar. */
 function Cielo() {
   return (
-    <div className="gallery-scroll flex snap-x gap-4 overflow-x-auto max-lg:flex-wrap lg:grid lg:grid-cols-3 lg:overflow-visible">
-      <div className="flex w-full lg:col-span-3">
+    <div className="gallery-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-3 lg:overflow-visible">
+      <div className="flex w-[86%] flex-none snap-center md:w-[62%] lg:col-span-3 lg:w-auto">
         <Swap
           seed={6}
           label={`Ver la descripción de ${MAIN_TITLE}`}
           front={
             <span className="flex min-h-[250px] flex-1 items-center justify-center p-4" style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '360px' }}>
-              <span className="block max-w-xl rounded-[32px] bg-white px-8 py-5 shadow-lg md:px-14">
+              <span className="block max-w-xl rounded-[32px] bg-white px-5 py-5 shadow-lg md:px-14">
                 <Label>Exclusivos del local</Label>
                 <span className="mt-2 block font-brand text-3xl leading-tight text-brand-blue md:text-5xl">{MAIN_TITLE}</span>
               </span>
@@ -125,13 +125,13 @@ function Cielo() {
         />
       </div>
       {OTHERS.map((brand, i) => (
-        <div key={brand.id} className="flex w-full md:w-[calc((100%-2rem)/3)] lg:w-auto">
+        <div key={brand.id} className="flex w-[86%] flex-none snap-center md:w-[62%] lg:w-auto">
           <Swap
             seed={i + 7}
             label={`Ver la descripción de ${brand.name}`}
             front={
-              <span className="flex min-h-[120px] flex-1 flex-col items-center justify-center gap-2 bg-brand-bg p-3 md:min-h-[240px] lg:p-4">
-                <img src={brand.drawing} alt="" className="h-16 w-16 object-contain md:h-28 md:w-28" />
+              <span className="flex min-h-[240px] flex-1 flex-col items-center justify-center gap-2 bg-brand-bg p-3 md:min-h-[240px] lg:p-4">
+                <img src={brand.drawing} alt="" className="h-28 w-28 object-contain" />
                 <span className="block font-brand text-3xl text-brand-blue">{brand.name}</span>
                 <Label>{brand.badge}</Label>
               </span>
@@ -165,7 +165,7 @@ export default function BrandHighlights() {
           {PROPOSALS.map((option) => <button key={option.id} type="button" data-btn={proposal === option.id ? 'fill' : 'line'} aria-pressed={proposal === option.id} onClick={() => setProposal(option.id)} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${proposal === option.id ? 'bg-brand-blue text-white shadow-md' : 'border border-brand-blue-soft/50 bg-white text-brand-blue hover:bg-brand-sky'}`}>{option.label}</button>)}
         </div>
 
-        <div>{proposal === 'ronda' ? <><Ronda /><SwipeHint /></> : <Cielo />}</div>
+        <div>{proposal === 'ronda' ? <Ronda /> : <Cielo />}<SwipeHint /></div>
       </div>
       </div>
     </section>

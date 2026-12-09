@@ -52,8 +52,11 @@ function Brands({ className = '' }: { className?: string }) {
   return (
     <div className={className}>
       <h4 className={TITLE}>Marcas oficiales</h4>
-      <p className="font-display text-base">♛ {EXCLUSIVE.join('  ·  ♛ ')}</p>
-      <p className="mt-1 text-[13px] leading-relaxed text-white/85">{BRANDS.join(' · ')}</p>
+      <ul className="space-y-1.5 font-display text-base lg:hidden">
+        {EXCLUSIVE.map((name) => <li key={name}>♛ {name}</li>)}
+      </ul>
+      <p className="hidden font-display text-base lg:block">♛ {EXCLUSIVE.join('  ·  ♛ ')}</p>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-white/85 lg:mt-1">{BRANDS.join(' · ')}</p>
     </div>
   );
 }
@@ -64,14 +67,14 @@ const Drawing = ({ src, className }: { src: string; className: string }) => <img
 function Hug() {
   return (
     <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
-      <Brands className="order-2 text-center lg:order-1 lg:text-left" />
+      <Brands className="order-2 mx-auto mt-6 w-full max-w-[300px] text-left lg:order-1 lg:mx-0 lg:mt-0 lg:w-auto lg:max-w-none" />
       <div className="order-1 flex items-end justify-center gap-3 lg:order-2">
         <Drawing src={NINO_SALTANDO} className="h-16 sm:h-24 md:h-28" />
         <Identity />
         <Drawing src={NENA_SENALANDO} className="h-16 sm:h-24 md:h-28" />
       </div>
       {/* El bloque va al borde derecho, con título y datos alineados a la izquierda entre sí. */}
-      <div className="order-3 flex flex-col items-start justify-self-center lg:justify-self-end">
+      <div className="order-3 mx-auto flex w-full max-w-[300px] flex-col items-start lg:mx-0 lg:w-auto lg:max-w-none lg:justify-self-end">
         <h4 className={TITLE}>Contacto</h4>
         <Contact />
       </div>
@@ -85,9 +88,9 @@ export default function Footer() {
       {/* Mismos márgenes que la barra de navegación. */}
       <div data-fit="scale">
         <Hug />
-        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/30 pt-3 text-[11px] text-white/75 md:flex-row">
+        <div className="mt-10 flex flex-col-reverse items-center justify-between gap-7 border-t border-white/30 pt-6 text-center text-[11px] text-white/75 lg:mt-5 lg:flex-row lg:gap-2 lg:pt-3 lg:text-left">
           <p>© 2007 - 2026 Chiquitines Baby & Kids. Todos los derechos reservados.</p>
-          <p className="text-center leading-tight md:text-right">
+          <p className="text-center leading-tight lg:text-right">
             <span className="block text-xs font-extrabold text-white">Neticar x Akiocco</span>
             <span className="block text-[10px]">Programación y Diseño</span>
           </p>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronDown, MapPin } from 'lucide-react';
+import MobileHero from './MobileHero';
 
 export type EditorialHeroProps = {
   mainImage: string;
@@ -34,22 +35,21 @@ function HeroCopy({ eyebrow, title, description }: HeroCopyProps) {
   );
 }
 
-export default function EditorialHero({ mainImage, wideImage, eyebrow, title, description }: EditorialHeroProps) {
+export default function EditorialHero(props: EditorialHeroProps) {
+  const { wideImage, eyebrow, title, description } = props;
   return (
-    <section aria-labelledby="hero-title" data-screen className="relative h-[calc(100svh-var(--nav))] overflow-hidden bg-[#2F2925] !justify-start">
-      {/* En pantallas chicas la foto ocupa lo que dejan libre los textos, que van debajo sobre ladrillos. */}
-      <img src={mainImage} alt="Fachada de Chiquitines Baby & Kids en Galería Paseo Peatonal" className="block min-h-0 w-full flex-1 object-cover lg:hidden" />
-
+    <>
+      <MobileHero {...props} />
       {/* En escritorio la foto es el fondo de toda la pantalla y la información queda sobre la pared. */}
-      <img src={wideImage} alt="Fachada de Chiquitines Baby & Kids en Galería Paseo Peatonal" className="absolute inset-0 hidden h-full w-full object-cover object-[45%_center] lg:block" />
-
-      <div className="relative flex flex-none justify-center overflow-hidden px-5 py-5 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[41%] lg:items-center lg:overflow-visible lg:py-0 lg:pl-[2.5%] lg:pr-[1%]">
-        <img src={wideImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-left lg:hidden" />
-        <div className="absolute inset-0 bg-[#18233F]/50 lg:right-[-4%] lg:bg-transparent lg:bg-gradient-to-r lg:from-[#18233F]/60 lg:via-[#18233F]/45 lg:to-transparent" />
-        <div data-fit="scale" className="relative z-10 flex w-full justify-center">
-          <HeroCopy eyebrow={eyebrow} title={title} description={description} />
+      <section aria-labelledby="hero-title" data-screen className="relative hidden h-[calc(100svh-var(--nav))] overflow-hidden bg-[#2F2925] !justify-start lg:flex">
+        <img src={wideImage} alt="Fachada de Chiquitines Baby & Kids en Galería Paseo Peatonal" className="absolute inset-0 h-full w-full object-cover object-[45%_center]" />
+        <div className="absolute inset-y-0 left-0 flex w-[41%] items-center justify-center pl-[2.5%] pr-[1%]">
+          <div className="absolute inset-0 right-[-4%] bg-gradient-to-r from-[#18233F]/60 via-[#18233F]/45 to-transparent" />
+          <div data-fit="scale" className="relative z-10 flex w-full justify-center">
+            <HeroCopy eyebrow={eyebrow} title={title} description={description} />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

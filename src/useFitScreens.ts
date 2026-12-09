@@ -7,7 +7,7 @@ const REF_HEIGHT = 820;
 const visualHeight = (el: Element | null) => (el ? el.getBoundingClientRect().height : 0);
 
 /**
- * Cada sección ocupa exactamente la pantalla. En escritorio el diseño de referencia se
+ * En escritorio cada sección ocupa exactamente la pantalla: el diseño de referencia se
  * escala entero (mismo orden y proporciones) y, si en alguna resolución no entra, se reduce.
  *   data-fit="screen"  el contenido debe entrar en una pantalla
  *   data-fit="scale"   solo toma la escala general (catálogo de varias pantallas)
@@ -23,8 +23,14 @@ export function useFitScreens() {
       const screen = window.innerHeight - nav;
       const desktop = window.innerWidth >= 1024; // igual que el corte "lg" de los estilos
       // Con un piso para que la letra no quede ilegible en las pantallas de escritorio más chicas.
-      const base = desktop ? Math.max(0.68, Math.min(width / REF_WIDTH, screen / REF_HEIGHT)) : 1;
       root.style.setProperty('--nav', `${nav}px`);
+      // En celular y tableta nada se escala: el contenido se recorre libremente.
+      if (!desktop) {
+        root.style.setProperty('--footer', '0px');
+        document.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => (el.style.zoom = ''));
+        return;
+      }
+      const base = Math.max(0.68, Math.min(width / REF_WIDTH, screen / REF_HEIGHT));
 
       const fitOne = (el: HTMLElement) => {
         el.style.zoom = String(base);
@@ -38,8 +44,8 @@ export function useFitScreens() {
         if (!box) return;
         const style = getComputedStyle(box);
         let free = screen - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-        // En escritorio el contacto comparte la última pantalla con el pie.
-        if (desktop && box.dataset.screen === 'with-footer') free -= visualHeight(document.querySelector('footer'));
+        // El contacto comparte la última pantalla con el pie.
+        if (box.dataset.screen === 'with-footer') free -= visualHeight(document.querySelector('footer'));
         let zoom = base;
         for (let i = 0; i < 6; i++) {
           const height = visualHeight(el);
@@ -50,11 +56,8 @@ export function useFitScreens() {
       };
 
       const footer = document.querySelector('footer [data-fit]') as HTMLElement | null;
-      if (footer) {
-        footer.dataset.fit = desktop ? 'scale' : 'screen';
-        fitOne(footer);
-      }
-      root.style.setProperty('--footer', `${desktop ? visualHeight(document.querySelector('footer')) : 0}px`);
+      if (footer) fitOne(footer);
+      root.style.setProperty('--footer', `${visualHeight(document.querySelector('footer'))}px`);
       document.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => el !== footer && fitOne(el));
     };
 

@@ -139,6 +139,13 @@ const SKY = [
 function Playground({ scale, line, launchRef }: { scale: number; line: number; launchRef: React.RefObject<HTMLSpanElement | null> }) {
   const still = useReducedMotion();
   const [groundRef, ground] = useSize<HTMLDivElement>();
+  // En celular quedan tres chicos, en una sola fila, para que no se apilen.
+  const narrow = ground.width > 0 && ground.width < 640;
+  const kids = narrow
+    ? [KIDS[0], { ...KIDS[2], width: 60 }, KIDS[3], KIDS[4]]
+    : KIDS;
+  if (narrow) scale = Math.min(scale, (ground.width - 16) / 870);
+
   return (
     <div className="relative px-2">
       <div className="relative" style={{ height: 130 * scale }}>
@@ -156,8 +163,8 @@ function Playground({ scale, line, launchRef }: { scale: number; line: number; l
           </motion.div>
         ))}
       </div>
-      <div className="flex flex-wrap items-end justify-center gap-x-1 sm:flex-nowrap">
-        {KIDS.map((kid, i) => {
+      <div className="flex items-end justify-center gap-x-1">
+        {kids.map((kid, i) => {
           if (!kid.src) return <span key="despegue" ref={launchRef} aria-hidden="true" className="block h-1" style={{ width: kid.width * scale }} />;
           const image = <img src={kid.src} alt={kid.alt} className="relative z-10 block h-auto" style={{ width: kid.width * scale }} />;
           if (!kid.onCloud) return <div key={kid.alt}>{image}</div>;
@@ -296,7 +303,7 @@ export default function BalloonCatalog({ galleries, onConsult }: { galleries: Ba
         />
 
         {galleries.map((gallery, i) => (
-          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.4 : 0.55) : 0 }}>
+          <section key={gallery.group} data-stop aria-label={gallery.title} className="catalog-stop relative pb-3 max-lg:pb-8" style={{ paddingTop: i === 0 ? balloon.height * (map.width < 640 ? 0.4 : 0.55) : 0 }}>
             <CenteredTitle gallery={gallery} />
             <div data-row className="relative">
               <Photos gallery={gallery} line={line} onMore={setSelected} />
