@@ -1,3 +1,4 @@
+import type { Change } from '../server/history';
 import { CheckCircle2, LogOut, Send, Undo2 } from 'lucide-react';
 import AdminPreview, { tabs, type Tab } from './AdminPreview';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -150,6 +151,43 @@ export default function Admin() {
   const dialog = useRef<HTMLDialogElement>(null);
   const changed = Boolean(saved && draft && JSON.stringify(saved.content) !== JSON.stringify(draft));
 
+  const [history, setHistory] = useState<{ version: number; recorded: string; kind: string }[]>();
+  const [moreHistory, setMoreHistory] = useState(false);
+  const [revision, setRevision] = useState<{ version: number; changes: Change[] }>();
+
+  function openHistory(before?: number) {
+    void run(async () => {
+      const page = await request<{ rows: NonNullable<typeof history>; more: boolean }>(
+        'history' + (before ? '?before=' + before : ''));
+      setHistory((previous) => before ? [...(previous ?? []), ...page.rows] : page.rows);
+      setMoreHistory(page.more);
+      if (!before) setRevision(undefined);
+    });
+  }
+
+  function inspectRevision(version: number) {
+    void run(async () => {
+      const { changes } = await request<{ changes: Change[] }>('history/' + version);
+      setRevision({ version, changes });
+    });
+  }
+
+  function restore(version: number, change?: number) {
+    if (!saved || changed) return;
+    confirm(change === undefined ? '¿Restaurar el contenido anterior a esta versión?' : '¿Deshacer este cambio?', () => {
+      void run(async () => {
+        const data = await request<Draft>('history/' + version, 'POST', { version: saved.version, change });
+        setSaved(data);
+        setDraft(data.content);
+        const page = await request<{ rows: NonNullable<typeof history>; more: boolean }>('history');
+        setHistory(page.rows);
+        setMoreHistory(page.more);
+        setRevision(undefined);
+        setNotice('Restauración registrada en el historial.');
+      });
+    });
+  }
+
   async function load() {
     const data = await request<Draft>('content');
     setSaved(data);
@@ -298,6 +336,8 @@ export default function Admin() {
 
   const logout = () => void run(async () => {
     await request('logout', 'POST');
+    setHistory(undefined);
+    setRevision(undefined);
     setSaved(undefined);
     setDraft(undefined);
     setMode('login');
@@ -334,7 +374,8 @@ export default function Admin() {
       </InkCard>}
       {mode === 'editor' && draft && <fieldset disabled={busy} className="min-w-0 space-y-4">
         <nav aria-label="Secciones del panel" className="flex flex-wrap gap-2">
-          {tabs.map((item) => <button key={item} className={item === tab ? primary : button} aria-pressed={item === tab} onClick={() => setTab(item)}>{item}</button>)}
+          <button type="button" className={history ? primary : button} aria-pressed={Boolean(history)} onClick={() => openHistory()}>Historial de cambios</button>
+          {tabs.map((item) => <button key={item} className={!history && item === tab ? primary : button} aria-pressed={!history && item === tab} onClick={() => { setHistory(undefined); setTab(item); }}>{item}</button>)}
         </nav>
         <div className="sticky top-2 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-brand-blue bg-white p-3 shadow-md">
           <div role="status" className="flex items-center gap-2 text-sm font-extrabold">
@@ -348,13 +389,33 @@ export default function Admin() {
               onClick={() => confirm('¿Publicar los cambios en la web?', publish)}><Send size={17} aria-hidden="true" />Publicar cambios</button>
           </div>
         </div>
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        {history ? <section className="space-y-4 rounded-3xl border border-brand-blue-soft bg-white p-5">
+          <h2 className="font-brand text-3xl">Historial de cambios</h2>
+          {changed && <p>Publicá o deshacé el borrador para poder restaurar cambios del historial.</p>}
+          {history.length === 0 && <p>Todavía no hay cambios registrados.</p>}
+          <ul className="space-y-2">
+            {history.map((row) => <li key={row.version} className="flex flex-wrap items-center gap-3 rounded-2xl border border-brand-blue-soft p-3">
+              <span className="grow font-bold">{row.kind} · v{row.version} · {new Date(row.recorded).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}</span>
+              <button type="button" className={button} onClick={() => inspectRevision(row.version)}>Ver cambios</button>
+              <button type="button" className={button} disabled={changed} onClick={() => restore(row.version)}>Restaurar versión anterior</button>
+              {revision?.version === row.version && <ol className="mt-2 w-full space-y-3">
+                {revision.changes.map((change, i) => <li key={i} className="space-y-2 rounded-xl bg-brand-sky p-3">
+                  <p className="font-bold">{change.path.map((key) => typeof key === 'number' ? 'Ficha ' + (key + 1) : key).join(' › ')}</p>
+                  <p className="break-words text-sm">Antes · {JSON.stringify(change.before) ?? 'Vacío'}</p>
+                  <p className="break-words text-sm">Después · {JSON.stringify(change.after) ?? 'Vacío'}</p>
+                  <button type="button" className={button} disabled={changed} onClick={() => restore(row.version, i)}>Deshacer este cambio</button>
+                </li>)}
+              </ol>}
+            </li>)}
+          </ul>
+          {moreHistory && <button type="button" className={button} onClick={() => openHistory(history.at(-1)?.version)}>Ver cambios anteriores</button>}
+        </section> :         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="min-w-0 space-y-4 rounded-3xl border border-brand-blue-soft bg-white/70 p-4 sm:p-6">
             <h2 className="font-brand text-3xl">{tab}</h2>
             {renderSection(draft)}
           </div>
           <AdminPreview draft={draft} tab={tab} group={group} photoId={photoId} />
-        </div>
+        </div>}
       </fieldset>}
       <dialog ref={dialog} onCancel={() => setConfirmation(undefined)} aria-labelledby="confirm-title"
         className="m-auto max-w-sm rounded-3xl border border-brand-blue-soft bg-white p-6 text-brand-blue shadow-lg backdrop:bg-black/40">

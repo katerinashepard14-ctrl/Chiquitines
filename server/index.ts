@@ -1,3 +1,4 @@
+import { changes, reverseChange, saveRevision } from './history.ts';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -37,6 +38,8 @@ db.exec(`
   PRAGMA busy_timeout = 5000;
   CREATE TABLE IF NOT EXISTS photos (hash TEXT PRIMARY KEY, full BLOB NOT NULL, small BLOB NOT NULL);
   CREATE TABLE IF NOT EXISTS content (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1);
+  CREATE TABLE IF NOT EXISTS seed_content (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS revisions (version INTEGER PRIMARY KEY, recorded TEXT NOT NULL, kind TEXT NOT NULL, before TEXT NOT NULL, after TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS accounts (id INTEGER PRIMARY KEY CHECK (id = 1), hash TEXT NOT NULL, initial INTEGER NOT NULL DEFAULT 1);
   CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, expires INTEGER NOT NULL);
 `);
@@ -144,7 +147,7 @@ app.get('/api/content', (_req, res) => {
   const { body } = getContent();
   res.set('Cache-Control', 'public, max-age=0, must-revalidate').type('application/json').send(body);
 });
-app.use(['/api/admin/content', '/api/admin/photos'], authenticated, passwordChanged);
+app.use(['/api/admin/content', '/api/admin/photos', '/api/admin/history'], authenticated, passwordChanged);
 app.get('/api/admin/content', (_req, res) => {
   const { body, version } = getContent();
   res.json({ content: JSON.parse(body), version });
@@ -158,10 +161,44 @@ app.put('/api/admin/content', json, (req, res) => {
   const images = [...parsed.data.arrivals, ...Object.values(parsed.data.collections).flat()].flatMap((photo) => photo.src ? [photo.src.slice(7)] : []);
   const find = db.prepare('SELECT 1 FROM photos WHERE hash = ?');
   if ([...new Set(images)].some((hash) => !find.get(hash))) return res.status(400).json({ error: 'Una foto no está disponible.' });
-  const result = db.prepare('UPDATE content SET body = ?, version = version + 1 WHERE id = 1 AND version = ?')
-    .run(JSON.stringify(parsed.data), req.body.version);
-  if (!result.changes) return res.status(409).json({ error: 'El contenido cambió en otra sesión. Recargá antes de publicar.' });
-  res.json({ content: parsed.data, version: req.body.version + 1 });
+  const version = saveRevision(db, JSON.stringify(parsed.data), req.body.version, 'Publicación');
+  if (version === undefined) return res.status(409).json({ error: 'El contenido cambió en otra sesión. Recargá antes de publicar.' });
+  res.json({ content: parsed.data, version });
+});
+app.get('/api/admin/history', (req, res) => {
+  const cursor = Number(new URL(req.originalUrl, origin).searchParams.get('before') ?? Number.MAX_SAFE_INTEGER);
+  if (!Number.isSafeInteger(cursor) || cursor < 1) return res.sendStatus(400);
+  const rows = db.prepare('SELECT version, recorded, kind FROM revisions WHERE version < ? ORDER BY version DESC LIMIT 21').all(cursor);
+  res.json({ rows: rows.slice(0, 20), more: rows.length > 20 });
+});
+const revision = (version: string) => db.prepare('SELECT * FROM revisions WHERE version = ?').get(Number(version)) as
+  { version: number; before: string; after: string } | undefined;
+app.get('/api/admin/history/:version', (req, res) => {
+  const row = revision(req.params.version);
+  if (!row) return res.sendStatus(404);
+  res.json({ changes: changes(JSON.parse(row.before), JSON.parse(row.after)) });
+});
+app.post('/api/admin/history/:version', json, (req, res) => {
+  const row = revision(req.params.version);
+  if (!row) return res.sendStatus(404);
+  const current = getContent();
+  const conflict = () => res.status(409).json({ error: 'Este dato tiene cambios posteriores. Recargá el historial o restaurá la versión completa.' });
+  if (req.body?.version !== current.version) return conflict();
+  let body = row.before;
+  const index = req.body?.change;
+  if (index !== undefined) {
+    const published = JSON.parse(row.after);
+    const change = changes(JSON.parse(row.before), published)[index];
+    if (!Number.isSafeInteger(index) || index < 0 || !change) return res.sendStatus(400);
+    try { body = JSON.stringify(reverseChange(JSON.parse(current.body), change, published)); }
+    catch { return conflict(); }
+  }
+  const parsed = contentSchema.safeParse(JSON.parse(body));
+  if (!parsed.success) return conflict();
+  const next = saveRevision(db, JSON.stringify(parsed.data), current.version,
+    (index === undefined ? 'Restauración' : 'Cambio deshecho') + ' · versión ' + row.version);
+  if (next === undefined) return conflict();
+  res.json({ content: parsed.data, version: next });
 });
 let uploads = 0;
 app.post('/api/admin/photos', rateLimit({ windowMs: 60_000, limit: 45 }),

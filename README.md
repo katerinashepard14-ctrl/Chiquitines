@@ -17,3 +17,7 @@ CHIQUITINES_ENV_FILE con la ruta del archivo de entorno de producción.
 Caddy enruta chiquitines.neticar.com.ar al servicio chiquitines-web:3000.
 Para respaldar el contenido y las fotos, usá la API de backup de SQLite sobre
 /data/chiquitines.sqlite (el archivo usa WAL).
+
+Al reiniciar, el seeder vuelve a publicar el contenido original. Las cuentas, las fotos
+subidas y el historial se conservan. Los cambios que reemplaza el seeder aparecen
+en el historial y se pueden recuperar desde el panel.

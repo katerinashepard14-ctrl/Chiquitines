@@ -1,3 +1,4 @@
+import { saveRevision } from './history.ts';
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -30,7 +31,13 @@ const arrivals = [
 ];
 
 export async function seed(db: DatabaseSync) {
-  if (db.prepare('SELECT 1 FROM content WHERE id = 1').get()) return;
+  const current = db.prepare('SELECT version FROM content WHERE id = 1').get() as { version: number } | undefined;
+  const cached = db.prepare("SELECT body FROM seed_content WHERE id = 1").get() as { body: string } | undefined;
+  if (cached) {
+    if (current) saveRevision(db, cached.body, current.version, 'Inicio del servicio');
+    else db.prepare('INSERT INTO content (id, body) VALUES (1, ?)').run(cached.body);
+    return;
+  }
   const collections: Content['collections'] = {
     bebes: [], ajuar: [], urbana: [], calzado: [],
     accesorios: CATALOG_ITEMS.slice(-3).map((item) => ({ id: item.id, product: item.id })),
@@ -70,5 +77,8 @@ export async function seed(db: DatabaseSync) {
       map: 'https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina',
     },
   });
-  db.prepare('INSERT OR IGNORE INTO content (id, body) VALUES (1, ?)').run(JSON.stringify(initial));
+  const body = JSON.stringify(initial);
+  db.prepare('INSERT INTO seed_content (id, body) VALUES (1, ?)').run(body);
+  if (current) saveRevision(db, body, current.version, 'Restauración inicial');
+  else db.prepare('INSERT INTO content (id, body) VALUES (1, ?)').run(body);
 }
