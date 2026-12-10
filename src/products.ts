@@ -101,3 +101,9 @@ export function productFor(path: string): ProductCatalogItem {
   if (time.startsWith('15.25.')) return productById('9');
   return productById(PHOTO_PRODUCTS[time] ?? '2');
 }
+
+/** Una ficha puede personalizar sus datos sin cambiar otras fotos del mismo producto. */
+export function productForCard(card: { product: string; brand?: string; sizes?: string[] }): ProductCatalogItem {
+  const item = productById(card.product);
+  return { ...item, brand: card.brand ?? item.brand, sizes: card.sizes ?? item.sizes };
+}

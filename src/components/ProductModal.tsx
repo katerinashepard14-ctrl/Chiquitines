@@ -1,3 +1,4 @@
+import CatalogImage, { mediaUrl } from './CatalogImage';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Heart, MessageCircle, X } from 'lucide-react';
@@ -45,7 +46,7 @@ function Polaroid({ photos, index, onMove, desktop }: { photos: Photo[]; index: 
     <figure className={`flex h-full -rotate-1 flex-col bg-white shadow-xl ${desktop ? 'p-3 pb-2' : 'mx-auto w-[72%] p-2 pb-1'}`}>
       <div className="relative min-h-0 flex-1">
         <div className="absolute inset-0 overflow-hidden bg-brand-sky">
-          {photo.src ? <img src={photo.src} alt={photo.item.name} className="h-full w-full object-cover" /> : <NoPhoto />}
+          {photo.src ? <CatalogImage key={photo.src} src={mediaUrl(photo.src)} alt={photo.item.name} frameClassName="h-full w-full" className="h-full w-full object-cover" /> : <NoPhoto />}
         </div>
         {many && (
           <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 gap-4">
