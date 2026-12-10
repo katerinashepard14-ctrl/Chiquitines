@@ -1,9 +1,8 @@
+import { useContent, drawings } from '../content';
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { InkCard } from './InkFrame';
-import { EXCLUSIVE, MAIN_TEXT, MAIN_TITLE, OTHERS } from './BrandHighlights';
 import TRAMA_CIELO from '../assets/images/trama-cielo.jpg';
-import MARIPOSA from '../assets/illustrations/mariposa.svg';
 
 const BADGE = 'inline-block rounded-full bg-brand-blue px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white';
 
@@ -13,18 +12,19 @@ const BADGE = 'inline-block rounded-full bg-brand-blue px-3 py-1 text-[10px] fon
  */
 export default function MobileBrands({ wide = false }: { wide?: boolean }) {
   const [open, setOpen] = useState('' as string);
+  const { title, description, badge, exclusive, secondary } = useContent().brands;
   const rows = [
-    ...EXCLUSIVE.map((brand) => ({ ...brand, drawing: MARIPOSA, sizes: '' })),
-    ...OTHERS,
+    ...exclusive,
+    ...secondary,
   ];
   return (
     <div className={wide ? 'grid grid-cols-2 items-start gap-8' : 'mx-auto max-w-lg space-y-3'}>
       <InkCard seed={6} className="w-full">
         <div className={`text-center ${wide ? 'flex min-h-[500px] items-center justify-center p-8' : 'p-3'}`} style={{ backgroundImage: `url(${TRAMA_CIELO})`, backgroundSize: '300px' }}>
           <div className={`rounded-3xl bg-white ${wide ? 'px-8 py-8' : 'px-4 py-4'}`}>
-            <span className={BADGE}>Exclusivos del local</span>
-            <h3 className={`mt-2 font-brand leading-tight text-brand-blue ${wide ? 'text-4xl' : 'text-2xl'}`}>{MAIN_TITLE}</h3>
-            <p className={`mt-2 leading-relaxed ${wide ? 'text-sm' : 'text-xs'}`}>{MAIN_TEXT}</p>
+            <span className={BADGE}>{badge}</span>
+            <h3 className={`mt-2 font-brand leading-tight text-brand-blue ${wide ? 'text-4xl' : 'text-2xl'}`}>{title}</h3>
+            <p className={`mt-2 leading-relaxed ${wide ? 'text-sm' : 'text-xs'}`}>{description}</p>
           </div>
         </div>
       </InkCard>
@@ -34,7 +34,7 @@ export default function MobileBrands({ wide = false }: { wide?: boolean }) {
           return (
             <li key={brand.id}>
               <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? '' : brand.id)} className="flex w-full cursor-pointer items-center gap-3 py-3 text-left">
-                <img src={brand.drawing} alt="" className="h-14 w-14 flex-none object-contain" />
+                <img src={drawings[brand.drawing]} alt="" className="h-14 w-14 flex-none object-contain" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-brand text-2xl leading-tight text-brand-blue">{brand.name}</span>
                   <span className="block text-[11px] font-extrabold uppercase tracking-wide text-[#6B5E53]">{brand.badge}</span>

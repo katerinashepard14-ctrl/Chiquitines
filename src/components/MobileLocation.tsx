@@ -1,7 +1,8 @@
+import { useContent } from '../content';
 import React, { useState } from 'react';
 import IllustratedMap from './IllustratedMap';
 import { InkCard } from './InkFrame';
-import { Actions, Address, COMFORT, Hours, Info, Status, Steps } from './LocationHours';
+import { Actions, Address, Hours, Info, Status, Steps } from './LocationHours';
 import FRENTE from '../../FotosSilvia/LocalNuevo/local-frente.jpg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 
@@ -10,7 +11,7 @@ const Schedule = (info: Info) => (
     <h3 className="mb-1 font-brand text-3xl">Horarios</h3>
     <Hours />
     <div className="mt-3"><Status {...info} /></div>
-    <p className="mt-3 text-xs text-white/85">{COMFORT}</p>
+    <p className="mt-3 text-xs text-white/85">{useContent().hours.comfort}</p>
   </div>
 );
 

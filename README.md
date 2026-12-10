@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chiquitines
 
-# Run and deploy your AI Studio app
+## Administración
 
-This contains everything you need to run your app locally.
+Con Node.js 22.13 o superior, instalá con npm ci y ejecutá npm run build.
+Copiá .env.example a .env, configurá la contraseña inicial y ejecutá npm start.
+Abrí http://localhost:3000/admin e ingresá como silvia. El panel pide cambiar la
+contraseña inicial antes de editar. Podés quitar ADMIN_INITIAL_PASSWORD de .env
+tras crear la base. SQLite carga el contenido actual automáticamente al iniciar.
 
-View your app in AI Studio: https://ai.studio/apps/9af11800-e0e3-4cbe-a92f-0466e71cec46
+Para editar el frontend con Vite, levantá npm start con PORT=3001 y conservá
+PUBLIC_ORIGIN=http://localhost:3000. Ejecutá npm run dev y abrí /admin.html
+para acceder al panel de desarrollo.
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+En Neticar, Docker Compose utiliza la red edge y el volumen data. Configurá
+CHIQUITINES_ENV_FILE con la ruta del archivo de entorno de producción.
+Caddy enruta chiquitines.neticar.com.ar al servicio chiquitines-web:3000.
+Para respaldar el contenido y las fotos, usá la API de backup de SQLite sobre
+/data/chiquitines.sqlite (el archivo usa WAL).

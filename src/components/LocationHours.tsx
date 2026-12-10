@@ -1,3 +1,4 @@
+import { useContent } from '../content';
 import React, { useEffect, useState } from 'react';
 import { Clipboard, ClipboardCheck, ExternalLink, MapPin } from 'lucide-react';
 import IllustratedMap from './IllustratedMap';
@@ -8,13 +9,6 @@ import { SectionHeading, SwipeHint } from './SectionParts';
 import FRENTE from '../../FotosSilvia/LocalNuevo/local-frente.jpg';
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando.svg';
 import MARIPOSA from '../assets/illustrations/mariposa.svg';
-
-const STEPS = [
-  'Ingresá por calle Mitre 830',
-  'Buscá el Local 10, en la Galería Paseo Peatonal',
-  'Reconocé la vidriera con las colecciones de recién nacidos',
-];
-export const COMFORT = 'Edificio histórico techado, ideal para días de lluvia o mucho sol. Climatizado y accesible.';
 
 export type Info = { isOpenNow: boolean; statusText: string; copied: boolean; copyAddress: () => void };
 
@@ -29,9 +23,10 @@ export function Status({ isOpenNow, statusText }: Info) {
 }
 
 export function Hours() {
+  const { hours } = useContent();
   return (
     <dl className="divide-y-2 divide-dashed divide-brand-blue-soft">
-      {[['Lunes a sábados', '10 a 19 hs'], ['Domingos y feriados', 'Cerrado']].map(([day, hours]) => (
+      {[[hours.days, hours.display], [hours.closedDays, hours.closedDisplay]].map(([day, hours]) => (
         <div key={day} className="flex items-baseline justify-between gap-3 py-2">
           <dt className="text-sm">{day}</dt>
           <dd className="whitespace-nowrap font-brand text-xl">{hours}</dd>
@@ -42,28 +37,31 @@ export function Hours() {
 }
 
 export function Address() {
+  const { address } = useContent();
   return (
     <p className="text-sm leading-relaxed">
-      <span className="block font-brand text-2xl leading-tight">Mitre 830, Local 10</span>
-      Galería Paseo Peatonal. Rosario, Santa Fe.
+      <span className="block font-brand text-2xl leading-tight">{address.title}</span>
+      {address.subtitle}
     </p>
   );
 }
 
 export function Actions({ copied, copyAddress }: Info) {
+  const { address } = useContent();
   const Icon = copied ? ClipboardCheck : Clipboard;
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" data-btn="line" onClick={copyAddress} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-blue-soft bg-white px-4 py-2.5 text-xs font-bold text-brand-blue"><Icon className="h-4 w-4" />{copied ? '¡Copiado!' : 'Copiar dirección'}</button>
-      <a data-btn="fill" href="https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white ring-1 ring-white/60 hover:bg-[#163A7A]"><ExternalLink className="h-4 w-4" />Ver mapa</a>
+      <a data-btn="fill" href={address.map} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white ring-1 ring-white/60 hover:bg-[#163A7A]"><ExternalLink className="h-4 w-4" />Ver mapa</a>
     </div>
   );
 }
 
 export function Steps() {
+  const { address } = useContent();
   return (
     <ol className="space-y-2">
-      {STEPS.map((step, i) => (
+      {address.steps.map((step, i) => (
         <li key={step} className="flex items-center gap-3 text-sm">
           <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-brand-blue font-brand text-base text-white">{i + 1}</span>
           {step}
@@ -75,6 +73,7 @@ export function Steps() {
 
 /** Un collage de piezas superpuestas, como recuerdos pegados en un álbum. */
 function Collage(info: Info) {
+  const { hours } = useContent();
   return (
     <div className="px-3 py-5 md:px-6 lg:py-4">
         <div className="gallery-scroll flex snap-x snap-mandatory items-center gap-6 overflow-x-auto py-3 lg:grid lg:grid-cols-12 lg:items-start lg:gap-0 lg:overflow-visible lg:py-0">
@@ -106,7 +105,7 @@ function Collage(info: Info) {
                   <h3 className="mb-1 font-brand text-3xl">Horarios</h3>
                   <Hours />
                   <div className="mt-3"><Status {...info} /></div>
-                  <p className="mt-3 text-xs text-white/85">{COMFORT}</p>
+                  <p className="mt-3 text-xs text-white/85">{hours.comfort}</p>
                 </div>
               </InkCard>
             </div>
@@ -119,48 +118,55 @@ function Collage(info: Info) {
 }
 
 export default function LocationHours() {
+  const { hours, address } = useContent();
   const desktop = useDesktop();
   const [copied, setCopied] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState(false);
   const [statusText, setStatusText] = useState('Consultando estado comercial...');
   useEffect(() => {
     const checkIfOpen = () => {
-      // Use local client time. Let's assume GMT-3 (Argentina / Rosario) or just user's local timezone.
-      const now = new Date();
-      const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
-      const hours = now.getHours();
-      const minutes = now.getMinutes();
-      const currentDecimalTime = hours + minutes / 60;
-
-      // Store opens 10:00 to 19:00, Monday to Saturday. Sunday closed.
-      const openDec = 10;
-      const closeDec = 19;
-
-      if (day >= 1 && day <= 6) {
-        // Monday to Saturday
-        if (currentDecimalTime >= openDec && currentDecimalTime < closeDec) {
-          setIsOpenNow(true);
-          setStatusText('¡Abierto ahora! Te esperamos hasta las 19:00 hs');
-        } else {
-          setIsOpenNow(false);
-          const nextOpen = day === 6 ? 'Abrimos el lunes 10:00 hs' : 'Abrimos mañana 10:00 hs';
-          const preamble = currentDecimalTime < openDec ? 'Abrimos hoy a las 10:00 hs' : `Cerrado por hoy. ${nextOpen}`;
-          setStatusText(`Cerrado ahora • ${preamble}`);
-        }
-      } else {
-        // Sunday
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: '2-digit',
+        minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(new Date());
+      const part = (type: string) => parts.find((value) => value.type === type)?.value;
+      const date = new Date(Date.UTC(Number(part('year')), Number(part('month')) - 1, Number(part('day'))));
+      const current = part('hour') + ':' + part('minute');
+      const works = (candidate: Date) => hours.weekdays.includes(candidate.getUTCDay())
+        && !hours.holidays.includes(candidate.toISOString().slice(0, 10));
+      if (!hours.weekdays.length) {
         setIsOpenNow(false);
-        setStatusText('Cerrado • Te esperamos el lunes desde las 10:00 hs');
+        setStatusText("Cerrado");
+        return;
+      }
+      const workingToday = works(date);
+      const open = workingToday && current >= hours.opens && current < hours.closes;
+      setIsOpenNow(open);
+      if (open) {
+        setStatusText('¡Abierto ahora! Te esperamos hasta las ' + hours.closes + ' hs');
+      } else if (workingToday && current < hours.opens) {
+        setStatusText('Cerrado ahora • Abrimos hoy a las ' + hours.opens + ' hs');
+      } else {
+        let offset = 0;
+        do {
+          date.setUTCDate(date.getUTCDate() + 1);
+          offset++;
+        } while (!works(date));
+        const day = new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'UTC' }).format(date);
+        const next = offset === 1 ? 'mañana' : 'el ' + day;
+        setStatusText(workingToday
+          ? 'Cerrado ahora • Cerrado por hoy. Abrimos ' + next + ' ' + hours.opens + ' hs'
+          : 'Cerrado • Te esperamos el ' + day + ' desde las ' + hours.opens + ' hs');
       }
     };
 
     checkIfOpen();
     const interval = setInterval(checkIfOpen, 60000); // check every minute
     return () => clearInterval(interval);
-  }, []);
+  }, [hours]);
 
   const copyAddress = () => {
-    navigator.clipboard.writeText('Mitre 830, Galería Paseo Peatonal, Local 10, Rosario, Santa Fe');
+    navigator.clipboard.writeText(address.clipboard);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

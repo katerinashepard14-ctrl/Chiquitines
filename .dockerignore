@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+build
+data
+.env*
+coverage
+*.log
+FotosSilvia/**/*.mp4

@@ -1,19 +1,11 @@
+import { useContent } from '../content';
 import React from 'react';
 import { Clock, Instagram, MapPin, MessageCircle } from 'lucide-react';
 import LOGO from '../assets/brand/logo-chiquitines-azul.svg';
 // Versiones con relleno blanco, para que se lean sobre la barra azul.
 import NINO_SALTANDO from '../assets/illustrations/nino-saltando-relleno.svg';
 import NENA_SENALANDO from '../assets/illustrations/nena-senalando-relleno.svg';
-const EXCLUSIVE = ['Reino Mora', "L'elefantino"];
-const BRANDS = ['Gepetto', 'Brotecitos', 'Cari', 'Las Floritas', 'Gorditoo', 'Berni', 'Pancita'];
 const PHRASE = ['Ropa de diseño, blanquería y calzado', 'para los más chicos, desde 2007.'];
-const CONTACT = [
-  { icon: MapPin, text: 'Mitre 830, Local 10, Galería Paseo Peatonal. Rosario.', href: 'https://maps.google.com/?q=Mitre+830,+Rosario,+Argentina' },
-  { icon: Clock, text: 'Lunes a sábados, 10 a 19 hs', href: '' },
-  { icon: MessageCircle, text: '341 6044902', href: 'https://wa.me/5493416044902' },
-  { icon: Instagram, text: '@chiquitines_baby', href: 'https://instagram.com/chiquitines_baby' },
-];
-
 const TITLE = 'mb-2 font-brand text-xl text-white';
 
 /** Logo con la frase como subtítulo. El logo trae su caja azul y se funde con la barra. */
@@ -27,6 +19,13 @@ function Identity() {
 }
 
 function Contact() {
+  const { address, hours } = useContent();
+  const CONTACT = [
+  { icon: MapPin, text: address.footer, href: address.map },
+  { icon: Clock, text: hours.footer, href: '' },
+  { icon: MessageCircle, text: '341 6044902', href: 'https://wa.me/5493416044902' },
+  { icon: Instagram, text: '@chiquitines_baby', href: 'https://instagram.com/chiquitines_baby' },
+];
   return (
     <ul className="space-y-1.5 text-[13px]">
       {CONTACT.map(({ icon: Icon, text, href }) => {
@@ -49,14 +48,18 @@ function Contact() {
 
 /** Marcas en dos renglones corridos: primero las exclusivas, destacadas. */
 function Brands({ className = '' }: { className?: string }) {
+  const { brands, official } = useContent();
+  const names = (featured: boolean) => official.filter((row) => row.featured === featured).map((row) => [...brands.exclusive, ...brands.secondary].find((brand) => brand.id === row.brandId)?.name ?? row.name);
+  const exclusive = names(true);
+  const secondary = names(false);
   return (
     <div className={className}>
       <h4 className={TITLE}>Marcas oficiales</h4>
       <ul className="space-y-1.5 font-display text-base lg:hidden">
-        {EXCLUSIVE.map((name) => <li key={name}>♛ {name}</li>)}
+        {exclusive.map((name, index) => <li key={name + index}>♛ {name}</li>)}
       </ul>
-      <p className="hidden font-display text-base lg:block">♛ {EXCLUSIVE.join('  ·  ♛ ')}</p>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-white/85 lg:mt-1">{BRANDS.join(' · ')}</p>
+      <p className="hidden font-display text-base lg:block">♛ {exclusive.join('  ·  ♛ ')}</p>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-white/85 lg:mt-1">{secondary.join(' · ')}</p>
     </div>
   );
 }

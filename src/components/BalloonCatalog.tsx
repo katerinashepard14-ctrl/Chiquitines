@@ -1,3 +1,4 @@
+import { useContent } from '../content';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -8,7 +9,6 @@ import NENA_SENALANDO from '../assets/illustrations/nena-senalando.svg';
 import BEBE_GATEANDO from '../assets/illustrations/bebe-gateando.svg';
 import BEBE_CHUPETE from '../assets/illustrations/bebe-con-chupete.svg';
 import { INK_UNITS, Point, bezierPoints, dashes, ink } from '../ink';
-import { NEW_ARRIVALS } from '../newArrivals';
 import { ProductCatalogItem } from '../types';
 import { useSize } from './InkFrame';
 import PhotoCard, { Photo } from './PhotoCard';
@@ -18,7 +18,6 @@ import ProductModal from './ProductModal';
 export type BalloonGallery = { group: string; eyebrow?: string; title: string; description: string; photos: Photo[] };
 const BLUE = '#1D4999';
 const RED = '#FF0000';
-const NEW_PHOTOS = new Set(Object.values(NEW_ARRIVALS));
 
 /**
  * Todos los dibujos comparten las unidades del vector original: con una sola escala
@@ -50,6 +49,7 @@ function Photos({ gallery, line, touch, onMore }: { gallery: BalloonGallery; lin
   const trackRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const count = gallery.photos.length;
+  const arrivals = new Set(useContent().arrivals.map((photo) => photo.src));
 
   const update = () => {
     const track = trackRef.current;
@@ -92,8 +92,8 @@ function Photos({ gallery, line, touch, onMore }: { gallery: BalloonGallery; lin
       <CloudArrow direction={-1} disabled={edges.start} line={line} label={`Fotos anteriores de ${gallery.title}`} onClick={() => move(-1)} />
       <div ref={trackRef} onScroll={update} className={`gallery-scroll -mx-7 -my-4 flex snap-x snap-mandatory scroll-px-7 gap-3.5 md:gap-8 overflow-x-auto px-7 py-7 ${count <= 2 ? 'justify-center' : count <= 4 ? 'md:justify-center' : ''}`} aria-label={`Galería de ${gallery.title}`}>
         {gallery.photos.map((photo, index) => (
-          <div key={photo.src ?? photo.item.id} className="relative w-[calc((100%-0.875rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
-            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && NEW_PHOTOS.has(photo.src)} touch={touch} onMore={() => onMore(photo)} />
+          <div key={photo.id ?? photo.src ?? photo.item.id} className="relative w-[calc((100%-0.875rem)/2)] flex-none snap-start md:w-[calc((100%-6rem)/4)]">
+            <PhotoCard photo={photo} alt={`${gallery.title}, foto ${index + 1} de ${count}`} line={line} seed={index + 1} isNew={!!photo.src && arrivals.has(photo.src)} touch={touch} onMore={() => onMore(photo)} />
           </div>
         ))}
       </div>
