@@ -61,7 +61,7 @@ function List<T extends { id: string }>({ rows, update, create, render, confirm 
     setPage(Math.floor((index + delta) / limit));
   }
   return <div className="space-y-4">
-    <button className={button} onClick={() => { update([create(), ...rows]); setPage(0); }}>Agregar</button>
+    <button className={button} onClick={() => { update([...rows, create()]); setPage(Math.floor(rows.length / limit)); }}>Agregar</button>
     {rows.slice(current * limit, (current + 1) * limit).map((row, offset) => {
       const index = current * limit + offset;
       return <article key={row.id} className="space-y-3 rounded-2xl border border-brand-blue-soft bg-white p-4">
